@@ -12879,10 +12879,11 @@ function renderContent() {
             <div class="ry-lbl">Wilayah</div>
           </div>
           <div class="ry-sep"></div>
-          <div class="ry-item ry-tap" onclick="handleUserMenuClick('pengurus')">
+          <div class="ry-item ry-tap" onclick="bukaRincianPengurusBeranda()">
             <span class="material-symbols-outlined stat-mini-icon" style="color: var(--bento-primary);">admin_panel_settings</span>
             <div class="ry-num" id="statTotalPengurus">…</div>
             <div class="ry-lbl">Pengurus &amp; Tim Kerja</div>
+            <div class="ry-sub">(ketuk untuk rincian)</div>
           </div>
         </div>
       </div>
@@ -21280,6 +21281,143 @@ function buildPengurusPanelHtml() {
     </div>
     <div id="pengurusGridWrap">${gridHtml}</div>
   `;
+}
+
+// ============================================================
+// 👥 RINCIAN PENGURUS & TIM KERJA (klik kartu "Ringkasan YASSA" di Beranda)
+// Menampilkan jumlah Pengurus / Korwil / Tim Kerja / Relawan per kelompok
+// wilayah: Jabodetabek, Surabaya Raya (Gresik, Sidoarjo, Surabaya), Tasikmalaya.
+// Sumber data: getPengurusList (sama dengan halaman Struktur Pengurus).
+// Satu akun dihitung SEKALI, di kelompok wilayah pertama yang tercantum.
+// ============================================================
+const RINCIAN_KELOMPOK_WILAYAH_ = [
+  { key: "JABODETABEK", label: "Jabodetabek", sub: "Jakarta, Bogor, Depok, Tangerang & Bekasi", icon: "location_city", warna: "#60A5FA",
+    kata: ["JAKARTA", "JAKBAR", "JAKTIM", "JAKSEL", "JAKPUS", "JAKUT", "BOGOR", "DEPOK", "TANGERANG", "TANGKOT", "TANGKAB", "TANGSEL", "BEKASI", "BEK ", "JABODETABEK"] },
+  { key: "SURABAYA", label: "Surabaya Raya", sub: "Gresik, Sidoarjo & Surabaya", icon: "apartment", warna: "#F59E0B",
+    kata: ["SURABAYA", "GRESIK", "SIDOARJO"] },
+  { key: "TASIKMALAYA", label: "Tasikmalaya", sub: "", icon: "landscape", warna: "#34D399",
+    kata: ["TASIK"] }
+];
+const RINCIAN_PERAN_ = [
+  { key: "PENGURUS", label: "Pengurus" },
+  { key: "KORWIL", label: "Korwil" },
+  { key: "TIM_KERJA", label: "Tim Kerja" },
+  { key: "RELAWAN", label: "Relawan" }
+];
+
+function rincianPeranAkun_(u) {
+  const r = String(u.role || "").toUpperCase().replace(/\s+/g, "_");
+  if (r === "KORWIL" || r === "WAKORWIL") return "KORWIL";
+  if (r === "TIM_KERJA" || r === "TIMKERJA") return "TIM_KERJA";
+  if (r === "RELAWAN") return "RELAWAN";
+  if (r) return "PENGURUS"; // PENGURUS, ADMIN, SUPERADMIN
+  // Server belum kirim field role -> tebak dari jabatan
+  const j = String(u.jabatan || "").toLowerCase();
+  if (j.indexOf("korwil") !== -1) return "KORWIL";
+  if (j.indexOf("relawan") !== -1) return "RELAWAN";
+  if (j.indexOf("tim kerja") !== -1) return "TIM_KERJA";
+  return "PENGURUS";
+}
+
+function rincianKelompokAkun_(u) {
+  const wa = String(u.wilayahAkses || "").trim().toUpperCase();
+  if (wa === "ALL") return "SEMUA";
+  const pertama = (wa.split(",")[0] || "").trim();
+  if (!pertama) return "LAINNYA";
+  for (let i = 0; i < RINCIAN_KELOMPOK_WILAYAH_.length; i++) {
+    const g = RINCIAN_KELOMPOK_WILAYAH_[i];
+    for (let k = 0; k < g.kata.length; k++) {
+      if (pertama.indexOf(g.kata[k]) !== -1) return g.key;
+    }
+  }
+  return "LAINNYA";
+}
+
+function buildRincianPengurusHtml_(list) {
+  const baris = {};
+  const buatBaris = function () { return { PENGURUS: 0, KORWIL: 0, TIM_KERJA: 0, RELAWAN: 0 }; };
+  RINCIAN_KELOMPOK_WILAYAH_.forEach(function (g) { baris[g.key] = buatBaris(); });
+  baris.SEMUA = buatBaris();
+  baris.LAINNYA = buatBaris();
+  const total = buatBaris();
+  let adaRole = false;
+
+  // Satu nama dihitung sekali (sama seperti Total Pengurus di server: getDashboardStats)
+  const namaSudah = {};
+  (list || []).forEach(function (u) {
+    const kunciNama = String((u && u.nama) || "").trim().toUpperCase();
+    if (kunciNama) {
+      if (namaSudah[kunciNama]) return;
+      namaSudah[kunciNama] = true;
+    }
+    if (u && u.role) adaRole = true;
+    const peran = rincianPeranAkun_(u || {});
+    const kel = rincianKelompokAkun_(u || {});
+    baris[kel][peran]++;
+    total[peran]++;
+  });
+
+  const jumlah = function (b) { return b.PENGURUS + b.KORWIL + b.TIM_KERJA + b.RELAWAN; };
+  const gridPeran = function (b, warna) {
+    return '<div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px;">' +
+      RINCIAN_PERAN_.map(function (p) {
+        return '<div style="text-align:center; background: var(--glass-border); border-radius: 10px; padding: 8px 2px;">' +
+          '<div style="font-size: 17px; font-weight: 700; color:' + (b[p.key] ? warna : 'var(--text-muted)') + ';">' + b[p.key] + '</div>' +
+          '<div style="font-size: 9.5px; color: var(--text-secondary); margin-top: 2px;">' + p.label + '</div>' +
+        '</div>';
+      }).join("") + '</div>';
+  };
+  const kartu = function (judul, sub, icon, warna, b) {
+    return '<div style="background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; margin-bottom: 12px;">' +
+      '<div style="display:flex; align-items:center; gap:10px;">' +
+        '<div style="width:36px; height:36px; border-radius:10px; background:' + warna + '26; color:' + warna + '; display:flex; align-items:center; justify-content:center; flex-shrink:0;">' +
+          '<span class="material-symbols-outlined" style="font-size:19px;">' + icon + '</span></div>' +
+        '<div style="flex:1; min-width:0;">' +
+          '<div style="font-size:13.5px; font-weight:700; color: var(--text-primary);">' + escapeHtmlHub(judul) + '</div>' +
+          (sub ? '<div style="font-size:10.5px; color: var(--text-muted); margin-top:1px;">' + escapeHtmlHub(sub) + '</div>' : '') +
+        '</div>' +
+        '<div style="text-align:right;"><div style="font-size:20px; font-weight:700; color:' + warna + '; line-height:1;">' + jumlah(b) + '</div>' +
+        '<div style="font-size:9.5px; color: var(--text-muted);">orang</div></div>' +
+      '</div>' + gridPeran(b, warna) + '</div>';
+  };
+
+  let html = kartu("Total Semua Wilayah", "Pengurus, Korwil, Tim Kerja & Relawan", "groups", "#22C55E", total);
+  RINCIAN_KELOMPOK_WILAYAH_.forEach(function (g) {
+    html += kartu(g.label, g.sub, g.icon, g.warna, baris[g.key]);
+  });
+  if (jumlah(baris.SEMUA) > 0) html += kartu("Akses Semua Wilayah", "Akun yang tidak terikat satu wilayah", "public", "#C084FC", baris.SEMUA);
+  if (jumlah(baris.LAINNYA) > 0) html += kartu("Wilayah Lainnya", "Di luar tiga kelompok di atas", "more_horiz", "#94A3B8", baris.LAINNYA);
+
+  if (!adaRole && (list || []).length) {
+    html += '<div style="font-size:10.5px; color: var(--text-muted); text-align:center; margin: 0 0 12px;">Data peran akun belum dikirim server, jadi pembagian dihitung dari jabatan.</div>';
+  }
+  html += '<button type="button" onclick="handleUserMenuClick(\'pengurus\')" style="width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:11px; border-radius:12px; background: rgba(34,197,94,0.12); color: var(--bento-primary); border: none; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;">' +
+    '<span class="material-symbols-outlined" style="font-size:16px;">badge</span> Lihat Struktur Pengurus</button>';
+  return html;
+}
+
+function bukaRincianPengurusBeranda() {
+  document.querySelector('#akunPage .overlay-title').textContent = "Rincian Pengurus & Tim Kerja";
+  const wrap = document.getElementById("akunContent");
+  const adaCache = Array.isArray(pengurusListCache) && pengurusListCache.length > 0;
+  wrap.innerHTML = adaCache
+    ? buildRincianPengurusHtml_(pengurusListCache)
+    : '<div style="text-align:center;color:#94A3B8;font-size:13px;padding:20px 0;">Memuat rincian...</div>';
+  document.getElementById("akunPage").classList.add("open");
+
+  callGASWithRetry_("getPengurusList", [authToken])
+    .then(function (list) {
+      pengurusListCache = list || [];
+      // Jangan timpa kalau user sudah pindah ke halaman lain di overlay yang sama
+      const judul = document.querySelector('#akunPage .overlay-title');
+      if (judul && judul.textContent === "Rincian Pengurus & Tim Kerja") {
+        document.getElementById("akunContent").innerHTML = buildRincianPengurusHtml_(pengurusListCache);
+      }
+    })
+    .catch(function (err) {
+      if (adaCache) return;
+      document.getElementById("akunContent").innerHTML = '<div style="text-align:center;color:#F87171;font-size:13px;padding:20px 0;">Gagal memuat: ' + escapeHtmlHub(err.message) + '</div>';
+    });
 }
 
 function onPengurusFilterChange(val) {
