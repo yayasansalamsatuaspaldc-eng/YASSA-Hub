@@ -21292,7 +21292,7 @@ function buildPengurusPanelHtml() {
 // ============================================================
 const RINCIAN_KELOMPOK_WILAYAH_ = [
   { key: "JABODETABEK", label: "Jabodetabek", sub: "Jakarta, Bogor, Depok, Tangerang & Bekasi", icon: "location_city", warna: "#60A5FA",
-    kata: ["JAKARTA", "JAKBAR", "JAKTIM", "JAKSEL", "JAKPUS", "JAKUT", "BOGOR", "DEPOK", "TANGERANG", "TANGKOT", "TANGKAB", "TANGSEL", "BEKASI", "BEK ", "JABODETABEK"] },
+    kata: ["JAKARTA", "JAKBAR", "JAKTIM", "JAKSEL", "JAKPUS", "JAKUT", "BOGOR", "DEPOK", "TANGERANG", "TANGKOT", "TANGKAB", "TANGSEL", "BEKASI", "BEK ", "JKT", "JABODETABEK"] },
   { key: "SURABAYA", label: "Surabaya Raya", sub: "Gresik, Sidoarjo & Surabaya", icon: "apartment", warna: "#F59E0B",
     kata: ["SURABAYA", "GRESIK", "SIDOARJO"] },
   { key: "TASIKMALAYA", label: "Tasikmalaya", sub: "", icon: "landscape", warna: "#34D399",
@@ -21319,15 +21319,24 @@ function rincianPeranAkun_(u) {
   return "PENGURUS";
 }
 
-function rincianKelompokAkun_(u) {
+// Wilayah yang dipakai untuk pengelompokan: "tempat tugas" (u.wilayah, dari kolom Wilayah sheet Akun)
+// kalau ada, karena WilayahAkses sering "ALL" untuk pengurus yang bertugas di satu wilayah.
+function rincianSumberWilayah_(u) {
+  const tugas = String(u.wilayah || "").trim().toUpperCase();
+  if (tugas && tugas !== "ALL") return (tugas.split(",")[0] || "").trim();
   const wa = String(u.wilayahAkses || "").trim().toUpperCase();
-  if (wa === "ALL") return "SEMUA";
-  const pertama = (wa.split(",")[0] || "").trim();
-  if (!pertama) return "LAINNYA";
+  if (wa === "ALL") return "ALL";
+  return (wa.split(",")[0] || "").trim();
+}
+
+function rincianKelompokAkun_(u) {
+  const sumber = rincianSumberWilayah_(u);
+  if (sumber === "ALL") return "SEMUA";
+  if (!sumber) return "LAINNYA";
   for (let i = 0; i < RINCIAN_KELOMPOK_WILAYAH_.length; i++) {
     const g = RINCIAN_KELOMPOK_WILAYAH_[i];
     for (let k = 0; k < g.kata.length; k++) {
-      if (pertama.indexOf(g.kata[k]) !== -1) return g.key;
+      if (sumber.indexOf(g.kata[k]) !== -1) return g.key;
     }
   }
   return "LAINNYA";
@@ -21341,6 +21350,7 @@ function buildRincianPengurusHtml_(list) {
   baris.LAINNYA = buatBaris();
   const total = buatBaris();
   let adaRole = false;
+  const namaLainnya = {};
 
   // Satu nama dihitung sekali (sama seperti Total Pengurus di server: getDashboardStats)
   const namaSudah = {};
@@ -21353,6 +21363,7 @@ function buildRincianPengurusHtml_(list) {
     if (u && u.role) adaRole = true;
     const peran = rincianPeranAkun_(u || {});
     const kel = rincianKelompokAkun_(u || {});
+    if (kel === "LAINNYA") namaLainnya[rincianSumberWilayah_(u || {}) || "(kosong)"] = true;
     baris[kel][peran]++;
     total[peran]++;
   });
@@ -21386,7 +21397,7 @@ function buildRincianPengurusHtml_(list) {
     html += kartu(g.label, g.sub, g.icon, g.warna, baris[g.key]);
   });
   if (jumlah(baris.SEMUA) > 0) html += kartu("Akses Semua Wilayah", "Akun yang tidak terikat satu wilayah", "public", "#C084FC", baris.SEMUA);
-  if (jumlah(baris.LAINNYA) > 0) html += kartu("Wilayah Lainnya", "Di luar tiga kelompok di atas", "more_horiz", "#94A3B8", baris.LAINNYA);
+  if (jumlah(baris.LAINNYA) > 0) html += kartu("Wilayah Lainnya", "Tidak dikenali: " + Object.keys(namaLainnya).join(", "), "more_horiz", "#94A3B8", baris.LAINNYA);
 
   if (!adaRole && (list || []).length) {
     html += '<div style="font-size:10.5px; color: var(--text-muted); text-align:center; margin: 0 0 12px;">Data peran akun belum dikirim server, jadi pembagian dihitung dari jabatan.</div>';
