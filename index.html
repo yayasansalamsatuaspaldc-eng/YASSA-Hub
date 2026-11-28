@@ -21291,8 +21291,8 @@ function buildPengurusPanelHtml() {
 // Satu akun dihitung SEKALI, di kelompok wilayah pertama yang tercantum.
 // ============================================================
 const RINCIAN_KELOMPOK_WILAYAH_ = [
-  { key: "JABODETABEK", label: "Jabodetabek", sub: "Jakarta, Bogor, Depok, Tangerang & Bekasi", icon: "location_city", warna: "#60A5FA",
-    kata: ["JAKARTA", "JAKBAR", "JAKTIM", "JAKSEL", "JAKPUS", "JAKUT", "BOGOR", "DEPOK", "TANGERANG", "TANGKOT", "TANGKAB", "TANGSEL", "BEKASI", "BEK ", "JKT", "JABODETABEK"] },
+  { key: "JABODETABEK", label: "Jabodetabek", sub: "13 wilayah: Pusat, Bogor, Depok, Bekasi (Kota & Kab.), Jakarta (5), Tangerang (Kota, Kab., Selatan)", icon: "location_city", warna: "#60A5FA",
+    kata: ["JAKARTA", "JAKBAR", "JAKTIM", "JAKSEL", "JAKPUS", "JAKUT", "BOGOR", "DEPOK", "TANGERANG", "TANGKOT", "TANGKAB", "TANGSEL", "BEKASI", "BEK ", "JKT", "PUSAT", "JABODETABEK"] },
   { key: "SURABAYA", label: "Surabaya Raya", sub: "Gresik, Sidoarjo & Surabaya", icon: "apartment", warna: "#F59E0B",
     kata: ["SURABAYA", "GRESIK", "SIDOARJO"] },
   { key: "TASIKMALAYA", label: "Tasikmalaya", sub: "", icon: "landscape", warna: "#34D399",
@@ -21352,13 +21352,14 @@ function buildRincianPengurusHtml_(list) {
   let adaRole = false;
   const namaLainnya = {};
 
-  // Satu nama dihitung sekali (sama seperti Total Pengurus di server: getDashboardStats)
+  // Satu orang dihitung sekali per kategori peran (nama sama + peran sama = 1; nama sama + peran beda = dihitung di tiap peran)
   const namaSudah = {};
   (list || []).forEach(function (u) {
     const kunciNama = String((u && u.nama) || "").trim().toUpperCase();
     if (kunciNama) {
-      if (namaSudah[kunciNama]) return;
-      namaSudah[kunciNama] = true;
+      const kunci = kunciNama + "|" + rincianPeranAkun_(u || {});
+      if (namaSudah[kunci]) return;
+      namaSudah[kunci] = true;
     }
     if (u && u.role) adaRole = true;
     const peran = rincianPeranAkun_(u || {});
