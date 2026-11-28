@@ -21285,97 +21285,111 @@ function buildPengurusPanelHtml() {
 
 // ============================================================
 // 👥 RINCIAN PENGURUS & TIM KERJA (klik kartu "Ringkasan YASSA" di Beranda)
-// Menampilkan jumlah Pengurus / Korwil / Tim Kerja / Relawan per kelompok
-// wilayah: Jabodetabek, Surabaya Raya (Gresik, Sidoarjo, Surabaya), Tasikmalaya.
+// Menghitung jumlah Pengurus / Korwil / Wakorwil / Tim Kerja / Relawan per kelompok wilayah.
+//  - Peran dibaca dari kolom ROLE (ADMIN dihitung sebagai Pengurus; SUPERADMIN tidak dihitung).
+//  - Wilayah dibaca dari kolom WILAYAH.
+//  - Nama yang sama dihitung SATU kali saja (kalau perannya beda, dipakai peran tertinggi:
+//    Pengurus > Korwil > Wakorwil > Tim Kerja > Relawan).
+//  - Kelompok: Jabodetabek & Surabaya Raya. Tasikmalaya SEMENTARA belum dihitung
+//    (untuk mengaktifkan lagi: hapus "TASIK" dari RINCIAN_WILAYAH_BELUM_DIHITUNG_ dan
+//    tambahkan kelompoknya di RINCIAN_KELOMPOK_WILAYAH_).
 // Sumber data: getPengurusList (sama dengan halaman Struktur Pengurus).
-// Satu akun dihitung SEKALI, di kelompok wilayah pertama yang tercantum.
 // ============================================================
 const RINCIAN_KELOMPOK_WILAYAH_ = [
-  { key: "JABODETABEK", label: "Jabodetabek", sub: "13 wilayah: Pusat, Bogor, Depok, Bekasi (Kota & Kab.), Jakarta (5), Tangerang (Kota, Kab., Selatan)", icon: "location_city", warna: "#60A5FA",
-    kata: ["JAKARTA", "JAKBAR", "JAKTIM", "JAKSEL", "JAKPUS", "JAKUT", "BOGOR", "DEPOK", "TANGERANG", "TANGKOT", "TANGKAB", "TANGSEL", "BEKASI", "BEK ", "JKT", "PUSAT", "JABODETABEK"] },
+  { key: "JABODETABEK", label: "Jabodetabek", sub: "Pusat, Bogor, Depok, Bekasi (Kota & Kab.), Jakarta (Utara, Selatan, Barat, Timur), Tangerang (Kota, Kab., Selatan)", icon: "location_city", warna: "#60A5FA",
+    kata: ["JAKARTA", "JAKBAR", "JAKTIM", "JAKSEL", "JAKPUS", "JAKUT", "JKT", "BOGOR", "DEPOK", "TANGERANG", "TANGKOT", "TANGKAB", "TANGSEL", "BEKASI", "BEK KOTA", "BEK KAB", "PUSAT", "JABODETABEK"] },
   { key: "SURABAYA", label: "Surabaya Raya", sub: "Gresik, Sidoarjo & Surabaya", icon: "apartment", warna: "#F59E0B",
-    kata: ["SURABAYA", "GRESIK", "SIDOARJO"] },
-  { key: "TASIKMALAYA", label: "Tasikmalaya", sub: "", icon: "landscape", warna: "#34D399",
-    kata: ["TASIK"] }
+    kata: ["SURABAYA", "GRESIK", "SIDOARJO"] }
 ];
+// Wilayah yang sengaja belum ikut dihitung
+const RINCIAN_WILAYAH_BELUM_DIHITUNG_ = ["TASIK"];
 const RINCIAN_PERAN_ = [
   { key: "PENGURUS", label: "Pengurus" },
   { key: "KORWIL", label: "Korwil" },
+  { key: "WAKORWIL", label: "Wakorwil" },
   { key: "TIM_KERJA", label: "Tim Kerja" },
   { key: "RELAWAN", label: "Relawan" }
 ];
 
 function rincianPeranAkun_(u) {
-  const r = String(u.role || "").toUpperCase().replace(/\s+/g, "_");
-  if (r === "KORWIL" || r === "WAKORWIL") return "KORWIL";
-  if (r === "TIM_KERJA" || r === "TIMKERJA") return "TIM_KERJA";
+  const r = String(u.role || "").toUpperCase().replace(/[\s_\-]+/g, "");
+  if (r === "KORWIL") return "KORWIL";
+  if (r === "WAKORWIL" || r === "WAKILKORWIL") return "WAKORWIL";
+  if (r === "TIMKERJA") return "TIM_KERJA";
   if (r === "RELAWAN") return "RELAWAN";
   if (r) return "PENGURUS"; // PENGURUS, ADMIN, SUPERADMIN
   // Server belum kirim field role -> tebak dari jabatan
   const j = String(u.jabatan || "").toLowerCase();
+  if (/wakorwil|wa korwil|wakil korwil/.test(j)) return "WAKORWIL";
   if (j.indexOf("korwil") !== -1) return "KORWIL";
   if (j.indexOf("relawan") !== -1) return "RELAWAN";
   if (j.indexOf("tim kerja") !== -1) return "TIM_KERJA";
   return "PENGURUS";
 }
 
-// Wilayah yang dipakai untuk pengelompokan: "tempat tugas" (u.wilayah, dari kolom Wilayah sheet Akun)
-// kalau ada, karena WilayahAkses sering "ALL" untuk pengurus yang bertugas di satu wilayah.
-function rincianSumberWilayah_(u) {
-  const tugas = String(u.wilayah || "").trim().toUpperCase();
-  if (tugas && tugas !== "ALL") return (tugas.split(",")[0] || "").trim();
-  const wa = String(u.wilayahAkses || "").trim().toUpperCase();
-  if (wa === "ALL") return "ALL";
-  return (wa.split(",")[0] || "").trim();
-}
-
+// Kelompok wilayah dari kolom WILAYAH. Return key kelompok, atau "" kalau tidak dihitung
+// (kosong, Tasikmalaya, atau wilayah yang tidak dikenali).
 function rincianKelompokAkun_(u) {
-  const sumber = rincianSumberWilayah_(u);
-  if (sumber === "ALL") return "SEMUA";
-  if (!sumber) return "LAINNYA";
-  for (let i = 0; i < RINCIAN_KELOMPOK_WILAYAH_.length; i++) {
-    const g = RINCIAN_KELOMPOK_WILAYAH_[i];
-    for (let k = 0; k < g.kata.length; k++) {
-      if (sumber.indexOf(g.kata[k]) !== -1) return g.key;
+  const segmen = String(u.wilayah || "").toUpperCase().split(/[,;\/]/)
+    .map(function (x) { return x.trim(); }).filter(Boolean);
+  for (let i = 0; i < segmen.length; i++) {
+    const seg = segmen[i];
+    if (RINCIAN_WILAYAH_BELUM_DIHITUNG_.some(function (k) { return seg.indexOf(k) !== -1; })) continue;
+    for (let j = 0; j < RINCIAN_KELOMPOK_WILAYAH_.length; j++) {
+      const g = RINCIAN_KELOMPOK_WILAYAH_[j];
+      if (g.kata.some(function (k) { return seg.indexOf(k) !== -1; })) return g.key;
     }
   }
-  return "LAINNYA";
+  return "";
 }
 
 function buildRincianPengurusHtml_(list) {
+  const urutan = RINCIAN_PERAN_.map(function (p) { return p.key; });
+  const buatBaris = function () { const b = {}; urutan.forEach(function (k) { b[k] = 0; }); return b; };
   const baris = {};
-  const buatBaris = function () { return { PENGURUS: 0, KORWIL: 0, TIM_KERJA: 0, RELAWAN: 0 }; };
   RINCIAN_KELOMPOK_WILAYAH_.forEach(function (g) { baris[g.key] = buatBaris(); });
-  baris.SEMUA = buatBaris();
-  baris.LAINNYA = buatBaris();
   const total = buatBaris();
   let adaRole = false;
-  const namaLainnya = {};
 
-  // Satu orang dihitung sekali per kategori peran (nama sama + peran sama = 1; nama sama + peran beda = dihitung di tiap peran)
-  const namaSudah = {};
+  // 1 nama = 1 orang. Kalau nama sama muncul lagi, simpan peran tertinggi.
+  const terpilih = {};
+  const tanpaNama = [];
+  const dikecualikan = {}; // nama -> wilayah (akun di luar kelompok yang dihitung)
   (list || []).forEach(function (u) {
-    const kunciNama = String((u && u.nama) || "").trim().toUpperCase();
-    if (kunciNama) {
-      const kunci = kunciNama + "|" + rincianPeranAkun_(u || {});
-      if (namaSudah[kunci]) return;
-      namaSudah[kunci] = true;
+    u = u || {};
+    if (u.role) adaRole = true;
+    // SUPERADMIN tidak ikut dihitung (ADMIN tetap dihitung sebagai Pengurus)
+    if (String(u.role || "").toUpperCase().replace(/[\s_\-]+/g, "") === "SUPERADMIN") return;
+    const kel = rincianKelompokAkun_(u);
+    // Kunci nama: abaikan huruf besar/kecil, spasi ganda/tak terlihat, tanda baca, dan aksen
+    // (mis. "Erma  Rachmasari", "erma rachmasari." dianggap orang yang sama)
+    const nama = String(u.nama || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+    if (!kel) {
+      dikecualikan[nama || ("#" + Object.keys(dikecualikan).length)] = String(u.wilayah || "").trim() || "(kosong)";
+      return;
     }
-    if (u && u.role) adaRole = true;
-    const peran = rincianPeranAkun_(u || {});
-    const kel = rincianKelompokAkun_(u || {});
-    if (kel === "LAINNYA") namaLainnya[rincianSumberWilayah_(u || {}) || "(kosong)"] = true;
-    baris[kel][peran]++;
-    total[peran]++;
+    const peran = rincianPeranAkun_(u);
+    if (!nama) { tanpaNama.push({ peran: peran, kel: kel }); return; }
+    const ada = terpilih[nama];
+    if (!ada || urutan.indexOf(peran) < urutan.indexOf(ada.peran)) terpilih[nama] = { peran: peran, kel: kel };
   });
+  const hitung = function (o) { baris[o.kel][o.peran]++; total[o.peran]++; };
+  Object.keys(terpilih).forEach(function (n) { hitung(terpilih[n]); });
+  tanpaNama.forEach(hitung);
 
-  const jumlah = function (b) { return b.PENGURUS + b.KORWIL + b.TIM_KERJA + b.RELAWAN; };
+  // Akun yang namanya sudah terhitung di wilayah lain tidak dianggap "dikecualikan"
+  const namaDikecualikan = Object.keys(dikecualikan).filter(function (n) { return !terpilih[n]; });
+  const wilayahDikecualikan = {};
+  namaDikecualikan.forEach(function (n) { wilayahDikecualikan[dikecualikan[n]] = true; });
+
+  const jumlah = function (b) { return urutan.reduce(function (a, k) { return a + b[k]; }, 0); };
   const gridPeran = function (b, warna) {
-    return '<div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px;">' +
+    return '<div style="display:grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 12px;">' +
       RINCIAN_PERAN_.map(function (p) {
-        return '<div style="text-align:center; background: var(--glass-border); border-radius: 10px; padding: 8px 2px;">' +
-          '<div style="font-size: 17px; font-weight: 700; color:' + (b[p.key] ? warna : 'var(--text-muted)') + ';">' + b[p.key] + '</div>' +
-          '<div style="font-size: 9.5px; color: var(--text-secondary); margin-top: 2px;">' + p.label + '</div>' +
+        return '<div style="text-align:center; background: var(--glass-border); border-radius: 10px; padding: 8px 1px;">' +
+          '<div style="font-size: 16px; font-weight: 700; color:' + (b[p.key] ? warna : 'var(--text-muted)') + ';">' + b[p.key] + '</div>' +
+          '<div style="font-size: 9px; color: var(--text-secondary); margin-top: 2px;">' + p.label + '</div>' +
         '</div>';
       }).join("") + '</div>';
   };
@@ -21393,13 +21407,16 @@ function buildRincianPengurusHtml_(list) {
       '</div>' + gridPeran(b, warna) + '</div>';
   };
 
-  let html = kartu("Total Semua Wilayah", "Pengurus, Korwil, Tim Kerja & Relawan", "groups", "#22C55E", total);
+  let html = kartu("Total Dihitung", "Nama yang sama dihitung satu kali", "groups", "#22C55E", total);
   RINCIAN_KELOMPOK_WILAYAH_.forEach(function (g) {
     html += kartu(g.label, g.sub, g.icon, g.warna, baris[g.key]);
   });
-  if (jumlah(baris.SEMUA) > 0) html += kartu("Akses Semua Wilayah", "Akun yang tidak terikat satu wilayah", "public", "#C084FC", baris.SEMUA);
-  if (jumlah(baris.LAINNYA) > 0) html += kartu("Wilayah Lainnya", "Tidak dikenali: " + Object.keys(namaLainnya).join(", "), "more_horiz", "#94A3B8", baris.LAINNYA);
 
+  if (namaDikecualikan.length) {
+    html += '<div style="font-size:10.5px; color: var(--text-muted); text-align:center; margin: 0 0 12px; line-height:1.5;">' +
+      namaDikecualikan.length + ' akun belum dihitung (Tasikmalaya / wilayah di luar Jabodetabek & Surabaya Raya): ' +
+      escapeHtmlHub(Object.keys(wilayahDikecualikan).join(", ")) + '</div>';
+  }
   if (!adaRole && (list || []).length) {
     html += '<div style="font-size:10.5px; color: var(--text-muted); text-align:center; margin: 0 0 12px;">Data peran akun belum dikirim server, jadi pembagian dihitung dari jabatan.</div>';
   }
