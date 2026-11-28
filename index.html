@@ -10342,18 +10342,10 @@ function loadBerandaStats() {
   };
   if (berandaStatsCache.dashboard) terapkanDashboardBeranda(berandaStatsCache.dashboard);
 
-  // Aktivitas Hari Ini -> Donasi Midtrans perlu verifikasi (PENDING /
-  // PERLU_DICEK_FRAUD)
-  const terapkanVerifikasiBeranda = function (data) {
-    const elVer = document.getElementById("aktDonasiVerifikasiText");
-    if (elVer) {
-      const jumlah = (data && data.total) || 0;
-      elVer.textContent = jumlah > 0
-        ? jumlah + " donasi Midtrans perlu verifikasi"
-        : "Semua donasi Midtrans terverifikasi";
-    }
-  };
-  if (berandaStatsCache.verifikasi) terapkanVerifikasiBeranda(berandaStatsCache.verifikasi);
+  // Aktivitas Hari Ini -> Pengurus yang sedang online (heartbeat, lihat pingOnlineSekarang_)
+  renderOnlineBeranda_();
+  pingOnlineSekarang_();
+  mulaiPingOnline_();
 
   // Aktivitas Terbaru (kartu Beranda paling bawah) -- tampilin dulu dari
   // cache kalau ada, biar langsung keliatan tanpa nunggu server.
@@ -10518,15 +10510,6 @@ function loadBerandaStats() {
         if (elLogin) elLogin.textContent = "Gagal memuat data login";
       }
 
-      // 3) Donasi Perlu Verifikasi
-      if (bundle.donasiVerifikasi) {
-        berandaStatsCache.verifikasi = bundle.donasiVerifikasi;
-        terapkanVerifikasiBeranda(bundle.donasiVerifikasi);
-      } else if (!berandaStatsCache.verifikasi) {
-        const elVer = document.getElementById("aktDonasiVerifikasiText");
-        if (elVer) elVer.textContent = "Gagal memuat data donasi";
-      }
-
       // 4) Aktivitas Terbaru
       if (bundle.aktivitasTerbaru) {
         berandaStatsCache.aktivitas = bundle.aktivitasTerbaru;
@@ -10566,10 +10549,6 @@ function loadBerandaStats() {
         if (elAkt) elAkt.textContent = "Gagal memuat data pengurus";
         const elLogin = document.getElementById("aktLoginHariIniText");
         if (elLogin) elLogin.textContent = "Gagal memuat data login";
-      }
-      if (!berandaStatsCache.verifikasi) {
-        const elVer = document.getElementById("aktDonasiVerifikasiText");
-        if (elVer) elVer.textContent = "Gagal memuat data donasi";
       }
       if (!berandaStatsCache.aktivitas) {
         renderAktivitasTerbaru(null, true);
@@ -12565,20 +12544,135 @@ function tampilkanMotivasiKeluhan() {
 // "Aktivitas Hari Ini" bagian pengurus di-klik). Pakai modal Info yang udah
 // ada di app ini (showModal), gak perlu bikin UI baru.
 function showDaftarPengurusBelumLoginLama() {
-  const daftar = window._daftarPengurusBelumLoginLama || [];
+  const daftar = (window._daftarPengurusBelumLoginLama || []).slice();
   if (daftar.length === 0) {
     showModal("Pengurus Belum Login Lama", "Semua pengurus aktif login dalam " + HARI_AMBANG_LOGIN_LAMA_FE + " hari terakhir.");
     return;
   }
-  const isiHtml = daftar
-    .map(function (p) {
-      const ket = p.hariBerlalu === null ? "belum pernah login" : (p.hariBerlalu + " hari lalu");
-      return "<div style=\"padding: 6px 0; border-bottom: 1px solid var(--glass-border);\">" + escapeHtmlHub(p.nama) + " <span style=\"color: var(--text-muted); font-size: 11px;\">(" + ket + ")</span></div>";
-    })
-    .join("");
-  showModal("Pengurus Belum Login Lama", isiHtml);
+
+  // Urut: belum pernah login dulu, lalu yang paling lama tidak login.
+  daftar.sort(function (a, b) {
+    const ha = a.hariBerlalu === null ? 99999 : a.hariBerlalu;
+    const hb = b.hariBerlalu === null ? 99999 : b.hariBerlalu;
+    return hb - ha;
+  });
+
+  // Kategori: belum pernah / > 30 hari / 15-30 hari
+  function kategori(p) {
+    if (p.hariBerlalu === null) return { k: "belum", warna: "#F87171", bg: "rgba(248,113,113,0.15)", label: "Belum pernah login" };
+    if (p.hariBerlalu > 30) return { k: "lama", warna: "#FB923C", bg: "rgba(251,146,60,0.15)", label: p.hariBerlalu + " hari lalu" };
+    return { k: "sedang", warna: "#FBBF24", bg: "rgba(251,191,36,0.15)", label: p.hariBerlalu + " hari lalu" };
+  }
+  const hitung = { belum: 0, lama: 0, sedang: 0 };
+  daftar.forEach(function (p) { hitung[kategori(p).k]++; });
+
+  const chip = function (angka, label, warna, bg) {
+    return '<div style="flex:1; background:' + bg + '; border-radius:12px; padding:8px 4px; text-align:center;">' +
+      '<div style="font-size:18px; font-weight:700; color:' + warna + '; line-height:1.1;">' + angka + '</div>' +
+      '<div style="font-size:9.5px; color:var(--text-secondary); margin-top:2px;">' + label + '</div></div>';
+  };
+
+  let html = '<div style="text-align:left;">';
+  html += '<div style="display:flex; gap:6px; margin-bottom:12px;">' +
+    chip(hitung.belum, "Belum pernah", "#F87171", "rgba(248,113,113,0.12)") +
+    chip(hitung.lama, "&gt; 30 hari", "#FB923C", "rgba(251,146,60,0.12)") +
+    chip(hitung.sedang, "15–30 hari", "#FBBF24", "rgba(251,191,36,0.12)") +
+    '</div>';
+  html += '<input type="text" placeholder="Cari nama..." oninput="filterDaftarBelumLogin_(this.value)" ' +
+    'style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:12px; background:var(--bg-navy); border:1px solid var(--glass-border-strong); color:var(--text-primary); font-size:12.5px; margin-bottom:10px;">';
+  html += '<div id="daftarBelumLoginWrap" style="max-height:46vh; overflow-y:auto; -webkit-overflow-scrolling:touch;">';
+
+  daftar.forEach(function (p) {
+    const kat = kategori(p);
+    const nama = String(p.nama || "").trim();
+    const inisial = (nama.charAt(0) || "?").toUpperCase();
+    let wil = String(p.wilayah || "").trim();
+    if (wil.toUpperCase() === "ALL") wil = "Semua Wilayah";
+    html += '<div class="rowBelumLogin" data-nama="' + escapeHtmlHub(nama.toLowerCase()) + '" ' +
+      'style="display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--glass-border);">' +
+      '<div style="width:30px; height:30px; border-radius:50%; background:' + kat.bg + '; color:' + kat.warna + '; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0;">' + escapeHtmlHub(inisial) + '</div>' +
+      '<div style="flex:1; min-width:0;">' +
+        '<div style="font-size:12.5px; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtmlHub(nama) + '</div>' +
+        (wil ? '<div style="font-size:10.5px; color:var(--text-muted);">' + escapeHtmlHub(wil) + '</div>' : '') +
+      '</div>' +
+      '<span style="font-size:10px; font-weight:700; color:' + kat.warna + '; background:' + kat.bg + '; padding:3px 8px; border-radius:999px; white-space:nowrap; flex-shrink:0;">' + escapeHtmlHub(kat.label) + '</span>' +
+    '</div>';
+  });
+  html += '<div id="daftarBelumLoginKosong" style="display:none; text-align:center; font-size:12px; color:var(--text-muted); padding:16px 0;">Tidak ada nama yang cocok.</div>';
+  html += '</div></div>';
+
+  showModal("Belum Login Lama (" + daftar.length + ")", html);
+}
+
+// Saring daftar nama di modal "Belum Login Lama" sesuai teks pencarian.
+function filterDaftarBelumLogin_(teks) {
+  const kunci = String(teks || "").trim().toLowerCase();
+  const baris = document.querySelectorAll("#daftarBelumLoginWrap .rowBelumLogin");
+  let tampil = 0;
+  baris.forEach(function (el) {
+    const cocok = !kunci || (el.getAttribute("data-nama") || "").indexOf(kunci) !== -1;
+    el.style.display = cocok ? "flex" : "none";
+    if (cocok) tampil++;
+  });
+  const kosong = document.getElementById("daftarBelumLoginKosong");
+  if (kosong) kosong.style.display = tampil === 0 ? "block" : "none";
 }
 const HARI_AMBANG_LOGIN_LAMA_FE = 14; // cuma buat teks di modal, samakan sama HARI_AMBANG_LOGIN_LAMA di backend
+
+// ============================================================
+// 🟢 PENGURUS SEDANG ONLINE (Aktivitas Hari Ini, Beranda)
+// Heartbeat ke server tiap 3 menit selama aplikasi terbuka & terlihat.
+// Server menganggap online kalau ping terakhir <= 5 menit. Hasilnya
+// (jumlah + daftar nama) dikembalikan di respons ping yang sama.
+// ============================================================
+const ONLINE_PING_INTERVAL_MS_ = 3 * 60 * 1000;
+let onlinePingTimer_ = null;
+window._dataOnline = null;
+
+function renderOnlineBeranda_() {
+  const el = document.getElementById("aktOnlineText");
+  if (!el) return;
+  const d = window._dataOnline;
+  if (!d) { el.textContent = "Memuat pengurus online…"; return; }
+  el.textContent = d.total > 0
+    ? d.total + " pengurus sedang online"
+    : "Belum ada pengurus lain yang online";
+}
+
+function pingOnlineSekarang_() {
+  if (!authToken || document.hidden) return;
+  callGASWithRetry_("pingOnline", [authToken], { maxAttempts: 1, timeoutMs: 15000 })
+    .then(function (data) {
+      window._dataOnline = data || { total: 0, daftar: [] };
+      renderOnlineBeranda_();
+    })
+    .catch(function () { /* senyap: tidak mengganggu pemakaian */ });
+}
+
+function mulaiPingOnline_() {
+  if (onlinePingTimer_) return; // sudah jalan
+  onlinePingTimer_ = setInterval(pingOnlineSekarang_, ONLINE_PING_INTERVAL_MS_);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) pingOnlineSekarang_();
+  });
+}
+
+function showDaftarOnlineSekarang() {
+  const d = window._dataOnline;
+  if (!d || !d.daftar || d.daftar.length === 0) {
+    showModal("Sedang Online", "Belum ada pengurus lain yang sedang membuka aplikasi.");
+    return;
+  }
+  const isiHtml = d.daftar.map(function (p) {
+    let wil = String(p.wilayah || "").trim();
+    if (wil.toUpperCase() === "ALL") wil = "Semua Wilayah";
+    const ket = [wil, p.menit <= 0 ? "baru saja" : (p.menit + " mnt lalu")].filter(Boolean).join(" · ");
+    return "<div style=\"padding: 6px 0; border-bottom: 1px solid var(--glass-border);\">" +
+      "<span style=\"color:#22C55E;\">●</span> " + escapeHtmlHub(p.nama) +
+      " <span style=\"color: var(--text-muted); font-size: 11px;\">(" + escapeHtmlHub(ket) + ")</span></div>";
+  }).join("");
+  showModal("Sedang Online (" + d.total + ")", isiHtml);
+}
 
 // Nampilin daftar nama pengurus yang login HARI INI (dipanggil pas kartu
 // "Aktivitas Hari Ini" bagian "Login Hari Ini" di-klik). Pola sama persis
@@ -12926,9 +13020,9 @@ function renderContent() {
             <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(251, 191, 36, 0.15); color: #FBBF24; display: flex; align-items: center; justify-content: center;"><span class="material-symbols-outlined" style="font-size: 14px; font-weight: 800;">warning</span></div>
             <span id="aktPengurusLamaText" style="font-size: 12.5px;">Memuat data pengurus…</span>
           </div>
-          <div id="aktDonasiVerifikasiWrap" style="display: flex; align-items: center; gap: 12px;">
-            <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(59, 130, 246, 0.15); color: #60A5FA; display: flex; align-items: center; justify-content: center;"><span class="material-symbols-outlined" style="font-size: 14px; font-weight: 800;">lock</span></div>
-            <span id="aktDonasiVerifikasiText" style="font-size: 12.5px;">Memuat data donasi…</span>
+          <div id="aktOnlineWrap" style="display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick="showDaftarOnlineSekarang()">
+            <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(34, 211, 238, 0.15); color: #22D3EE; display: flex; align-items: center; justify-content: center;"><span class="material-symbols-outlined" style="font-size: 14px; font-weight: 800;">wifi</span></div>
+            <span id="aktOnlineText" style="font-size: 12.5px;">Memuat pengurus online…</span>
           </div>
         </div>
       </div>
