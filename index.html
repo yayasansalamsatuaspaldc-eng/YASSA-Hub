@@ -21327,10 +21327,17 @@ function rincianPeranAkun_(u) {
   return "PENGURUS";
 }
 
+// Teks wilayah akun: kolom WILAYAH; kalau server tidak mengirimnya / kosong, pakai WilayahAkses.
+function rincianTeksWilayah_(u) {
+  const w = String((u && u.wilayah) || "").trim();
+  if (w) return w;
+  return String((u && u.wilayahAkses) || "").trim();
+}
+
 // Kelompok wilayah dari kolom WILAYAH. Return key kelompok, atau "" kalau tidak dihitung
 // (kosong, Tasikmalaya, atau wilayah yang tidak dikenali).
 function rincianKelompokAkun_(u) {
-  const segmen = String(u.wilayah || "").toUpperCase().split(/[,;\/]/)
+  const segmen = rincianTeksWilayah_(u).toUpperCase().split(/[,;\/]/)
     .map(function (x) { return x.trim(); }).filter(Boolean);
   for (let i = 0; i < segmen.length; i++) {
     const seg = segmen[i];
@@ -21366,7 +21373,7 @@ function buildRincianPengurusHtml_(list) {
     const nama = String(u.nama || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
       .toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
     if (!kel) {
-      dikecualikan[nama || ("#" + Object.keys(dikecualikan).length)] = String(u.wilayah || "").trim() || "(kosong)";
+      dikecualikan[nama || ("#" + Object.keys(dikecualikan).length)] = rincianTeksWilayah_(u) || "(kosong)";
       return;
     }
     const peran = rincianPeranAkun_(u);
@@ -21381,7 +21388,7 @@ function buildRincianPengurusHtml_(list) {
   // Akun yang namanya sudah terhitung di wilayah lain tidak dianggap "dikecualikan"
   const namaDikecualikan = Object.keys(dikecualikan).filter(function (n) { return !terpilih[n]; });
   const wilayahDikecualikan = {};
-  namaDikecualikan.forEach(function (n) { wilayahDikecualikan[dikecualikan[n]] = true; });
+  namaDikecualikan.forEach(function (n) { const w = dikecualikan[n]; wilayahDikecualikan[w] = (wilayahDikecualikan[w] || 0) + 1; });
 
   const jumlah = function (b) { return urutan.reduce(function (a, k) { return a + b[k]; }, 0); };
   const gridPeran = function (b, warna) {
@@ -21415,7 +21422,7 @@ function buildRincianPengurusHtml_(list) {
   if (namaDikecualikan.length) {
     html += '<div style="font-size:10.5px; color: var(--text-muted); text-align:center; margin: 0 0 12px; line-height:1.5;">' +
       namaDikecualikan.length + ' akun belum dihitung (Tasikmalaya / wilayah di luar Jabodetabek & Surabaya Raya): ' +
-      escapeHtmlHub(Object.keys(wilayahDikecualikan).join(", ")) + '</div>';
+      escapeHtmlHub(Object.keys(wilayahDikecualikan).map(function (w) { return w + " (" + wilayahDikecualikan[w] + ")"; }).join(", ")) + '</div>';
   }
   if (!adaRole && (list || []).length) {
     html += '<div style="font-size:10.5px; color: var(--text-muted); text-align:center; margin: 0 0 12px;">Data peran akun belum dikirim server, jadi pembagian dihitung dari jabatan.</div>';
