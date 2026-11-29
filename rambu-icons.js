@@ -52,8 +52,63 @@
     logout: cir(R, '<path d="M18 32h22M33 24l8 8-8 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'),
     lock: '<circle cx="32" cy="32" r="29" fill="#fff" stroke="' + R + '" stroke-width="6"/><rect x="21" y="29" width="22" height="16" rx="3" fill="' + K + '"/><path d="M25 29v-5a7 7 0 0 1 14 0v5" fill="none" stroke="' + K + '" stroke-width="4"/>'
   };
+
+  /* ===== Menu aplikasi di tab App (memakai iconSvg() bawaan app) ===== */
+  var N = {
+    home: M.home, users: M.group, heart: M.favorite, user: M.person, check: M.check_circle,
+    wallet: M.account_balance_wallet, piggy: M.account_balance_wallet,
+    clipboard: M.receipt_long, receipt: M.receipt_long, list: M.receipt_long, edit: M.edit_note,
+    history: M.schedule, bookopen: M.school, logout: M.logout, lock: M.lock, mapPin: M.location_on,
+    shield: '<circle cx="32" cy="32" r="29" fill="#fff" stroke="' + R + '" stroke-width="6"/><path d="M32 15 19 20v11c0 9 6 14 13 17 7-3 13-8 13-17V20Z" fill="' + K + '"/>',
+    chart: sq(B, '<path d="M18 46V30M30 46V18M42 46V34" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'),
+    calendar: sq(B, '<rect x="16" y="20" width="32" height="28" rx="3" fill="none" stroke="#fff" stroke-width="4"/><path d="M16 29h32M24 14v8M40 14v8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'),
+    userplus: dia('<circle cx="26" cy="25" r="5" fill="' + K + '"/><path d="M17 43a9 9 0 0 1 18 0Z" fill="' + K + '"/><path d="M43 24v12M37 30h12" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/>'),
+    printer: sq(B, '<path d="M23 25v-9h18v9M23 44h-7V27h32v17h-7M23 38h18v12H23Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>'),
+    gift: dia('<path d="M20 28h24v6H20ZM22 34h20v11H22ZM32 28v17" fill="' + K + '" stroke="' + Y + '" stroke-width="2"/>'),
+    package: sq(B, '<path d="M32 14 48 22v20L32 50 16 42V22ZM16 22l16 8 16-8M32 30v20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>'),
+    more: '<circle cx="32" cy="32" r="29" fill="#64748B" ' + ring + '/><circle cx="20" cy="32" r="3.5" fill="#fff"/><circle cx="32" cy="32" r="3.5" fill="#fff"/><circle cx="44" cy="32" r="3.5" fill="#fff"/>',
+    cloud: sq(B, '<path d="M22 44a9 9 0 1 1 3-17 11 11 0 0 1 21 4 7 7 0 0 1-2 13Z" fill="#fff"/>'),
+    settings: cir(B, '<circle cx="32" cy="32" r="8" fill="none" stroke="#fff" stroke-width="5"/><path d="M32 14v6M32 44v6M14 32h6M44 32h6M19 19l4 4M41 41l4 4M45 19l-4 4M23 41l-4 4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'),
+    mail: sq(B, '<rect x="14" y="20" width="36" height="24" rx="3" fill="none" stroke="#fff" stroke-width="4"/><path d="m16 24 16 12 16-12" fill="none" stroke="#fff" stroke-width="4"/>'),
+    phone: sq(B, '<path d="M22 16h8l3 9-5 3a20 20 0 0 0 8 8l3-5 9 3v8a4 4 0 0 1-4 4A28 28 0 0 1 18 20a4 4 0 0 1 4-4Z" fill="#fff"/>'),
+    smartphone: sq(B, '<rect x="20" y="12" width="24" height="40" rx="4" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="45" r="2" fill="#fff"/>'),
+    award: dia('<path d="M32 19l4 9 10 1-7.5 6.5 2.5 10L32 40l-9 5.5 2.5-10L18 29l10-1Z" fill="' + K + '"/>')
+  };
+  function wrapIconSvg() {
+    var orig = window.iconSvg;
+    if (typeof orig !== "function" || orig.__rambu) return;
+    var f = function (name, color, size) {
+      var g = N[name];
+      if (!g) return orig.apply(this, arguments);
+      size = size || 22;
+      return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 64 64" aria-hidden="true">' + g + '</svg>';
+    };
+    f.__rambu = true;
+    window.iconSvg = f;
+  }
+  wrapIconSvg();
+  /* Menu tertentu diberi rambu khusus berdasarkan namanya */
+  var BY_LABEL = { "Data Anak": M.diversity_1, "Data KK": M.group, "Anak Yatim": M.diversity_1, "Yatim Piatu": M.diversity_3, "Disabilitas": M.accessible };
+  function fixLabels(root) {
+    var ls = (root.querySelectorAll ? root.querySelectorAll(".menu-item .menu-label") : []);
+    for (var i = 0; i < ls.length; i++) {
+      var g = BY_LABEL[ls[i].textContent.trim()];
+      var ic = ls[i].parentNode.querySelector(".menu-icon");
+      if (g && ic && ic.getAttribute("data-rambu-label") !== "1") {
+        ic.setAttribute("data-rambu-label", "1");
+        ic.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true">' + g + '</svg>';
+      }
+    }
+  }
   var css = document.createElement("style");
-  css.textContent = ".material-symbols-outlined.rambu{display:inline-flex!important;align-items:center;justify-content:center;width:1em;height:1em;overflow:visible;font-variation-settings:normal}.material-symbols-outlined.rambu svg{width:1em;height:1em;display:block;overflow:visible;pointer-events:none}";
+  css.textContent = ".material-symbols-outlined.rambu{display:inline-flex!important;align-items:center;justify-content:center;width:1em;height:1em;overflow:visible;font-variation-settings:normal}.material-symbols-outlined.rambu svg{width:1em;height:1em;display:block;overflow:visible;pointer-events:none}"
+    + ".menu-grid .menu-item{background:#0B7A4B!important;border:3px solid #fff!important;outline:2px solid #0B7A4B;outline-offset:0;border-radius:10px!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)!important;padding:14px 10px!important}"
+    + ".menu-grid .menu-item:last-child{background:#3A4048!important;outline-color:#3A4048}"
+    + ".menu-grid .menu-item .menu-icon{background:transparent!important;width:58px!important;height:58px!important;border-radius:0!important}"
+    + ".menu-grid .menu-item .menu-icon svg{width:100%!important;height:100%!important;overflow:visible}"
+    + ".menu-grid .menu-item .menu-label{color:#fff!important;font-size:15px!important;letter-spacing:.02em}"
+    + ".menu-grid .menu-item .menu-desc{color:rgba(255,255,255,.9)!important}"
+    + ".app-sub-head{padding-bottom:12px;border-bottom:4px dashed #FFC20E;margin-bottom:14px}";
   document.head.appendChild(css);
   function fix(el) {
     var t = el.textContent;
@@ -65,6 +120,7 @@
     el.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><desc>' + t + '</desc>' + g + '</svg>';
   }
   function scan(root) {
+    wrapIconSvg(); if (root.nodeType === 1) fixLabels(root);
     if (root.nodeType !== 1) { if (root.parentElement && root.parentElement.classList.contains("material-symbols-outlined")) fix(root.parentElement); return; }
     if (root.classList.contains("material-symbols-outlined")) fix(root);
     var l = root.querySelectorAll ? root.querySelectorAll(".material-symbols-outlined") : [];
