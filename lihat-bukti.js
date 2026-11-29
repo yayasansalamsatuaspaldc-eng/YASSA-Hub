@@ -1,4 +1,4 @@
-/* YASSA GOPAY – tombol "Lihat bukti" (khusus ADMIN / SUPERADMIN)
+/* YASSA GOPAY – tombol "Lihat bukti" di setiap wilayah pada "Rincian per Wilayah" (khusus ADMIN / SUPERADMIN)
    Hanya untuk layar Program BASO, BADIK, BATAN (dibuka dari "PILIH PROGRAM YASSA" di Beranda).
    GO-PAY, SAPA, dan PEDAS TIDAK disentuh.
    Data diambil dari fungsi backend yang sama dengan halaman rekap: getRekapBaso / getRekapBadik / getRekapBatan.
@@ -47,6 +47,7 @@
     ".lb-nav{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}" +
     ".lb-nav b{font-size:14px}.lb-nav button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-size:18px;cursor:pointer}" +
     ".lb-info{font-size:11px;opacity:.7;margin-bottom:10px}" +
+    ".lb-reg{width:100%;flex-basis:100%;margin-top:6px}.lb-btn-sm{width:auto;margin-top:0;padding:6px 12px;font-size:11.5px;border-radius:99px;gap:6px}" +
     ".lb-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:8px;border-radius:12px;border:1px solid rgba(128,128,128,.25);background:rgba(128,128,128,.07)}" +
     ".lb-thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0;background:rgba(128,128,128,.2)}" +
     ".lb-main{flex:1;min-width:0}.lb-t{font-size:12.5px;font-weight:700}.lb-s{font-size:11px;opacity:.75;margin-top:2px}" +
@@ -66,50 +67,71 @@
     sheet.setAttribute("aria-modal", "true");
     sheet.innerHTML = '<div class="lb-panel"><div class="lb-head">' + SIGN + '<h3 id="lbTitle">Bukti</h3>' +
       '<button type="button" class="lb-x" id="lbClose" aria-label="Tutup">&times;</button></div>' +
-      '<div class="lb-nav"><button type="button" id="lbPrev" aria-label="Bulan sebelumnya">&lsaquo;</button><b id="lbBulan"></b>' +
-      '<button type="button" id="lbNext" aria-label="Bulan berikutnya">&rsaquo;</button></div><div id="lbBody"></div></div>';
+      '<div class="lb-info" id="lbSub"></div><div id="lbBody"></div></div>';
     document.body.appendChild(sheet);
     sheet.addEventListener("click", function (e) { if (e.target === sheet) tutup(); });
     document.getElementById("lbClose").onclick = tutup;
-    document.getElementById("lbPrev").onclick = function () { geser(-1); };
-    document.getElementById("lbNext").onclick = function () { geser(1); };
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") tutup(); });
     return sheet;
   }
-  function tutup() { if (sheet) sheet.classList.remove("open"); }
-  function geser(d) {
-    var b = st.bulan + d, t = st.tahun;
-    if (b < 1) { b = 12; t--; } else if (b > 12) { b = 1; t++; }
-    st.bulan = b; st.tahun = t;
-    muat();
+  function tutup() { if (sheet) sheet.classList.remove("open"); st.token++; }
+
+  /* Ambil nama bulan (dan tahun) dari teks keterangan, mis. "September" atau "Agustus, September 2026" */
+  function bacaBulan(ket, tahunDefault) {
+    var t = String(ket || "").toLowerCase(), out = [];
+    for (var i = 1; i <= 12; i++) { if (t.indexOf(BULAN[i].toLowerCase()) !== -1) out.push(i); }
+    var th = (t.match(/\b(20\d\d)\b/) || [])[1];
+    return { bulan: out, tahun: th ? Number(th) : tahunDefault };
+  }
+  function tahunProgram(key) {
+    try {
+      var cfg = PROGRAM_TERSALUR_CFG_[key];
+      var d = berandaStatsCache[cfg.statsKey];
+      if (d && d.tahun) return Number(d.tahun);
+    } catch (e) {}
+    return new Date().getFullYear();
   }
 
-  function buka(key) {
-    if (!isAdmin()) return;
+  function buka(key, wilayah, ket) {
+    if (!isAdmin() || !wilayah) return;
     var now = new Date();
-    st.key = key; st.bulan = now.getMonth() + 1; st.tahun = now.getFullYear();
+    var th = tahunProgram(key);
+    var bc = bacaBulan(ket, th);
+    var daftar = bc.bulan.slice();
+    if (!daftar.length) {
+      var maks = (bc.tahun === now.getFullYear()) ? now.getMonth() + 1 : 12;
+      for (var m = 1; m <= maks; m++) daftar.push(m);
+    }
+    st.key = key; st.wilayah = wilayah; st.bulan = daftar; st.tahun = bc.tahun;
     ensureSheet();
-    document.getElementById("lbTitle").textContent = "Bukti Program " + KEYS[key];
+    document.getElementById("lbTitle").textContent = "Bukti " + KEYS[key] + " \u00b7 " + wilayah;
+    document.getElementById("lbSub").textContent = (bc.bulan.length ? daftar.map(function (m) { return BULAN[m]; }).join(", ") : "Semua bulan") + " " + bc.tahun;
     sheet.classList.add("open");
     muat();
   }
 
   function muat() {
     var body = document.getElementById("lbBody");
-    document.getElementById("lbBulan").textContent = BULAN[st.bulan] + " " + st.tahun;
-    body.innerHTML = '<div class="lb-state">Memuat bukti ' + KEYS[st.key] + '...</div>';
-    var my = ++st.token, key = st.key;
+    body.innerHTML = '<div class="lb-state">Memuat bukti ' + esc(st.wilayah) + '...</div>';
+    var my = ++st.token, key = st.key, wil = st.wilayah, th = st.tahun;
     var fn = "getRekap" + key.charAt(0).toUpperCase() + key.slice(1);
-    var call;
-    try { call = callGASWithRetry_(fn, [authToken, st.bulan, st.tahun, "ALL"]); }
-    catch (e) { call = Promise.reject(e); }
-    call.then(function (data) { if (my === st.token) tampil(data, key); })
-      .catch(function (err) {
-        if (my !== st.token) return;
-        body.innerHTML = '<div class="lb-state">Gagal memuat: ' + esc(err && err.message || err) +
+    var janji = st.bulan.map(function (bln) {
+      var call;
+      try { call = callGASWithRetry_(fn, [authToken, bln, th, wil]); } catch (e) { call = Promise.reject(e); }
+      return call.then(function (d) { return { bulan: bln, baris: (d && d.baris) || [] }; })
+        .catch(function (err) { return { bulan: bln, err: err }; });
+    });
+    Promise.all(janji).then(function (hasil) {
+      if (my !== st.token) return;
+      var gagal = hasil.filter(function (h) { return h.err; });
+      if (gagal.length === hasil.length) {
+        body.innerHTML = '<div class="lb-state">Gagal memuat: ' + esc(gagal[0].err && gagal[0].err.message || gagal[0].err) +
           '<br><button type="button" class="lb-retry" id="lbRetry">Coba lagi</button></div>';
         var r = document.getElementById("lbRetry"); if (r) r.onclick = muat;
-      });
+        return;
+      }
+      tampil(hasil, key, gagal.length);
+    });
   }
 
   function daftarBukti(key, b) {
@@ -120,18 +142,19 @@
     return out;
   }
 
-  function tampil(data, key) {
+  function tampil(hasil, key, jmlGagal) {
     var body = document.getElementById("lbBody");
-    var baris = (data && data.baris) || [];
-    if (!baris.length) { body.innerHTML = '<div class="lb-state">Belum ada data bantuan ' + KEYS[key] + ' bulan ini.</div>'; return; }
+    var rows = [];
+    hasil.forEach(function (h) { (h.baris || []).forEach(function (b) { rows.push({ b: b, bulan: h.bulan }); }); });
+    if (!rows.length) { body.innerHTML = '<div class="lb-state">Belum ada data bantuan ' + KEYS[key] + ' untuk wilayah ini.</div>'; return; }
     var adaBukti = 0, html = "";
-    baris.forEach(function (b) {
-      var list = daftarBukti(key, b);
+    rows.forEach(function (r) {
+      var b = r.b, list = daftarBukti(key, b);
       if (list.length) adaBukti++;
       var thumb = list.length ? '<img class="lb-thumb" loading="lazy" alt="" src="' + esc(list[0].url) + '" onerror="this.style.display=\'none\'">' : "";
       html += '<div class="lb-row">' + thumb + '<div class="lb-main">' +
         '<div class="lb-t">' + esc(b.jenisBantuan) + ' &middot; ' + rp(b.nilai) + '</div>' +
-        '<div class="lb-s">' + esc(b.penerima) + (b.wilayah ? ' &middot; ' + esc(b.wilayah) : '') + '</div>' +
+        '<div class="lb-s">' + esc(b.penerima) + ' &middot; ' + esc(BULAN[r.bulan]) + '</div>' +
         (list.length
           ? '<div class="lb-links">' + list.map(function (x) {
               return '<a class="lb-link" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + SIGN.replace(/width="22" height="22"/, 'width="14" height="14"') + esc(x.label) + '</a>';
@@ -139,21 +162,36 @@
           : '<div class="lb-none">Belum ada bukti</div>') +
         '</div></div>';
     });
-    body.innerHTML = '<div class="lb-info">' + adaBukti + ' dari ' + baris.length + ' bantuan sudah punya bukti</div>' + html;
+    body.innerHTML = '<div class="lb-info">' + adaBukti + ' dari ' + rows.length + ' bantuan sudah punya bukti' +
+      (jmlGagal ? ' (' + jmlGagal + ' bulan gagal dimuat)' : '') + '</div>' + html;
   }
 
-  function sisip(key) {
-    if (!KEYS[key] || !isAdmin()) return;
-    var host = document.querySelector("#programGopayContent .pg-summary-card");
-    if (!host || host.querySelector(".lb-btn")) return;
+  /* Tombol "Lihat bukti" di tiap wilayah anggota / kartu wilayah tunggal */
+  function buatTombol(key, wilayah, ket) {
+    var wrap = document.createElement("div");
+    wrap.className = "lb-reg";
     var btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "lb-btn";
-    btn.style.borderColor = "#FFC20E";
-    btn.innerHTML = SIGN + "<span>Lihat bukti</span>";
-    btn.onclick = function () { buka(key); };
-    var note = host.querySelector(".pg-summary-note");
-    if (note) host.insertBefore(btn, note); else host.appendChild(btn);
+    btn.className = "lb-btn lb-btn-sm";
+    btn.innerHTML = SIGN.replace(/width="22" height="22"/, 'width="18" height="18"') + "<span>Lihat bukti</span>";
+    btn.onclick = function (e) { e.stopPropagation(); buka(key, wilayah, ket); };
+    wrap.appendChild(btn);
+    return wrap;
+  }
+  function sisip(key) {
+    if (!KEYS[key] || !isAdmin()) return;
+    var root = document.getElementById("programGopayContent");
+    if (!root) return;
+    root.querySelectorAll(".pg-member-row").forEach(function (row) {
+      if (row.querySelector(".lb-reg")) return;
+      var nm = row.querySelector(".pg-member-name"), kt = row.querySelector(".pg-region-ket");
+      if (nm) row.appendChild(buatTombol(key, nm.textContent.trim(), kt ? kt.textContent : ""));
+    });
+    root.querySelectorAll(".pg-region-card:not(.is-cluster)").forEach(function (card) {
+      if (card.querySelector(".lb-reg")) return;
+      var nm = card.querySelector(".pg-region-name"), kt = card.querySelector(".pg-region-ket");
+      if (nm) card.appendChild(buatTombol(key, nm.textContent.trim(), kt ? kt.textContent : ""));
+    });
   }
 
   function bungkus() {
