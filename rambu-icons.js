@@ -102,13 +102,25 @@
   }
   var css = document.createElement("style");
   css.textContent = ".material-symbols-outlined.rambu{display:inline-flex!important;align-items:center;justify-content:center;width:1em;height:1em;overflow:visible;font-variation-settings:normal}.material-symbols-outlined.rambu svg{width:1em;height:1em;display:block;overflow:visible;pointer-events:none}"
-    + ".menu-grid .menu-item{background:#0B7A4B!important;border:3px solid #fff!important;outline:2px solid #0B7A4B;outline-offset:0;border-radius:10px!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)!important;padding:14px 10px!important}"
-    + ".menu-grid .menu-item:last-child{background:#3A4048!important;outline-color:#3A4048}"
-    + ".menu-grid .menu-item .menu-icon{background:transparent!important;width:58px!important;height:58px!important;border-radius:0!important}"
-    + ".menu-grid .menu-item .menu-icon svg{width:100%!important;height:100%!important;overflow:visible}"
-    + ".menu-grid .menu-item .menu-label{color:#fff!important;font-size:15px!important;letter-spacing:.02em}"
-    + ".menu-grid .menu-item .menu-desc{color:rgba(255,255,255,.9)!important}"
-    + ".app-sub-head{padding-bottom:12px;border-bottom:4px dashed #FFC20E;margin-bottom:14px}";
+    + ".menu-grid .menu-item{position:relative;overflow:hidden;border-radius:14px!important;padding:16px 10px 20px!important;"
+    + "background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.13) 50%,transparent 58%),linear-gradient(160deg,#1c2433,#10151f)!important;"
+    + "background-size:260% 100%,100% 100%!important;background-position:160% 0,0 0!important;background-repeat:no-repeat!important;"
+    + "border:1px solid rgba(255,255,255,.10)!important;"
+    + "box-shadow:inset 0 0 0 3px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px -12px rgba(0,0,0,.7)!important;"
+    + "animation:rambuSheen 8s ease-in-out infinite}"
+    + ".menu-grid .menu-item:nth-child(2){animation-delay:1.2s}.menu-grid .menu-item:nth-child(3){animation-delay:2.4s}.menu-grid .menu-item:nth-child(4){animation-delay:3.6s}.menu-grid .menu-item:nth-child(5){animation-delay:4.8s}.menu-grid .menu-item:nth-child(6){animation-delay:6s}"
+    + "@keyframes rambuSheen{0%,55%{background-position:160% 0,0 0}85%,100%{background-position:-60% 0,0 0}}"
+    + "html[data-theme=light] .menu-grid .menu-item{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%),linear-gradient(160deg,#ffffff,#e9eef5)!important;border-color:rgba(15,23,42,.14)!important;box-shadow:inset 0 0 0 3px rgba(15,23,42,.04),0 8px 18px -12px rgba(15,23,42,.35)!important;background-size:260% 100%,100% 100%!important;background-repeat:no-repeat!important}"
+    + ".menu-grid .menu-item::before{content:'';position:absolute;top:7px;left:7px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#8892a2);box-shadow:calc(100% + 0px) 0 0 transparent;opacity:.7}"
+    + ".menu-grid .menu-item::after{content:'';position:absolute;left:14%;right:14%;bottom:8px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#FFC20E 0 12px,transparent 12px 20px);opacity:.85}"
+    + ".menu-grid .menu-item:last-child{opacity:.8}.menu-grid .menu-item:last-child::after{background:repeating-linear-gradient(90deg,#64748B 0 12px,transparent 12px 20px)}"
+    + ".menu-grid .menu-item:hover{border-color:rgba(255,194,14,.55)!important}"
+    + ".menu-grid .menu-item .menu-icon{background:transparent!important;width:60px!important;height:60px!important;border-radius:0!important}"
+    + ".menu-grid .menu-item .menu-icon svg{width:100%!important;height:100%!important;overflow:visible;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55)) drop-shadow(0 0 7px rgba(255,255,255,.16));transition:transform .25s cubic-bezier(.34,1.56,.64,1)}"
+    + ".menu-grid .menu-item:hover .menu-icon svg,.menu-grid .menu-item:active .menu-icon svg{transform:scale(1.1) rotate(-3deg)}"
+    + ".menu-grid .menu-item .menu-label{font-size:15px!important;letter-spacing:.02em}"
+    + ".app-sub-head{padding-bottom:12px;border-bottom:4px dashed #FFC20E;margin-bottom:14px}"
+    + "@media (prefers-reduced-motion:reduce){.menu-grid .menu-item{animation:none!important}}";
   document.head.appendChild(css);
   function fix(el) {
     var t = el.textContent;
