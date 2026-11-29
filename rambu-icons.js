@@ -19,7 +19,7 @@
     home: dir('<path d="M32 19 45 32H37v14H27V32H19Z" fill="#fff"/>'),
     grid_view: sq(B, '<path d="M17 17h13v13H17ZM34 17h13v13H34ZM17 34h13v13H17ZM34 34h13v13H34Z" fill="#fff"/>'),
     account_balance_wallet: cir(B, '<text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Barlow Condensed,Arial,sans-serif">Rp</text>'),
-    payments: cir(B, '<text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Barlow Condensed,Arial,sans-serif">Rp</text>'),
+    payments: dia('<text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="' + K + '" font-family="Barlow Condensed,Arial,sans-serif">Rp</text>'),
     person: '<circle cx="32" cy="32" r="29" fill="#F2F0EA" stroke="' + R + '" stroke-width="5"/><circle cx="32" cy="24" r="7" fill="' + K + '"/><path d="M19 46a13 13 0 0 1 26 0Z" fill="' + K + '"/>',
     favorite: cir(B, heart),
     volunteer_activism: cir(B, heart),
