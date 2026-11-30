@@ -45,6 +45,10 @@
     "#ysOverlay.turn .ys-choices,#ysOverlay.turn .ys-prompt{opacity:0;transform:translateY(-10px)}" +
     ".ys-sign{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;width:96px;height:96px;border-radius:50%;border:3px solid #fff;outline:2px solid rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:center;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}" +
     ".ys-sign:active{transform:scale(.97)}" +
+    /* tiang rambu: batang logam + dudukan di dasarnya */
+    ".ys-sign{position:relative;overflow:visible}" +
+    ".ys-sign::after{content:'';position:absolute;left:50%;top:calc(100% + 3px);width:10px;height:92px;margin-left:-5px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#6b7482,#e8ecf2 45%,#7b8493);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 10px -2px rgba(0,0,0,.5);pointer-events:none}" +
+    ".ys-sign::before{content:'';position:absolute;left:50%;top:calc(100% + 91px);width:30px;height:9px;margin-left:-15px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#5b6472,#2b313c);box-shadow:0 3px 6px rgba(0,0,0,.55);pointer-events:none}" +
     ".ys-sign svg{width:32px;height:32px;flex-shrink:0}" +
     ".ys-sign b{font-size:13px;font-weight:800;line-height:1.1}" +
     ".ys-sign.donasi{background:#FFC20E;color:#1F2328}.ys-sign.login{background:#0B7A4B;color:#fff}" +
