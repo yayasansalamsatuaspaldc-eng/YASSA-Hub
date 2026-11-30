@@ -38,10 +38,11 @@
     ".ys-brand b i{font-style:normal;color:#22C55E}" +
     ".ys-brand span{display:block;margin-top:6px;font-size:13px;color:var(--ys-sub);opacity:0;transition:opacity .8s .25s}" +
     "#ysOverlay.brand .ys-brand b{opacity:1;transform:none}#ysOverlay.brand .ys-brand span{opacity:1}" +
-    ".ys-prompt{margin:18px 0 10px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FFC20E;opacity:0;transition:opacity .4s}" +
-    ".ys-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}" +
+    ".ys-top{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top,0px));max-width:520px;margin:0 auto;text-align:center;z-index:3}" +
+    ".ys-prompt{margin:0 0 8px;text-shadow:0 1px 6px rgba(0,0,0,.55);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FFC20E;opacity:0;transition:opacity .4s}" +
+    ".ys-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;visibility:hidden;opacity:0;transform:translateY(-18px);transition:opacity .45s,transform .45s}" +
     "#ysOverlay.choose .ys-choices{visibility:visible;opacity:1;transform:none}#ysOverlay.choose .ys-prompt{opacity:1}" +
-    "#ysOverlay.turn .ys-choices,#ysOverlay.turn .ys-prompt{opacity:0;transform:translateY(10px)}" +
+    "#ysOverlay.turn .ys-choices,#ysOverlay.turn .ys-prompt{opacity:0;transform:translateY(-10px)}" +
     ".ys-sign{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 12px;min-height:92px;border-radius:12px;border:3px solid #fff;outline:2px solid rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:center;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}" +
     ".ys-sign:active{transform:scale(.97)}" +
     ".ys-sign svg{width:34px;height:34px;flex-shrink:0}" +
@@ -247,12 +248,17 @@
     overlay.classList.add("choose", "brand");
     try {
       var fb = overlay.querySelector(".ys-fade.b"), ft = overlay.querySelector(".ys-foot");
+      var tp = overlay.querySelector(".ys-top"), fu = overlay.querySelector(".ys-fade.t");
+      if (tp && fu) {
+        fu.style.height = Math.round(tp.getBoundingClientRect().bottom + 36) + "px";
+        fu.style.background = "linear-gradient(var(--ys-bg) 50%, transparent)";
+      }
       if (fb && ft) {
         fb.style.height = Math.round(H - ft.getBoundingClientRect().top + 110) + "px";
         fb.style.background = "linear-gradient(transparent, var(--ys-bg) 40%)";
       }
     } catch (e) {}
-    var sk = overlay.querySelector(".ys-skip"); if (sk) sk.style.opacity = 0;
+    var sk = overlay.querySelector(".ys-skip"); if (sk) { sk.style.opacity = 0; sk.style.pointerEvents = "none"; }
   }
 
   function pilih(kind) {
@@ -308,8 +314,8 @@
         '<canvas id="ysCanvas"></canvas><div class="ys-fade t"></div><div class="ys-fade b"></div>' +
         '<div class="ys-bike"><div class="ys-bike-in">' + BIKE_SVG + '</div></div>' +
         '<button type="button" class="ys-skip">Lewati &rsaquo;</button>' +
-        '<div class="ys-foot"><div class="ys-brand"><b>YAS<i>SA</i> GOPAY</b><span>Salam Satu Aspal &middot; Yayasan Salam Satu Aspal</span></div>' +
-        '<div class="ys-prompt">Pilih jalurmu</div>' +
+        '<div class="ys-foot"><div class="ys-brand"><b>YAS<i>SA</i> GOPAY</b><span>Salam Satu Aspal &middot; Yayasan Salam Satu Aspal</span></div></div>' +
+        '<div class="ys-top"><div class="ys-prompt">Pilih jalurmu</div>' +
         '<div class="ys-choices">' +
         '<button type="button" class="ys-sign donasi" data-ys="donasi">' + HEART + '<b>Mulai Donasi</b><small>Berbagi lewat Kitabisa</small></button>' +
         '<button type="button" class="ys-sign login" data-ys="login">' + ARROW + '<b>Langsung Login</b><small>Masuk ke akun YASSA</small></button>' +
