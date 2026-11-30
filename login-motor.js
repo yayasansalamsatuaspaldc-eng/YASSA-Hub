@@ -43,14 +43,14 @@
     ".ys-choices{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;visibility:hidden;opacity:0;transform:translateY(-18px);transition:opacity .45s,transform .45s}" +
     "#ysOverlay.choose .ys-choices{visibility:visible;opacity:1;transform:none}#ysOverlay.choose .ys-prompt{opacity:1}" +
     "#ysOverlay.turn .ys-choices,#ysOverlay.turn .ys-prompt{opacity:0;transform:translateY(-10px)}" +
-    ".ys-sign{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;width:96px;height:96px;border-radius:50%;border:3px solid #fff;outline:2px solid rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:center;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}" +
+    ".ys-sign{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;--sz:min(96px,24vw);padding:0;width:var(--sz);height:var(--sz);border-radius:50%;border:3px solid #fff;outline:2px solid rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:center;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}" +
     ".ys-sign:active{transform:scale(.97)}" +
     /* tiang rambu: batang logam + dudukan di dasarnya */
     ".ys-sign{position:relative;overflow:visible}" +
-    ".ys-sign::after{content:'';position:absolute;left:50%;top:calc(100% + 3px);width:10px;height:44px;margin-left:-5px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#6b7482,#e8ecf2 45%,#7b8493);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 10px -2px rgba(0,0,0,.5);pointer-events:none}" +
-    ".ys-sign::before{content:'';position:absolute;left:50%;top:calc(100% + 43px);width:30px;height:9px;margin-left:-15px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#5b6472,#2b313c);box-shadow:0 3px 6px rgba(0,0,0,.55);pointer-events:none}" +
-    ".ys-sign svg{width:32px;height:32px;flex-shrink:0}" +
-    ".ys-sign b{font-size:13px;font-weight:800;line-height:1.1}" +
+    ".ys-sign::after{content:'';position:absolute;left:50%;top:calc(100% + 3px);width:calc(var(--sz)*.104);height:calc(var(--sz)*.46);margin-left:calc(var(--sz)*-.052);border-radius:0 0 3px 3px;background:linear-gradient(90deg,#6b7482,#e8ecf2 45%,#7b8493);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 10px -2px rgba(0,0,0,.5);pointer-events:none}" +
+    ".ys-sign::before{content:'';position:absolute;left:50%;top:calc(100% + var(--sz)*.448);width:calc(var(--sz)*.31);height:calc(var(--sz)*.094);margin-left:calc(var(--sz)*-.155);border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#5b6472,#2b313c);box-shadow:0 3px 6px rgba(0,0,0,.55);pointer-events:none}" +
+    ".ys-sign svg{width:calc(var(--sz)*.333);height:calc(var(--sz)*.333);flex-shrink:0}" +
+    ".ys-sign b{font-size:calc(var(--sz)*.135);font-weight:800;line-height:1.1}" +
     ".ys-sign.donasi{background:#FFC20E;color:#1F2328}.ys-sign.login{background:#0B7A4B;color:#fff}" +
     /* lembar donasi */
     ".ys-sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#161d2b;color:#fff;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -14px 40px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.9,.25,1)}" +
