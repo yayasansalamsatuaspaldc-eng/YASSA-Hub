@@ -80,7 +80,7 @@
   document.head.appendChild(css);
 
   /* ---------- Jalur (data jalan) ---------- */
-  var STEP = 4, PRE = 420, S_F = PRE + 2500, S_STOP = S_F - 90, RW = 78;
+  var STEP = 4, PRE = 420, S_F = PRE + 2500, S_STOP = S_F - 120, RW = 78;
   function sm(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
   var KEYS = [[0, 0], [PRE + 520, 0], [PRE + 840, 0.62], [PRE + 1180, 0.62], [PRE + 1540, -0.55], [PRE + 1880, -0.55], [PRE + 2200, 0], [S_F + 60, 0]];
   function hMain(s) {
@@ -136,7 +136,17 @@
 
   /* ---------- Splash ---------- */
   var cv, ctx, bikeEl, W = 0, H = 0, dpr = 1, light = false;
-  var st = { mode: "ride", s: PRE, v: 0, br: null, camH: 0, tilt: 0, last: 0, t0: 0 };
+  var st = { mode: "ride", s: PRE, v: 0, br: null, camH: 0, tilt: 0, last: 0, t0: 0, zoom: 1, by: 0 };
+  /* Kamera "mundur": saat motor berhenti di persimpangan, tampilan zoom-out & naik
+     supaya percabangan kiri/kanan terlihat di atas dan area bawah bersih untuk teks + tombol. */
+  var ZC = 0.66;
+  function camTargets() {
+    if (st.mode === "ride") return { z: 1, by: H * 0.34 + 56 };
+    var foot = overlay && overlay.querySelector(".ys-foot");
+    var top = foot ? foot.getBoundingClientRect().top : H * 0.6;
+    return { z: ZC, by: Math.max(H * 0.34, top * 0.72) };
+  }
+  function snapCam() { var t = camTargets(); st.zoom = t.z; st.by = t.by; }
 
   function isLight() { return document.documentElement.getAttribute("data-theme") === "light"; }
 
@@ -150,8 +160,8 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = overlay.clientWidth; H = overlay.clientHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    bikeEl.style.top = Math.round(H * 0.34) + "px";
-    if (reduce || st.mode === "donasi") draw();
+    snapCam();
+    draw();
   }
 
   function path(P, a, b) {
@@ -175,11 +185,11 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = light ? "#eef1f5" : "#0e131c";
     ctx.fillRect(0, 0, W, H);
-    var p = posNow(), bx = W / 2, by = H * 0.34 + 56;
+    var p = posNow(), bx = W / 2, by = st.by, z = st.zoom;
     ctx.save();
-    ctx.translate(bx, by); ctx.rotate(-st.camH); ctx.translate(-p.x, -p.y);
+    ctx.translate(bx, by); ctx.scale(z, z); ctx.rotate(-st.camH); ctx.translate(-p.x, -p.y);
     /* kisi jalan kota (tipis, seperti di video) */
-    var R = Math.hypot(W, H) / 2 + 60, G = 170;
+    var R = Math.hypot(W, H) / z + 60, G = 170;
     ctx.strokeStyle = light ? "rgba(0,0,0,.075)" : "rgba(255,255,255,.055)";
     ctx.setLineDash([]);
     var k, x, y;
@@ -202,7 +212,8 @@
     dashPass(MAIN, a, b);
     if (st.s > S_F - 1700) { dashPass(BR.L, 0, BR.L.n); dashPass(BR.R, 0, BR.R.n); }
     ctx.restore();
-    bikeEl.style.transform = "rotate(" + Math.max(-38, Math.min(38, st.tilt * 57.3 * 1.15)).toFixed(2) + "deg)";
+    bikeEl.style.top = Math.round(st.by - 56) + "px";
+    bikeEl.style.transform = "rotate(" + Math.max(-38, Math.min(38, st.tilt * 57.3 * 1.15)).toFixed(2) + "deg) scale(" + (1 - (1 - z) * 0.6).toFixed(3) + ")";
   }
 
   function frame(ts) {
@@ -226,12 +237,21 @@
     p = posNow();
     st.camH += (p.h - st.camH) * (1 - Math.exp(-dt * 4.2));
     st.tilt = p.h - st.camH;
+    var ct = camTargets(), ck = 1 - Math.exp(-dt * 3.2);
+    st.zoom += (ct.z - st.zoom) * ck; st.by += (ct.by - st.by) * ck;
     draw();
   }
 
   function enterChoose() {
     st.mode = "choose";
     overlay.classList.add("choose", "brand");
+    try {
+      var fb = overlay.querySelector(".ys-fade.b"), ft = overlay.querySelector(".ys-foot");
+      if (fb && ft) {
+        fb.style.height = Math.round(H - ft.getBoundingClientRect().top + 110) + "px";
+        fb.style.background = "linear-gradient(transparent, var(--ys-bg) 40%)";
+      }
+    } catch (e) {}
     var sk = overlay.querySelector(".ys-skip"); if (sk) sk.style.opacity = 0;
   }
 
