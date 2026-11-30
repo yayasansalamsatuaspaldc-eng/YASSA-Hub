@@ -1,7 +1,7 @@
-/* YASSA GOPAY – Intro login: motor melaju, persimpangan dua jalur (Donasi / Login), animasi truk saat masuk.
+/* YASSA GOPAY – Intro login: motor melaju, persimpangan dua jalur (Donasi / Login), animasi motor kurir + hati saat masuk.
    - Jalur Donasi  -> menampilkan link Kitabisa
    - Jalur Login   -> membuka menu login yang sudah ada
-   - Saat tombol Masuk ditekan -> layar mengabur + truk melaju ("Sedang masuk...")
+   - Saat tombol Masuk ditekan -> layar mengabur + motor kurir melaju ("Sedang masuk...")
    Matikan: tambahkan ?intro=0 di URL.  Tidak mengubah isi atau cara kerja login. */
 (function () {
   try { if (new URLSearchParams(location.search).get("intro") === "0") return; } catch (e) {}
@@ -40,13 +40,13 @@
     "#ysOverlay.brand .ys-brand b{opacity:1;transform:none}#ysOverlay.brand .ys-brand span{opacity:1}" +
     ".ys-top{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top,0px));max-width:520px;margin:0 auto;text-align:center;z-index:3}" +
     ".ys-prompt{margin:0 0 8px;text-shadow:0 1px 6px rgba(0,0,0,.55);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FFC20E;opacity:0;transition:opacity .4s}" +
-    ".ys-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;visibility:hidden;opacity:0;transform:translateY(-18px);transition:opacity .45s,transform .45s}" +
+    ".ys-choices{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;visibility:hidden;opacity:0;transform:translateY(-18px);transition:opacity .45s,transform .45s}" +
     "#ysOverlay.choose .ys-choices{visibility:visible;opacity:1;transform:none}#ysOverlay.choose .ys-prompt{opacity:1}" +
     "#ysOverlay.turn .ys-choices,#ysOverlay.turn .ys-prompt{opacity:0;transform:translateY(-10px)}" +
-    ".ys-sign{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 12px;min-height:92px;border-radius:12px;border:3px solid #fff;outline:2px solid rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:center;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}" +
+    ".ys-sign{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;width:96px;height:96px;border-radius:50%;border:3px solid #fff;outline:2px solid rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:center;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}" +
     ".ys-sign:active{transform:scale(.97)}" +
-    ".ys-sign svg{width:34px;height:34px;flex-shrink:0}" +
-    ".ys-sign b{font-size:15px;font-weight:800;line-height:1.1}.ys-sign small{font-size:11px;font-weight:600;opacity:.85;line-height:1.2}" +
+    ".ys-sign svg{width:32px;height:32px;flex-shrink:0}" +
+    ".ys-sign b{font-size:13px;font-weight:800;line-height:1.1}" +
     ".ys-sign.donasi{background:#FFC20E;color:#1F2328}.ys-sign.login{background:#0B7A4B;color:#fff}" +
     /* lembar donasi */
     ".ys-sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#161d2b;color:#fff;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -14px 40px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.9,.25,1)}" +
@@ -60,24 +60,24 @@
     ".ys-link button{flex-shrink:0;padding:6px 12px;border-radius:99px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}" +
     ".ys-btn{display:block;width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:none;font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;margin-top:8px}" +
     ".ys-btn.p{background:#FFC20E;color:#1F2328}.ys-btn.g{background:#0B7A4B;color:#fff}.ys-btn.o{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.45);font-weight:700}" +
-    /* truk */
+    /* motor kurir + hati (layar "Sedang masuk...") */
     "#ysTruck{position:fixed;inset:0;z-index:9100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(8,12,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;opacity:0;transition:opacity .3s}" +
     "html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}" +
     "#ysTruck.on{display:flex}#ysTruck.vis{opacity:1}" +
     ".yt-scene{position:relative;width:240px;height:130px;overflow:hidden}" +
     ".yt-road{position:absolute;left:0;right:0;bottom:14px;height:4px;background:repeating-linear-gradient(90deg,#FFC20E 0 22px,transparent 22px 40px);background-size:40px 4px;animation:ytRoad .5s linear infinite}" +
     "@keyframes ytRoad{to{background-position:-40px 0}}" +
-    ".yt-truck{position:absolute;left:34px;bottom:20px;width:170px;height:92px;animation:ytBounce .42s ease-in-out infinite}" +
+    ".yt-motor{position:absolute;left:34px;bottom:20px;width:170px;height:92px;animation:ytBounce .42s ease-in-out infinite}" +
     "@keyframes ytBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}" +
     ".yt-wheel{transform-box:fill-box;transform-origin:center;animation:ytSpin .45s linear infinite}" +
     "@keyframes ytSpin{to{transform:rotate(360deg)}}" +
     ".yt-line{position:absolute;height:3px;border-radius:2px;background:currentColor;opacity:.5;animation:ytSpeed .6s linear infinite}" +
     ".yt-line:nth-child(2){top:46px;left:6px;width:34px}.yt-line:nth-child(3){top:62px;left:0;width:48px;animation-delay:.2s}.yt-line:nth-child(4){top:78px;left:10px;width:28px;animation-delay:.4s}" +
     "@keyframes ytSpeed{0%{transform:translateX(24px);opacity:0}30%{opacity:.55}100%{transform:translateX(-26px);opacity:0}}" +
-    ".yt-clock{position:absolute;left:48px;top:2px;width:30px;height:30px;animation:ytClock 1.2s ease-in-out infinite}" +
-    "@keyframes ytClock{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}" +
+    ".yt-heart{position:absolute;left:44px;top:2px;width:30px;height:30px;animation:ytHeart 1.2s ease-in-out infinite}" +
+    "@keyframes ytHeart{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.14)}}" +
     "#ysTruckText{font-size:14px;font-weight:700;letter-spacing:.02em;text-align:center;padding:0 24px}" +
-    "@media (prefers-reduced-motion:reduce){.ys-bike-in,.yt-road,.yt-truck,.yt-wheel,.yt-line,.yt-clock{animation:none!important}}";
+    "@media (prefers-reduced-motion:reduce){.ys-bike-in,.yt-road,.yt-motor,.yt-wheel,.yt-line,.yt-heart{animation:none!important}}";
   document.head.appendChild(css);
 
   /* ---------- Jalur (data jalan) ---------- */
@@ -124,16 +124,24 @@
     '<path d="M40 53.5v22" stroke="#FFC20E" stroke-width="3.5"/>' +
     '<circle cx="40" cy="9" r="3.2" fill="#FFE27A"/></svg>';
   var HEART = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0B5CAD" stroke="#fff" stroke-width="3"/><path d="M32 47 17 32a8.5 8.5 0 0 1 15-9 8.5 8.5 0 0 1 15 9Z" fill="#fff"/></svg>';
-  var ARROW = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="12" width="58" height="40" rx="7" fill="#0B7A4B" stroke="#fff" stroke-width="3"/><path d="M32 19 45 32H37v14H27V32H19Z" fill="#fff"/></svg>';
-  var TRUCK_SVG = '<svg class="yt-truck" viewBox="0 0 170 92" aria-hidden="true">' +
-    '<rect x="2" y="6" width="104" height="58" rx="7" fill="#0B7A4B" stroke="#fff" stroke-width="3"/>' +
-    '<path d="M54 46 40 32a8 8 0 0 1 14-8 8 8 0 0 1 14 8Z" fill="#fff"/>' +
-    '<path d="M110 22h28l22 20v22h-50Z" fill="#FFC20E" stroke="#1F2328" stroke-width="3" stroke-linejoin="round"/>' +
-    '<path d="M118 28h16l12 14h-28Z" fill="#BAE6FD"/>' +
-    '<rect x="2" y="60" width="164" height="8" rx="3" fill="#1F2328"/>' +
-    '<g class="yt-wheel"><circle cx="38" cy="72" r="14" fill="#1F2328"/><circle cx="38" cy="72" r="6" fill="#94A3B8"/><path d="M38 66v12M32 72h12" stroke="#1F2328" stroke-width="2"/></g>' +
-    '<g class="yt-wheel"><circle cx="134" cy="72" r="14" fill="#1F2328"/><circle cx="134" cy="72" r="6" fill="#94A3B8"/><path d="M134 66v12M128 72h12" stroke="#1F2328" stroke-width="2"/></g></svg>';
-  var CLOCK_SVG = '<svg class="yt-clock" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0B5CAD" stroke="#fff" stroke-width="3"/><path d="M32 18v15l9 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARROW = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7 54 30H41v26H23V30H10Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';
+  var MOTOR_SVG = '<svg class="yt-motor" viewBox="0 0 170 92" aria-hidden="true">' +
+    '<g class="yt-wheel"><circle cx="36" cy="72" r="14" fill="#1F2328"/><circle cx="36" cy="72" r="6" fill="#94A3B8"/><path d="M36 66v12M30 72h12" stroke="#1F2328" stroke-width="2"/></g>' +
+    '<g class="yt-wheel"><circle cx="136" cy="72" r="14" fill="#1F2328"/><circle cx="136" cy="72" r="6" fill="#94A3B8"/><path d="M136 66v12M130 72h12" stroke="#1F2328" stroke-width="2"/></g>' +
+    '<rect x="2" y="24" width="46" height="32" rx="5" fill="#FFC20E" stroke="#1F2328" stroke-width="3"/>' +
+    '<rect x="2" y="36" width="46" height="7" fill="#0B7A4B"/>' +
+    '<path d="M46 56H92Q100 56 104 64L106 68H46Z" fill="#0B7A4B" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<rect x="52" y="49" width="34" height="8" rx="4" fill="#1F2328"/>' +
+    '<path d="M104 66 118 34" stroke="#0B7A4B" stroke-width="9" stroke-linecap="round"/>' +
+    '<path d="M124 38 136 72" stroke="#1F2328" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M114 32H130" stroke="#1F2328" stroke-width="5" stroke-linecap="round"/>' +
+    '<circle cx="133" cy="36" r="3.5" fill="#FFE27A"/>' +
+    '<path d="M68 50 90 52 96 64" fill="none" stroke="#1F2328" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M66 52 78 26" stroke="#16A34A" stroke-width="13" stroke-linecap="round"/>' +
+    '<path d="M78 30 102 38 116 32" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="82" cy="14" r="10" fill="#0B7A4B" stroke="#fff" stroke-width="2.5"/>' +
+    '<rect x="85" y="9.5" width="10" height="6.5" rx="3" fill="#BAE6FD"/></svg>';
+  var LOVE_SVG = '<svg class="yt-heart" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56 9 33a13 13 0 0 1 23-15 13 13 0 0 1 23 15Z" fill="#EF4444" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>';
 
   /* ---------- Splash ---------- */
   var cv, ctx, bikeEl, W = 0, H = 0, dpr = 1, light = false;
@@ -317,8 +325,8 @@
         '<div class="ys-foot"><div class="ys-brand"><b>YAS<i>SA</i> GOPAY</b><span>Salam Satu Aspal &middot; Yayasan Salam Satu Aspal</span></div></div>' +
         '<div class="ys-top"><div class="ys-prompt">Pilih jalurmu</div>' +
         '<div class="ys-choices">' +
-        '<button type="button" class="ys-sign donasi" data-ys="donasi">' + HEART + '<b>Mulai Donasi</b><small>Berbagi lewat Kitabisa</small></button>' +
-        '<button type="button" class="ys-sign login" data-ys="login">' + ARROW + '<b>Langsung Login</b><small>Masuk ke akun YASSA</small></button>' +
+        '<button type="button" class="ys-sign donasi" data-ys="donasi" aria-label="Mulai Donasi (Kitabisa)">' + HEART + '<b>Donasi</b></button>' +
+        '<button type="button" class="ys-sign login" data-ys="login" aria-label="Langsung Login">' + ARROW + '<b>Login</b></button>' +
         '</div></div>' +
         '<div class="ys-sheet" role="dialog" aria-label="Donasi lewat Kitabisa"><h2>Salurkan kebaikanmu</h2>' +
         '<p>Donasimu untuk anak yatim, yatim piatu, dan saudara disabilitas disalurkan lewat Kitabisa.</p>' +
@@ -352,7 +360,7 @@
     }
   }
 
-  /* ---------- Truk "Sedang masuk..." ---------- */
+  /* ---------- Motor kurir + hati "Sedang masuk..." ---------- */
   var truck = null, hideT = 0;
   function ensureTruck() {
     if (truck) return truck;
@@ -360,7 +368,7 @@
     truck.id = "ysTruck";
     truck.setAttribute("role", "status");
     truck.setAttribute("aria-live", "polite");
-    truck.innerHTML = '<div class="yt-scene">' + CLOCK_SVG + '<i class="yt-line"></i><i class="yt-line"></i><i class="yt-line"></i>' + TRUCK_SVG + '<div class="yt-road"></div></div><div id="ysTruckText">Sedang masuk...</div>';
+    truck.innerHTML = '<div class="yt-scene">' + LOVE_SVG + '<i class="yt-line"></i><i class="yt-line"></i><i class="yt-line"></i>' + MOTOR_SVG + '<div class="yt-road"></div></div><div id="ysTruckText">Sedang masuk...</div>';
     document.body.appendChild(truck);
     return truck;
   }
