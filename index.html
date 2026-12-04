@@ -22999,7 +22999,7 @@ function openApp(index) {
     if (loadEl) loadEl.classList.add("show");
     overlayLoadedMenuKey = null;
     overlayLoadedBaseUrl = null;
-    callGASWithRetry_("getAlbumAnakUrl", [authToken], { maxAttempts: 3, timeoutMs: 18000, delayMs: 1500 })
+    Promise.resolve({ url: "https://yassa-mobile.github.io/Albumanak/" })
       .then(function (res) {
         if (!res || !res.url) throw new Error("URL Album Anak tidak tersedia.");
         frameEl.src = res.url;
