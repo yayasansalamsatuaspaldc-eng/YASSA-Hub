@@ -8247,6 +8247,7 @@ const ICONS = {
   clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
   piggy: '<path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5Z"/><path d="M2 9v1"/><circle cx="16" cy="11" r=".5" fill="currentColor"/>',
   receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>',
   chart: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
@@ -8359,7 +8360,20 @@ function toggleOverlayDevNotice_(appKey) {
 
 // Dipakai buat kartu app di tab "Semua Aplikasi": tampil kalau MINIMAL SATU
 // menu di dalam app itu "Ya" buat role user yang login.
+// 🔒 Batasan role per app (di luar matrix Setting_Akses_Menu). App yang
+// terdaftar di sini HANYA boleh dilihat & dibuka oleh role yang tertulis.
+const APP_ROLE_LIMITS_ = {
+  album: ["SUPERADMIN", "ADMIN"],
+};
+
+function appBolehDibukaRole_(appKey) {
+  const limit = APP_ROLE_LIMITS_[appKey];
+  if (!limit) return true; // app tanpa batasan role
+  return !!(currentUser && limit.indexOf(currentUser.role) !== -1);
+}
+
 function isAppVisible(appKey) {
+  if (!appBolehDibukaRole_(appKey)) return false;
   const list = aksesMenuListUntuk(appKey);
   if (!list) return true; // app belum terdaftar di sheet -> defaultkan tampil
   return list.some(function (m) { return m.ya; });
@@ -8465,6 +8479,15 @@ const MENUS = {
       { label: "Yasin & Tahlil", icon: "heart", color: "amber", tab: "yasin", desc: "Bacaan Yasin & Tahlil" },
       { label: "Pejuang Yatim", icon: "users", color: "coral", tab: "yassa", desc: "Galeri kenangan YASSA" },
       { label: "Jadwal Sholat", icon: "calendar", color: "purple", tab: "sholat", desc: "Jadwal sholat harian" }
+    ],
+  },
+  // 📸 ALBUM ANAK -- app GAS terpisah. KHUSUS SUPERADMIN & ADMIN (lihat
+  // APP_ROLE_LIMITS_ di bawah). URL-nya TIDAK ditaruh di sini: diminta dari server lewat getAlbumAnakUrl()
+  // (dicek role SUPERADMIN/ADMIN di backend), lihat cabang album di openApp().
+  album: {
+    title: "Album Anak",
+    items: [
+      { label: "Buka Album Anak", icon: "image", color: "coral", urlDariServer: true, desc: "Album foto anak YASSA" },
     ],
   },
   pengaturan: { title: "Pengaturan" }, // dirender khusus lewat renderPengaturanPanel(), bukan menu-grid biasa
@@ -13122,6 +13145,7 @@ function renderContent() {
       { key: "pm", cat: "prog", accent: "#F59E0B", accentLight: "#B45309", rgb: "245, 158, 11", icon: "group", title: "Penerima Manfaat", desc: "Data & penyaluran penerima manfaat" },
       { key: "bukubesar", cat: "fin", accent: "#06B6D4", accentLight: "#0E7490", rgb: "6, 182, 212", icon: "menu_book", title: "Cloud Buku", desc: "Pembukuan digital & laporan ISAK 35", notice: "Tahap uji coba · Data mungkin belum akurat" },
       { key: "lentera", cat: "prog", accent: "#EAB308", accentLight: "#A16207", rgb: "234, 179, 8", icon: "lightbulb", title: "Lentera Yassa", desc: "Al-Quran, Yasin, jadwal sholat & galeri" },
+      { key: "album", cat: "ops", accent: "#F43F5E", accentLight: "#BE123C", rgb: "244, 63, 94", icon: "photo_library", title: "Album Anak", desc: "Album foto anak YASSA (khusus Admin)" },
     ];
 
     const visibleAppCards = APP_CARDS.filter(function (c) { return isAppVisible(c.key); });
@@ -14320,6 +14344,10 @@ function renderBottomNav() {
 function setActive(key) {
   if (key === 'input') {
     toggleInputSheet();
+    return;
+  }
+  if (!appBolehDibukaRole_(key)) {
+    showModal("Tidak Diizinkan", "Aplikasi ini hanya untuk Superadmin dan Admin.");
     return;
   }
   active = key;
@@ -22872,6 +22900,10 @@ function pilihTemaMobile_(tema) {
 }
 
 function openApp(index) {
+  if (!appBolehDibukaRole_(active)) {
+    showModal("Tidak Diizinkan", "Aplikasi ini hanya untuk Superadmin dan Admin.");
+    return;
+  }
   const menu = MENUS[active];
   const item = menu.items[index];
 
@@ -22951,6 +22983,32 @@ function openApp(index) {
       }
     }, 1200);
 
+    return;
+  }
+
+  // 📸 Album Anak: URL diminta dari server (role dicek di backend).
+  if (active === "album") {
+    const frameEl = document.getElementById("overlayFrame");
+    const loadEl = document.getElementById("overlaySsoLoading");
+    const loadTextEl = document.getElementById("overlaySsoLoadingText");
+    const spinEl = document.getElementById("overlaySsoSpinner");
+    frameEl.src = "about:blank";
+    document.getElementById("overlay").classList.add("open");
+    if (spinEl) spinEl.style.display = "";
+    if (loadTextEl) loadTextEl.textContent = "Membuka Album Anak...";
+    if (loadEl) loadEl.classList.add("show");
+    overlayLoadedMenuKey = null;
+    overlayLoadedBaseUrl = null;
+    callGASWithRetry_("getAlbumAnakUrl", [authToken], { maxAttempts: 3, timeoutMs: 18000, delayMs: 1500 })
+      .then(function (res) {
+        if (!res || !res.url) throw new Error("URL Album Anak tidak tersedia.");
+        frameEl.src = res.url;
+        if (loadEl) loadEl.classList.remove("show");
+      })
+      .catch(function (err) {
+        if (spinEl) spinEl.style.display = "none";
+        if (loadTextEl) loadTextEl.textContent = (err && err.message) || "Gagal membuka Album Anak.";
+      });
     return;
   }
 
@@ -24092,7 +24150,7 @@ function bootApp() {
         if (lastOvRaw && authToken) {
           const lo = JSON.parse(lastOvRaw);
           if (lo && lo.active && typeof lo.index === "number" && Date.now() - (lo.time || 0) < 2 * 3600 * 1000) {
-            if (typeof MENUS !== "undefined" && MENUS[lo.active] && MENUS[lo.active].items[lo.index]) {
+            if (typeof MENUS !== "undefined" && MENUS[lo.active] && MENUS[lo.active].items[lo.index] && appBolehDibukaRole_(lo.active)) {
               console.log("Memulihkan overlay sesi sebelumnya:", lo);
               active = lo.active;
               render();
