@@ -10302,6 +10302,8 @@ function loadBerandaStats() {
     .then(function (r) { return r.json(); })
     .then(function (res) {
       if (!res || !res.success || !res.data) throw new Error("gagal");
+      // Kalau data Gopay + Anak Asuh dari server Hub sudah siap, itu yang dipakai.
+      if (dataAnakYatimCache && dataAnakAsuhCache) return;
       const totalAnak = res.data.totalAnak;
       berandaStatsCache.totalAnak = totalAnak;
       saveBerandaCacheHub(); // <-- SIMPAN KE OFFLINE CACHE
@@ -10309,9 +10311,8 @@ function loadBerandaStats() {
       if (elA2) animateCountValue_(elA2, totalAnak);
     })
     .catch(function () {
-      // Kalau udah ada cache, biarin angka lama tetap tampil daripada
-      // direset ke "-" cuma gara-gara 1x gangguan jaringan.
-      if (berandaStatsCache.totalAnak === null) {
+      // Jangan timpa angka yang sudah ada (cache lama atau dari server Hub).
+      if (berandaStatsCache.totalAnak === null && !(dataAnakYatimCache && dataAnakAsuhCache)) {
         const elA3 = document.getElementById("statTotalAnak");
         if (elA3) elA3.textContent = "-";
       }
@@ -17456,6 +17457,13 @@ function updateTotalAnakYassaCard_() {
   setAll('tay-gopay', gAnak);
   setAll('tay-sapa', sAnak);
   setAll('tay-total', siap ? gAnak + sAnak : null);
+  // Kartu "Ringkasan YASSA" > Anak (Gopay & Anak Asuh)
+  if (siap) {
+    const elStatAnak = document.getElementById('statTotalAnak');
+    if (elStatAnak) animateCountValue_(elStatAnak, gAnak + sAnak);
+    berandaStatsCache.totalAnak = gAnak + sAnak;
+    try { saveBerandaCacheHub(); } catch (e) {}
+  }
   setAll('tay-piatu', siap ? Number(g.totalYatimPiatu || 0) + Number(s.totalYatimPiatu || 0) : null);
   setAll('tay-dsb', siap ? Number(g.totalDisabilitas || 0) + Number(s.totalDisabilitas || 0) : null);
 }
