@@ -22986,7 +22986,7 @@ function openApp(index) {
     return;
   }
 
-  // 📸 Album Anak: URL diminta dari server (role dicek di backend).
+  // 📸 Album Anak: URL + tiket diminta dari server (role dicek di backend).
   if (active === "album") {
     const frameEl = document.getElementById("overlayFrame");
     const loadEl = document.getElementById("overlaySsoLoading");
@@ -22999,7 +22999,7 @@ function openApp(index) {
     if (loadEl) loadEl.classList.add("show");
     overlayLoadedMenuKey = null;
     overlayLoadedBaseUrl = null;
-    Promise.resolve({ url: "https://yassa-mobile.github.io/Albumanak/" })
+    callGAS("getAlbumAnakUrl", [authToken])
       .then(function (res) {
         if (!res || !res.url) throw new Error("URL Album Anak tidak tersedia.");
         frameEl.src = res.url;
