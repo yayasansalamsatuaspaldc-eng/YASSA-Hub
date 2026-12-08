@@ -8226,6 +8226,29 @@ const APP_BUILD_DATE = "2026-08-02";
 // KONFIGURASI AUTH — GANTI 2 nilai di bawah setelah Code.gs di-deploy
 // =================================================================================
 const GAS_AUTH_URL = "https://yassa-gopay-proxye.broad-pine-b0a0.workers.dev/";
+// 🩹 FALLBACK (XL/operator lain sering memblokir *.workers.dev):
+// kalau proxy gagal dijangkau (network error), request diulang langsung ke
+// Web App GAS GOPAY. ISI dengan URL /exec deploy GAS GOPAY (yang sama dengan
+// yang di-proxy Worker). Kosongkan "" untuk menonaktifkan fallback.
+// Opsional: kalau sudah punya custom domain Worker, taruh di GAS_AUTH_URL_UTAMA
+// dan biarkan workers.dev jadi cadangan kedua.
+const GAS_AUTH_URL_FALLBACK = "ISI_URL_EXEC_GAS_GOPAY";
+let gasPakaiFallback_ = false; // sekali proxy gagal, sisa sesi langsung ke GAS
+
+function fetchGasFallback_(url, init) {
+  const fallbackAktif = GAS_AUTH_URL_FALLBACK && GAS_AUTH_URL_FALLBACK.indexOf("https://") === 0;
+  if (url === GAS_AUTH_URL && fallbackAktif && gasPakaiFallback_) {
+    return fetch(GAS_AUTH_URL_FALLBACK, init);
+  }
+  return fetch(url, init).catch(function (err) {
+    const msg = String((err && err.message) || "");
+    const isNet = (err && err.name === "TypeError") || /failed to fetch|load failed|networkerror|network request failed/i.test(msg);
+    // Jangan fallback kalau dibatalkan (abort/timeout) atau bukan target proxy
+    if (!isNet || (err && err.name === "AbortError") || url !== GAS_AUTH_URL || !fallbackAktif) throw err;
+    gasPakaiFallback_ = true;
+    return fetch(GAS_AUTH_URL_FALLBACK, init);
+  });
+}
 // 🚀 URL project "YASSA SSO Broker" (KECIL & TERPISAH dari GOPAY) -- khusus
 // dipakai buat minta tiket SSO pas buka YASSA Mobile, supaya gak kena cold
 // start file GOPAY yang gede (lihat bukaMobileDenganSso_ di bawah). GANTI
@@ -8820,7 +8843,7 @@ function pesanErrorJaringan_(err) {
 }
 
 function callGAS(action, args) {
-  return fetch(GAS_AUTH_URL, {
+  return fetchGasFallback_(GAS_AUTH_URL, {
     method: "POST",
     headers: { "Content-Type": "text/plain" },
     body: JSON.stringify({ action: action, args: args || [] }),
@@ -8897,7 +8920,7 @@ function callGASWithRetry_(action, args, opts) {
       }, timeoutMs);
     });
 
-    const fetchPromise = fetch(targetUrl, {
+    const fetchPromise = fetchGasFallback_(targetUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ action: action, args: args || [] }),
