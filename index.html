@@ -8219,7 +8219,7 @@ html[data-theme="light"] .pg-region-card:hover {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js" defer></script>
 
 <script>
-const APP_VERSION = "1.4.4 (Layar Besar)";
+const APP_VERSION = "1.4.5 (Layar Besar)";
 const APP_BUILD_DATE = "2026-08-02";
 
 // =================================================================================
@@ -8234,27 +8234,62 @@ const GAS_AUTH_URL = "https://yassa-gopay-proxye.broad-pine-b0a0.workers.dev/";
 // dan biarkan workers.dev jadi cadangan kedua.
 const GAS_AUTH_URL_FALLBACK = "https://script.google.com/macros/s/AKfycbw0I5I6JiDSPJWiwYSsyY52lTcFFu1aSPsa0cPtQjhXGqXQjnf603kIQudX6o0lieaKNw/exec";
 let gasDiag_ = fallbackBelumDiisi_();
-let gasPakaiFallback_ = false; // sekali proxy gagal, sisa sesi langsung ke GAS
+let gasPakaiFallback_ = false; // sekali proxy dianggap tidak terjangkau, sisa sesi langsung ke GAS
 
+function fallbackAktif_() {
+  return !!(GAS_AUTH_URL_FALLBACK && GAS_AUTH_URL_FALLBACK.indexOf("https://") === 0);
+}
 function fallbackBelumDiisi_() {
-  return (GAS_AUTH_URL_FALLBACK && GAS_AUTH_URL_FALLBACK.indexOf("https://") === 0) ? "" : "fallback belum diisi";
+  return fallbackAktif_() ? "" : "fallback belum diisi";
+}
+function aktifkanFallbackGas_(alasan) {
+  if (!fallbackAktif_() || gasPakaiFallback_) return;
+  gasPakaiFallback_ = true;
+  gasDiag_ = alasan || "proxy gagal";
+  console.warn("[GAS] Beralih ke jalur langsung:", gasDiag_);
 }
 
+// 🔎 Cek cepat apakah proxy workers.dev terjangkau (XL dkk. kadang "menggantung"
+// koneksi ke workers.dev tanpa error -> request diam sampai timeout).
+// Dijalankan sekali saat app dibuka; hasilnya dipakai semua request berikutnya.
+// Di jaringan normal selesai < 1 detik; di jaringan yang memblokir, maks 5 detik.
+let proxyProbe_ = null;
+function probeProxyGas_() {
+  if (proxyProbe_) return proxyProbe_;
+  if (!fallbackAktif_()) { proxyProbe_ = Promise.resolve(true); return proxyProbe_; }
+  proxyProbe_ = new Promise(function (resolve) {
+    const t = setTimeout(function () { resolve(false); }, 5000);
+    try {
+      fetch(GAS_AUTH_URL + "?ping=" + Date.now(), { method: "GET", mode: "no-cors", cache: "no-store" })
+        .then(function () { clearTimeout(t); resolve(true); })
+        .catch(function () { clearTimeout(t); resolve(false); });
+    } catch (e) { clearTimeout(t); resolve(false); }
+  }).then(function (ok) {
+    if (!ok) aktifkanFallbackGas_("proxy tidak terjangkau");
+    return ok;
+  });
+  return proxyProbe_;
+}
+probeProxyGas_();
+
 function fetchGasFallback_(url, init) {
-  const fallbackAktif = GAS_AUTH_URL_FALLBACK && GAS_AUTH_URL_FALLBACK.indexOf("https://") === 0;
-  if (url === GAS_AUTH_URL && fallbackAktif && gasPakaiFallback_) {
-    return fetch(GAS_AUTH_URL_FALLBACK, init);
-  }
-  return fetch(url, init).catch(function (err) {
-    const msg = String((err && err.message) || "");
-    const isNet = (err && err.name === "TypeError") || /failed to fetch|load failed|networkerror|network request failed/i.test(msg);
-    // Jangan fallback kalau dibatalkan (abort/timeout) atau bukan target proxy
-    if (!isNet || (err && err.name === "AbortError") || url !== GAS_AUTH_URL || !fallbackAktif) throw err;
-    gasPakaiFallback_ = true;
-    gasDiag_ = "proxy gagal";
-    return fetch(GAS_AUTH_URL_FALLBACK, init).catch(function (e2) {
-      gasDiag_ = "proxy & GAS langsung gagal";
-      throw e2;
+  if (url !== GAS_AUTH_URL || !fallbackAktif_()) return fetch(url, init);
+  return probeProxyGas_().then(function () {
+    if (gasPakaiFallback_) {
+      return fetch(GAS_AUTH_URL_FALLBACK, init).catch(function (e2) {
+        gasDiag_ = "proxy & GAS langsung gagal";
+        throw e2;
+      });
+    }
+    return fetch(url, init).catch(function (err) {
+      const msg = String((err && err.message) || "");
+      const isNet = (err && err.name === "TypeError") || /failed to fetch|load failed|networkerror|network request failed/i.test(msg);
+      if (!isNet || (err && err.name === "AbortError")) throw err;
+      aktifkanFallbackGas_("proxy gagal");
+      return fetch(GAS_AUTH_URL_FALLBACK, init).catch(function (e2) {
+        gasDiag_ = "proxy & GAS langsung gagal";
+        throw e2;
+      });
     });
   });
 }
@@ -8926,6 +8961,7 @@ function callGASWithRetry_(action, args, opts) {
     const timeoutPromise = new Promise(function (_, reject) {
       timer = setTimeout(function () {
         try { controller.abort(); } catch (e) {}
+        if (targetUrl === GAS_AUTH_URL) aktifkanFallbackGas_("proxy timeout");
         reject(new Error("Waktu tunggu habis (koneksi lambat)."));
       }, timeoutMs);
     });
