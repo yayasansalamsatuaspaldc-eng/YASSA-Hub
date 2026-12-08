@@ -8219,7 +8219,7 @@ html[data-theme="light"] .pg-region-card:hover {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js" defer></script>
 
 <script>
-const APP_VERSION = "1.4.3 (Layar Besar)";
+const APP_VERSION = "1.4.4 (Layar Besar)";
 const APP_BUILD_DATE = "2026-08-02";
 
 // =================================================================================
@@ -8232,8 +8232,13 @@ const GAS_AUTH_URL = "https://yassa-gopay-proxye.broad-pine-b0a0.workers.dev/";
 // yang di-proxy Worker). Kosongkan "" untuk menonaktifkan fallback.
 // Opsional: kalau sudah punya custom domain Worker, taruh di GAS_AUTH_URL_UTAMA
 // dan biarkan workers.dev jadi cadangan kedua.
-const GAS_AUTH_URL_FALLBACK = "ISI_URL_EXEC_GAS_GOPAY";
+const GAS_AUTH_URL_FALLBACK = "https://script.google.com/macros/s/AKfycbw0I5I6JiDSPJWiwYSsyY52lTcFFu1aSPsa0cPtQjhXGqXQjnf603kIQudX6o0lieaKNw/exec";
+let gasDiag_ = fallbackBelumDiisi_();
 let gasPakaiFallback_ = false; // sekali proxy gagal, sisa sesi langsung ke GAS
+
+function fallbackBelumDiisi_() {
+  return (GAS_AUTH_URL_FALLBACK && GAS_AUTH_URL_FALLBACK.indexOf("https://") === 0) ? "" : "fallback belum diisi";
+}
 
 function fetchGasFallback_(url, init) {
   const fallbackAktif = GAS_AUTH_URL_FALLBACK && GAS_AUTH_URL_FALLBACK.indexOf("https://") === 0;
@@ -8246,7 +8251,11 @@ function fetchGasFallback_(url, init) {
     // Jangan fallback kalau dibatalkan (abort/timeout) atau bukan target proxy
     if (!isNet || (err && err.name === "AbortError") || url !== GAS_AUTH_URL || !fallbackAktif) throw err;
     gasPakaiFallback_ = true;
-    return fetch(GAS_AUTH_URL_FALLBACK, init);
+    gasDiag_ = "proxy gagal";
+    return fetch(GAS_AUTH_URL_FALLBACK, init).catch(function (e2) {
+      gasDiag_ = "proxy & GAS langsung gagal";
+      throw e2;
+    });
   });
 }
 // 🚀 URL project "YASSA SSO Broker" (KECIL & TERPISAH dari GOPAY) -- khusus
@@ -8835,7 +8844,8 @@ function pesanErrorJaringan_(err) {
   const e = new Error(
     "Tidak bisa terhubung ke server. Periksa koneksi internet, matikan VPN/adblock, " +
     "atau coba jaringan lain (mis. hotspot HP / ganti DNS ke 1.1.1.1). " +
-    "Jika masih gagal, tutup lalu buka ulang aplikasi."
+    "Jika masih gagal, tutup lalu buka ulang aplikasi." +
+    (gasDiag_ ? " [" + gasDiag_ + "]" : "")
   );
   e.isNetworkError = true;
   e.original = err;
