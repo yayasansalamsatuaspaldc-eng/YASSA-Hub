@@ -1,8 +1,8 @@
-/* YASSA – Intro login 3D WebGL "Gerbang Harapan Satu Aspal" (Three.js ESM + Fallback Otomatis).
-   Menampilkan diorama 3D interaktif yang responsif untuk layar HP maupun desktop:
-   jalan aspal berliku dengan marka emas & lampu taman, gerbang lengkung arsitektural,
-   monumen hati emas yang berayun menghadap ke depan, motor kurir kemanusiaan, dan lentera harapan.
-   - Ketuk monumen 3D atau "Donasi Anak Yatim" -> kamera mendekat ke hati emas + sheet Kitabisa
+/* YASSA – Intro login 3D WebGL "Gerbang Harapan Satu Aspal" (Three.js ESM 1:1 Full Scene + Fallback Otomatis).
+   Menampilkan diorama 3D penuh di HP & laptop: bukit landai berkabut, pepohonan pinus instanced,
+   jalan aspal berliku bertekstur dengan marka emas & lampu taman, gerbang lengkung kembar + sorot cahaya,
+   plaza melingkar, motor kurir kemanusiaan, hati emas menghadap depan, dan lentera harapan.
+   - Ketuk "Donasi Anak Yatim" -> kamera mendekat ke hati emas + sheet Kitabisa
    - Klik "Masuk Pengurus" -> kamera meluncur menembus gerbang 3D ke form #loginScreen
    - Saat tombol Masuk ditekan -> layar fokus cincin orbit presisi ("Sedang masuk...")
    Matikan: tambahkan ?intro=0 di URL. Tidak mengubah isi atau cara kerja login.
@@ -47,10 +47,9 @@
   --ys-accent:#34D399;
   --ys-amber:#FFC20E;
   --ys-panel-bg:rgba(11,18,32,.94);
-  --ys-panel-bd:rgba(255,255,255,.14);
+  --ys-panel-bd:rgba(255,255,255,.15);
   --ys-row-bg:rgba(255,255,255,.06);
   --ys-row-hover:rgba(255,255,255,.11);
-  --ys-divider:rgba(255,255,255,.1);
   --ys-skip-bg:rgba(13,21,36,.92);
   --ys-skip-bd:rgba(255,255,255,.2);
   position:fixed;inset:0;z-index:9000;overflow-y:auto;overflow-x:hidden;
@@ -66,11 +65,10 @@
   --ys-muted:rgba(71,85,105,.86);
   --ys-accent:#0B7A4B;
   --ys-amber:#B45309;
-  --ys-panel-bg:rgba(252,251,247,.95);
+  --ys-panel-bg:rgba(252,251,247,.94);
   --ys-panel-bd:rgba(17,25,34,.12);
   --ys-row-bg:rgba(17,25,34,.04);
   --ys-row-hover:rgba(255,255,255,.98);
-  --ys-divider:rgba(17,25,34,.1);
   --ys-skip-bg:rgba(246,242,233,.94);
   --ys-skip-bd:rgba(17,25,34,.16);
 }
@@ -105,27 +103,27 @@
 }
 #ysOverlay.open .ys-shell,#ysOverlay.donasi .ys-shell{opacity:0;transform:scale(1.02);pointer-events:none}
 
-.ys-hero{max-width:460px}
+.ys-hero{max-width:340px}
 .ys-wordmark{display:flex;align-items:baseline;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
 .ys-wordmark b{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .ys-wordmark b i{font-style:normal;color:var(--ys-accent)}
 .ys-wordmark span{font-size:12.5px;font-weight:600;color:var(--ys-muted)}
 .ys-headline{
   margin:8px 0 0;font-family:'Fraunces',Georgia,serif;
-  font-size:clamp(26px,4.5vw,42px);font-weight:600;line-height:1.14;letter-spacing:-.025em;
+  font-size:clamp(24px,4vw,38px);font-weight:600;line-height:1.14;letter-spacing:-.025em;
   opacity:0;transform:translateY(14px);transition:opacity .7s .1s ease,transform .7s .1s ease;
 }
 .ys-headline em{font-style:italic;color:var(--ys-amber);font-weight:600}
 #ysOverlay.brand .ys-wordmark,#ysOverlay.brand .ys-headline{opacity:1;transform:none}
 
 .ys-gateway{
-  width:100%;max-width:340px;align-self:center;
-  border-radius:24px;padding:14px;background:var(--ys-panel-bg);border:1px solid var(--ys-panel-bd);
-  box-shadow:0 24px 60px -15px rgba(0,0,0,.62);
+  width:100%;max-width:320px;align-self:center;
+  border-radius:24px;padding:12px;background:var(--ys-panel-bg);border:1px solid var(--ys-panel-bd);
+  box-shadow:0 24px 60px -15px rgba(0,0,0,.65);
   opacity:0;transform:translateY(22px);
   transition:opacity .55s .2s cubic-bezier(.16,1,.3,1),transform .55s .2s cubic-bezier(.16,1,.3,1);
 }
-#ysOverlay.light .ys-gateway{box-shadow:0 24px 60px -15px rgba(15,23,42,.2)}
+#ysOverlay.light .ys-gateway{box-shadow:0 24px 60px -15px rgba(15,23,42,.22)}
 #ysOverlay.choose .ys-gateway{opacity:1;transform:none}
 
 .ys-actions{display:flex;flex-direction:column;gap:10px}
@@ -184,11 +182,11 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
 @keyframes ytSpin{to{transform:rotate(360deg)}}@keyframes ytSpinRev{to{transform:rotate(-360deg)}}
 #ysTruckText{font-size:14.5px;font-weight:600;text-align:center;padding:0 24px}
 
-@media (min-width:860px){
-  .ys-scrim{background:linear-gradient(90deg,rgba(6,11,20,.68) 0%,rgba(6,11,20,.12) 46%,rgba(6,11,20,.28) 100%)}
-  #ysOverlay.light .ys-scrim{background:linear-gradient(90deg,rgba(240,234,222,.68) 0%,rgba(240,234,222,.12) 45%,rgba(240,234,222,.24) 100%)}
-  .ys-shell{flex-direction:row;align-items:flex-end;justify-content:space-between;padding:48px 40px}
-  .ys-hero{align-self:flex-start;padding-top:24px}
+@media (min-width:768px){
+  .ys-scrim{background:linear-gradient(90deg,rgba(6,11,20,.65) 0%,rgba(6,11,20,.08) 44%,rgba(6,11,20,.26) 100%)}
+  #ysOverlay.light .ys-scrim{background:linear-gradient(90deg,rgba(240,234,222,.65) 0%,rgba(240,234,222,.08) 42%,rgba(240,234,222,.22) 100%)}
+  .ys-shell{flex-direction:row;align-items:flex-end;justify-content:space-between;padding:40px 36px}
+  .ys-hero{align-self:flex-start;padding-top:28px;max-width:380px}
   .ys-gateway{align-self:flex-end}
   .ys-sheet{bottom:auto;top:50%;transform:translateY(-44%) scale(.96);opacity:0;border-radius:24px;border:1px solid rgba(255,255,255,.15);padding:24px;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .3s ease}
   #ysOverlay.donasi .ys-sheet{transform:translateY(-50%) scale(1);opacity:1}
@@ -234,7 +232,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
     return function () { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); if (canvas.parentNode) canvas.parentNode.removeChild(canvas); };
   }
 
-  /* ---------- Adegan 3D WebGL Penuh (Three.js ESM) ---------- */
+  /* ---------- Adegan 3D WebGL 1:1 Penuh (Three.js ESM) ---------- */
   function init3DScene(host) {
     var alive = true, cleanup = null;
     var activeMode = "intro", activeTheme = isLight() ? "light" : "dark", activeLite = isLite() || reduce;
@@ -246,8 +244,12 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       if (m === "donasi") donateBoost = 1.25;
     };
 
-    import("https://cdn.jsdelivr.net/npm/three@0.174.0/+esm").then(function (THREE) {
+    Promise.all([
+      import("https://cdn.jsdelivr.net/npm/three@0.174.0/+esm"),
+      import("https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/environments/RoomEnvironment.js/+esm").catch(function () { return null; })
+    ]).then(function (mods) {
       if (!alive || !host.isConnected) return;
+      var THREE = mods[0], RoomMod = mods[1];
       var renderer;
       try {
         renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -263,6 +265,8 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = activeTheme === "light" ? 1.18 : 1.14;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       host.appendChild(renderer.domElement);
 
       var scene = new THREE.Scene();
@@ -272,227 +276,260 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       var fog = new THREE.FogExp2(bgCol.getHex(), activeTheme === "light" ? 0.0135 : 0.0165);
       scene.fog = fog;
 
-      /* Procedural Studio PMREM Environment tanpa butuh file addon terpisah */
+      /* Studio PBR IBL: RoomEnvironment jika tersedia, atau lightbox studio prosedural */
       var pmrem = new THREE.PMREMGenerator(renderer);
-      var envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0x1f2d42);
-      var envDome = new THREE.Mesh(
-        new THREE.SphereGeometry(20, 16, 12),
-        new THREE.MeshBasicMaterial({ color: 0x3b5882, side: THREE.BackSide })
-      );
-      var envWarmLight = new THREE.Mesh(
-        new THREE.PlaneGeometry(18, 8),
-        new THREE.MeshBasicMaterial({ color: 0xffdf9e, side: THREE.DoubleSide })
-      );
-      envWarmLight.position.set(8, 9, 8);
-      envWarmLight.lookAt(0, 0, 0);
-      var envCoolLight = new THREE.Mesh(
-        new THREE.PlaneGeometry(16, 8),
-        new THREE.MeshBasicMaterial({ color: 0x34d399, side: THREE.DoubleSide })
-      );
-      envCoolLight.position.set(-9, 6, -8);
-      envCoolLight.lookAt(0, 0, 0);
-      envScene.add(envDome, envWarmLight, envCoolLight);
-      var envRT = pmrem.fromScene(envScene, 0.05);
+      var envRT;
+      if (RoomMod && RoomMod.RoomEnvironment) {
+        var re = new RoomMod.RoomEnvironment();
+        envRT = pmrem.fromScene(re, 0.04);
+        re.dispose();
+      } else {
+        var es = new THREE.Scene();
+        es.background = new THREE.Color(0x4b648a);
+        var eWarm = new THREE.Mesh(new THREE.PlaneGeometry(24, 12), new THREE.MeshBasicMaterial({ color: 0xffe6b3, side: THREE.DoubleSide }));
+        eWarm.position.set(8, 10, 8); eWarm.lookAt(0, 0, 0);
+        var eCool = new THREE.Mesh(new THREE.PlaneGeometry(22, 12), new THREE.MeshBasicMaterial({ color: 0x6ee7b7, side: THREE.DoubleSide }));
+        eCool.position.set(-10, 7, -8); eCool.lookAt(0, 0, 0);
+        es.add(eWarm, eCool);
+        envRT = pmrem.fromScene(es, 0.04);
+        eWarm.geometry.dispose(); eWarm.material.dispose(); eCool.geometry.dispose(); eCool.material.dispose();
+      }
       scene.environment = envRT.texture;
-      scene.environmentIntensity = 0.72;
-      envDome.geometry.dispose(); envDome.material.dispose();
-      envWarmLight.geometry.dispose(); envWarmLight.material.dispose();
-      envCoolLight.geometry.dispose(); envCoolLight.material.dispose();
+      scene.environmentIntensity = activeTheme === "light" ? 0.78 : 0.68;
       pmrem.dispose();
 
       var initFov = THREE.MathUtils.clamp(46 + (1 - Math.min(asp, 1)) * 22, 46, 58);
       var camera = new THREE.PerspectiveCamera(initFov, asp, 0.1, 180);
-      camera.position.set(1.2, 2.5, 18);
+      camera.position.set(1.5, 2.2, 17);
 
       var hemi = new THREE.HemisphereLight(0x6b93d6, 0x162234, activeTheme === "light" ? 1.05 : 0.92);
       var key = new THREE.DirectionalLight(0xffe4ad, activeTheme === "light" ? 2.1 : 1.4);
       key.position.set(14, 18, 12);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.camera.near = 2; key.shadow.camera.far = 52;
+      key.shadow.camera.left = -16; key.shadow.camera.right = 16;
+      key.shadow.camera.top = 16; key.shadow.camera.bottom = -16;
+      key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02;
       var rim = new THREE.DirectionalLight(0x34d399, 0.95);
       rim.position.set(-12, 7, -14);
       scene.add(hemi, key, rim);
 
       function roadX(z) { return Math.sin(z * 0.065) * 1.8; }
 
-      /* Sprite Halo Senja di Horizon */
+      /* Tekstur Aspal & Sprite Cahaya Prosedural */
+      var ac = document.createElement("canvas"); ac.width = ac.height = 256;
+      var actx = ac.getContext("2d"); actx.fillStyle = "#252c38"; actx.fillRect(0, 0, 256, 256);
+      var rc = document.createElement("canvas"); rc.width = rc.height = 256;
+      var rctx = rc.getContext("2d"); rctx.fillStyle = "#909090"; rctx.fillRect(0, 0, 256, 256);
+      var seed = 4219;
+      function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+      for (var p = 0; p < 3600; p++) {
+        var px = Math.floor(rand() * 256), py = Math.floor(rand() * 256), pv = 28 + Math.floor(rand() * 34), rv = 70 + Math.floor(rand() * 110);
+        actx.fillStyle = "rgb(" + pv + "," + (pv + 4) + "," + (pv + 12) + ")"; actx.fillRect(px, py, 2, 2);
+        rctx.fillStyle = "rgb(" + rv + "," + rv + "," + rv + ")"; rctx.fillRect(px, py, 2, 2);
+      }
+      var aspMap = new THREE.CanvasTexture(ac); aspMap.wrapS = aspMap.wrapT = THREE.RepeatWrapping; aspMap.repeat.set(3, 18); aspMap.colorSpace = THREE.SRGBColorSpace;
+      var aspRough = new THREE.CanvasTexture(rc); aspRough.wrapS = aspRough.wrapT = THREE.RepeatWrapping; aspRough.repeat.set(3, 18);
+
       var sc = document.createElement("canvas"); sc.width = sc.height = 64;
       var sctx = sc.getContext("2d");
       var sg = sctx.createRadialGradient(32, 32, 1, 32, 32, 30);
-      sg.addColorStop(0, "rgba(255,255,255,1)");
-      sg.addColorStop(0.35, "rgba(255,232,168,0.68)");
-      sg.addColorStop(1, "rgba(255,255,255,0)");
+      sg.addColorStop(0, "rgba(255,255,255,1)"); sg.addColorStop(0.35, "rgba(255,232,168,0.68)"); sg.addColorStop(1, "rgba(255,255,255,0)");
       sctx.fillStyle = sg; sctx.fillRect(0, 0, 64, 64);
-      var sparkTex = new THREE.CanvasTexture(sc);
-      sparkTex.colorSpace = THREE.SRGBColorSpace;
+      var sparkTex = new THREE.CanvasTexture(sc); sparkTex.colorSpace = THREE.SRGBColorSpace;
 
-      var horizonMat = new THREE.SpriteMaterial({
-        map: sparkTex, color: 0xffb347, transparent: true, opacity: 0.38,
-        depthWrite: false, blending: THREE.AdditiveBlending
-      });
+      var horizonMat = new THREE.SpriteMaterial({ map: sparkTex, color: 0xffb347, transparent: true, opacity: 0.38, depthWrite: false, blending: THREE.AdditiveBlending });
       var horizonSprite = new THREE.Sprite(horizonMat);
-      horizonSprite.position.set(roadX(-34), 4.4, -34);
-      horizonSprite.scale.set(42, 22, 1);
+      horizonSprite.position.set(roadX(-34), 4.5, -34); horizonSprite.scale.set(42, 22, 1);
       scene.add(horizonSprite);
 
-      /* Medan & Jalan Aspal Berliku + Trotoar + Marka Emas */
-      var groundMat = new THREE.MeshStandardMaterial({ color: 0x132032, roughness: 0.92, metalness: 0.04 });
-      var ground = new THREE.Mesh(new THREE.PlaneGeometry(170, 170), groundMat);
-      ground.rotation.x = -Math.PI / 2;
-      ground.position.y = -0.04;
-      scene.add(ground);
+      /* Bukit Berkontur Landai (Terrain Displaced) */
+      var tGeo = new THREE.PlaneGeometry(180, 180, 72, 72); tGeo.rotateX(-Math.PI / 2);
+      var tPos = tGeo.attributes.position;
+      for (var ti = 0; ti < tPos.count; ti++) {
+        var tx = tPos.getX(ti), tz = tPos.getZ(ti);
+        var msk = Math.min(THREE.MathUtils.smoothstep(Math.abs(tx - roadX(tz)), 3.6, 11.5), THREE.MathUtils.smoothstep(Math.hypot(tx, tz + 3.5), 6.2, 13.0));
+        var hl = (Math.sin(tx * 0.075) * Math.cos(tz * 0.065) * 3.8 + Math.sin((tx + tz) * 0.038) * 2.4 + 2.1) * msk;
+        tPos.setY(ti, hl - 0.06);
+      }
+      tGeo.computeVertexNormals();
+      var terrainMat = new THREE.MeshStandardMaterial({ color: 0x132032, roughness: 0.94, metalness: 0.02 });
+      var terrain = new THREE.Mesh(tGeo, terrainMat); terrain.receiveShadow = true;
+      scene.add(terrain);
 
-      var roadMat = new THREE.MeshStandardMaterial({ color: 0x263142, roughness: 0.34, metalness: 0.2 });
+      /* Jalan Aspal Berliku + Trotoar + Marka Emas + Bollard */
+      var roadMat = new THREE.MeshStandardMaterial({ color: 0x263142, map: aspMap, roughnessMap: aspRough, roughness: 0.34, metalness: 0.18 });
       var curbMat = new THREE.MeshStandardMaterial({ color: 0x4c5a6e, roughness: 0.68, metalness: 0.12 });
       function buildRibbon(halfW, offX, hy, mat) {
-        var verts = [], idx = [], segs = 84;
+        var verts = [], uvs = [], idx = [], segs = 90;
         for (var i = 0; i <= segs; i++) {
-          var z = THREE.MathUtils.lerp(34, -64, i / segs), rx = roadX(z) + offX;
-          verts.push(rx - halfW, hy, z, rx + halfW, hy, z);
+          var t = i / segs, z = THREE.MathUtils.lerp(36, -68, t), cx = roadX(z) + offX;
+          verts.push(cx - halfW, hy, z, cx + halfW, hy, z);
+          uvs.push(0, t * 14, 1, t * 14);
           if (i < segs) { var a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
         }
         var g = new THREE.BufferGeometry();
         g.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
+        g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
         g.setIndex(idx); g.computeVertexNormals();
-        return new THREE.Mesh(g, mat);
+        var m = new THREE.Mesh(g, mat); m.receiveShadow = true;
+        return m;
       }
       scene.add(buildRibbon(2.3, 0, 0.02, roadMat));
       scene.add(buildRibbon(0.14, -2.44, 0.08, curbMat));
       scene.add(buildRibbon(0.14, 2.44, 0.08, curbMat));
 
       var dummy = new THREE.Object3D();
-      var dashCount = 38;
-      var dashes = new THREE.InstancedMesh(
-        new THREE.BoxGeometry(0.11, 0.025, 0.9),
-        new THREE.MeshStandardMaterial({ color: 0xFFC20E, emissive: 0xF59E0B, emissiveIntensity: 1.4, roughness: 0.25 }),
-        dashCount
-      );
+      var dashCount = 42;
+      var dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 0.025, 0.92), new THREE.MeshStandardMaterial({ color: 0xFFC20E, emissive: 0xF59E0B, emissiveIntensity: 1.35, roughness: 0.25 }), dashCount);
       for (var dIdx = 0; dIdx < dashCount; dIdx++) {
-        var dz = THREE.MathUtils.lerp(28, -60, dIdx / (dashCount - 1)), dx = roadX(dz);
+        var dz = THREE.MathUtils.lerp(30, -64, dIdx / (dashCount - 1)), dx = roadX(dz);
         dummy.position.set(dx, 0.035, dz);
         dummy.rotation.set(0, Math.atan2(roadX(dz - 0.5) - dx, -0.5), 0);
-        dummy.scale.setScalar(1);
-        dummy.updateMatrix();
+        dummy.scale.setScalar(1); dummy.updateMatrix();
         dashes.setMatrixAt(dIdx, dummy.matrix);
       }
-      dashes.instanceMatrix.needsUpdate = true;
-      dashes.computeBoundingSphere();
+      dashes.instanceMatrix.needsUpdate = true; dashes.computeBoundingSphere();
       scene.add(dashes);
 
-      /* Lampu Bollard Pinggir Jalan */
-      var bolCount = 18;
-      var bolPosts = new THREE.InstancedMesh(
-        new THREE.CylinderGeometry(0.06, 0.08, 0.65, 10),
-        new THREE.MeshStandardMaterial({ color: 0x2a3648, roughness: 0.45, metalness: 0.55 }),
-        bolCount
-      );
-      var bolCaps = new THREE.InstancedMesh(
-        new THREE.CylinderGeometry(0.055, 0.055, 0.12, 10),
-        new THREE.MeshStandardMaterial({ color: 0xfff0c2, emissive: 0xffbe2e, emissiveIntensity: 2.0 }),
-        bolCount
-      );
+      var bolCount = 22;
+      var bolPosts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.065, 0.085, 0.68, 12), new THREE.MeshStandardMaterial({ color: 0x263140, roughness: 0.48, metalness: 0.55 }), bolCount);
+      var bolCaps = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.055, 0.055, 0.12, 12), new THREE.MeshStandardMaterial({ color: 0xfff0c2, emissive: 0xffbe2e, emissiveIntensity: 2.1, roughness: 0.2 }), bolCount);
       for (var bIdx = 0; bIdx < bolCount; bIdx++) {
-        var side = bIdx % 2 === 0 ? -1 : 1;
-        var bz = THREE.MathUtils.lerp(16, -42, Math.floor(bIdx / 2) / (bolCount / 2 - 1));
-        var bx = roadX(bz) + side * 2.85;
-        dummy.position.set(bx, 0.32, bz); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix();
-        bolPosts.setMatrixAt(bIdx, dummy.matrix);
-        dummy.position.set(bx, 0.68, bz); dummy.updateMatrix();
-        bolCaps.setMatrixAt(bIdx, dummy.matrix);
+        var side = bIdx % 2 === 0 ? -1 : 1, bz = THREE.MathUtils.lerp(18, -46, Math.floor(bIdx / 2) / (bolCount / 2 - 1)), bx = roadX(bz) + side * 2.85;
+        dummy.position.set(bx, 0.34, bz); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); bolPosts.setMatrixAt(bIdx, dummy.matrix);
+        dummy.position.set(bx, 0.72, bz); dummy.updateMatrix(); bolCaps.setMatrixAt(bIdx, dummy.matrix);
       }
-      bolPosts.instanceMatrix.needsUpdate = true; bolCaps.instanceMatrix.needsUpdate = true;
+      bolPosts.instanceMatrix.needsUpdate = true; bolPosts.computeBoundingSphere();
+      bolCaps.instanceMatrix.needsUpdate = true; bolCaps.computeBoundingSphere();
       scene.add(bolPosts, bolCaps);
 
-      /* Gerbang Plaza YASSA + Monumen Hati Emas */
+      /* Gerbang Plaza Kembar + Sorot Cahaya + Monumen Hati Emas */
       var monZ = -3.8, monX = roadX(monZ);
-      var monument = new THREE.Group();
-      monument.position.set(monX, 0, monZ);
-      scene.add(monument);
+      var monument = new THREE.Group(); monument.position.set(monX, 0, monZ); scene.add(monument);
 
       var stoneMat = new THREE.MeshStandardMaterial({ color: 0x2b384b, roughness: 0.68, metalness: 0.12 });
       var brassMat = new THREE.MeshStandardMaterial({ color: 0xF6C232, roughness: 0.24, metalness: 0.84, emissive: 0x573700, emissiveIntensity: 0.38 });
-      var archMat = new THREE.MeshPhysicalMaterial({ color: 0x10945C, emissive: 0x052e1c, emissiveIntensity: 0.45, roughness: 0.24, metalness: 0.32, clearcoat: 0.85 });
+      var archMat = new THREE.MeshPhysicalMaterial({ color: 0x10945C, emissive: 0x052e1c, emissiveIntensity: 0.45, roughness: 0.24, metalness: 0.32, clearcoat: 0.85, clearcoatRoughness: 0.14 });
       var ribGlowMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x10b981, emissiveIntensity: 1.4, roughness: 0.22 });
 
-      var p1 = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.0, 0.2, 40), stoneMat); p1.position.y = 0.1; monument.add(p1);
-      var p2 = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.8, 0.16, 40), stoneMat); p2.position.y = 0.26; monument.add(p2);
-      var brassInlay = new THREE.Mesh(new THREE.TorusGeometry(4.4, 0.055, 12, 64), brassMat);
-      brassInlay.rotation.x = Math.PI / 2; brassInlay.position.y = 0.34; monument.add(brassInlay);
+      var p1 = new THREE.Mesh(new THREE.CylinderGeometry(5.8, 6.2, 0.22, 48), stoneMat); p1.position.y = 0.11; p1.receiveShadow = true; monument.add(p1);
+      var p2 = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.9, 0.18, 48), stoneMat); p2.position.y = 0.29; p2.receiveShadow = true; monument.add(p2);
+      var brassInlay = new THREE.Mesh(new THREE.TorusGeometry(4.5, 0.055, 14, 72), brassMat);
+      brassInlay.rotation.x = Math.PI / 2; brassInlay.position.y = 0.38; monument.add(brassInlay);
 
       var archCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-4.0, 0.2, 0), new THREE.Vector3(-3.5, 3.6, 0),
-        new THREE.Vector3(0, 6.25, 0), new THREE.Vector3(3.5, 3.6, 0), new THREE.Vector3(4.0, 0.2, 0)
+        new THREE.Vector3(-4.1, 0.25, 0), new THREE.Vector3(-3.6, 3.6, 0), new THREE.Vector3(-1.8, 5.7, 0),
+        new THREE.Vector3(0, 6.35, 0), new THREE.Vector3(1.8, 5.7, 0), new THREE.Vector3(3.6, 3.6, 0), new THREE.Vector3(4.1, 0.25, 0)
       ]);
-      var mainArch = new THREE.Mesh(new THREE.TubeGeometry(archCurve, 48, 0.23, 14, false), archMat);
-      monument.add(mainArch);
+      var mainArch = new THREE.Mesh(new THREE.TubeGeometry(archCurve, 56, 0.24, 16, false), archMat); mainArch.castShadow = true; monument.add(mainArch);
       var innerCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-3.7, 0.2, 0), new THREE.Vector3(-3.2, 3.45, 0),
-        new THREE.Vector3(0, 5.9, 0), new THREE.Vector3(3.2, 3.45, 0), new THREE.Vector3(3.7, 0.2, 0)
+        new THREE.Vector3(-3.75, 0.25, 0), new THREE.Vector3(-3.28, 3.45, 0), new THREE.Vector3(-1.62, 5.36, 0),
+        new THREE.Vector3(0, 5.98, 0), new THREE.Vector3(1.62, 5.36, 0), new THREE.Vector3(3.28, 3.45, 0), new THREE.Vector3(3.75, 0.25, 0)
       ]);
-      monument.add(new THREE.Mesh(new THREE.TubeGeometry(innerCurve, 44, 0.055, 10, false), ribGlowMat));
-      var crossArch = mainArch.clone(); crossArch.rotation.y = Math.PI * 0.28; crossArch.scale.set(0.95, 0.94, 0.95);
-      monument.add(crossArch);
+      monument.add(new THREE.Mesh(new THREE.TubeGeometry(innerCurve, 52, 0.055, 10, false), ribGlowMat));
+      var crossArch = mainArch.clone(); crossArch.rotation.y = Math.PI * 0.28; crossArch.scale.set(0.95, 0.94, 0.95); monument.add(crossArch);
+
+      var collars = [[-4.1, 0], [4.1, 0], [-4.1 * Math.cos(Math.PI * 0.28) * 0.95, 4.1 * Math.sin(Math.PI * 0.28) * 0.95], [4.1 * Math.cos(Math.PI * 0.28) * 0.95, -4.1 * Math.sin(Math.PI * 0.28) * 0.95]];
+      for (var ci = 0; ci < collars.length; ci++) {
+        var colMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, 0.45, 16), brassMat);
+        colMesh.position.set(collars[ci][0], 0.42, collars[ci][1]); colMesh.castShadow = true; monument.add(colMesh);
+      }
 
       var hs = new THREE.Shape();
       hs.moveTo(0, -0.68);
       hs.bezierCurveTo(0.18, -0.52, 0.88, -0.08, 0.88, 0.42);
       hs.bezierCurveTo(0.88, 0.82, 0.46, 0.98, 0.16, 0.72);
-      hs.bezierCurveTo(0.05, 0.62, 0.01, 0.55, 0, 0.5);
-      hs.bezierCurveTo(-0.01, 0.55, -0.05, 0.62, -0.16, 0.72);
+      hs.bezierCurveTo(0.06, 0.63, 0.02, 0.56, 0, 0.5);
+      hs.bezierCurveTo(-0.02, 0.56, -0.06, 0.63, -0.16, 0.72);
       hs.bezierCurveTo(-0.46, 0.98, -0.88, 0.82, -0.88, 0.42);
       hs.bezierCurveTo(-0.88, -0.08, -0.18, -0.52, 0, -0.68);
-      var hGeo = new THREE.ExtrudeGeometry(hs, { depth: 0.24, bevelEnabled: true, bevelSegments: 4, bevelSize: 0.09, bevelThickness: 0.09 });
+      var hGeo = new THREE.ExtrudeGeometry(hs, { depth: 0.26, bevelEnabled: true, bevelSegments: 5, steps: 1, bevelSize: 0.1, bevelThickness: 0.1 });
       hGeo.center();
-      var heart = new THREE.Mesh(hGeo, new THREE.MeshPhysicalMaterial({ color: 0xFFC20E, emissive: 0xD97706, emissiveIntensity: 0.9, roughness: 0.18, metalness: 0.78, clearcoat: 1.0 }));
-      heart.position.y = 4.1; heart.scale.setScalar(0.84); monument.add(heart);
+      var heart = new THREE.Mesh(hGeo, new THREE.MeshPhysicalMaterial({ color: 0xFFC20E, emissive: 0xD97706, emissiveIntensity: 0.85, roughness: 0.18, metalness: 0.78, clearcoat: 1.0, clearcoatRoughness: 0.08 }));
+      heart.position.set(0, 4.15, 0); heart.scale.setScalar(0.82); heart.castShadow = true; monument.add(heart);
 
-      var outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.045, 12, 56), brassMat);
-      outerRing.position.y = 4.1; outerRing.rotation.x = Math.PI * 0.16; monument.add(outerRing);
-      var innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.035, 12, 48), ribGlowMat);
-      innerRing.position.y = 4.1; innerRing.rotation.y = Math.PI * 0.35; monument.add(innerRing);
+      var outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.045, 12, 64), brassMat);
+      outerRing.position.set(0, 4.15, 0); outerRing.rotation.x = Math.PI * 0.18; monument.add(outerRing);
+      var innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.035, 12, 56), ribGlowMat);
+      innerRing.position.set(0, 4.15, 0); innerRing.rotation.y = Math.PI * 0.35; monument.add(innerRing);
 
-      var beacon = new THREE.PointLight(0xffbe3b, 15, 24, 1.5);
-      beacon.position.set(monX, 4.1, monZ + 0.6);
-      scene.add(beacon);
+      var beamMat = new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.11, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+      var beamMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 2.6, 5.2, 32, 1, true), beamMat);
+      beamMesh.position.set(0, 2.75, 0); monument.add(beamMesh);
+
+      var beacon = new THREE.PointLight(0xffbe3b, 15, 24, 1.6);
+      beacon.position.set(monX, 4.1, monZ + 0.4); scene.add(beacon);
 
       /* Motor Kurir Kemanusiaan YASSA */
       var moto = new THREE.Group();
-      var tireMat = new THREE.MeshStandardMaterial({ color: 0x171c24, roughness: 0.85 });
-      var alloyMat = new THREE.MeshStandardMaterial({ color: 0xa6b2c4, roughness: 0.28, metalness: 0.86 });
-      var greenBody = new THREE.MeshPhysicalMaterial({ color: 0x10945C, roughness: 0.22, metalness: 0.32, clearcoat: 1.0 });
+      var tireMat = new THREE.MeshStandardMaterial({ color: 0x171c24, roughness: 0.85, metalness: 0.06 });
+      var alloyMat = new THREE.MeshStandardMaterial({ color: 0x9aa6b8, roughness: 0.3, metalness: 0.88 });
+      var greenBody = new THREE.MeshPhysicalMaterial({ color: 0x0b7a4b, roughness: 0.22, metalness: 0.35, clearcoat: 1.0, clearcoatRoughness: 0.1 });
+      var darkFrame = new THREE.MeshStandardMaterial({ color: 0x1f2733, roughness: 0.52, metalness: 0.45 });
       var boxAmber = new THREE.MeshPhysicalMaterial({ color: 0xF59E0B, roughness: 0.28, metalness: 0.18, clearcoat: 0.65 });
-      [0.75, -0.75].forEach(function (wz) {
+      [0.76, -0.76].forEach(function (wz) {
         var wh = new THREE.Group(); wh.position.set(0, 0.34, wz);
-        var tr = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.085, 12, 28), tireMat); tr.rotation.y = Math.PI / 2;
-        var rm = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.11, 18), alloyMat); rm.rotation.z = Math.PI / 2;
+        var tr = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.085, 16, 36), tireMat); tr.rotation.y = Math.PI / 2; tr.castShadow = true;
+        var rm = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.11, 24), alloyMat); rm.rotation.z = Math.PI / 2;
         wh.add(tr, rm); moto.add(wh);
       });
-      var eng = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.56), alloyMat); eng.position.set(0, 0.42, 0.02); moto.add(eng);
-      var tnk = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.66), greenBody); tnk.position.set(0, 0.72, 0.22); tnk.rotation.x = 0.08; moto.add(tnk);
-      var seat = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.54), tireMat); seat.position.set(0, 0.69, -0.22); moto.add(seat);
-      var cowl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.28, 0.32), greenBody); cowl.position.set(0, 0.88, 0.58); cowl.rotation.x = 0.28; moto.add(cowl);
-      var hl = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.06, 16), new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffd166, emissiveIntensity: 2.4 }));
+      var eng = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.58), alloyMat); eng.position.set(0, 0.42, 0.02); eng.castShadow = true; moto.add(eng);
+      var exh = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.044, 0.82, 16), alloyMat); exh.rotation.x = Math.PI / 2 - 0.12; exh.position.set(0.21, 0.34, -0.42); moto.add(exh);
+      var tnk = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.68), greenBody); tnk.position.set(0, 0.74, 0.22); tnk.rotation.x = 0.08; tnk.castShadow = true; moto.add(tnk);
+      var seat = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.56), tireMat); seat.position.set(0, 0.69, -0.22); moto.add(seat);
+      var cowl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.28, 0.34), greenBody); cowl.position.set(0, 0.88, 0.58); cowl.rotation.x = 0.28; moto.add(cowl);
+      var visor = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.32, 20, 1, true, -Math.PI * 0.38, Math.PI * 0.76), new THREE.MeshPhysicalMaterial({ color: 0xb7f4df, roughness: 0.1, transparent: true, opacity: 0.55 }));
+      visor.position.set(0, 1.07, 0.54); visor.rotation.x = -0.38; moto.add(visor);
+      var hl = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.06, 20), new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffd166, emissiveIntensity: 2.4 }));
       hl.rotation.x = Math.PI / 2; hl.position.set(0, 0.85, 0.74); moto.add(hl);
-      var cBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.44), boxAmber); cBox.position.set(0, 0.94, -0.72); moto.add(cBox);
+      var cBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.44), boxAmber); cBox.position.set(0, 0.94, -0.72); cBox.castShadow = true; moto.add(cBox);
       var cLid = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 0.47), greenBody); cLid.position.set(0, 1.14, -0.72); moto.add(cLid);
-      moto.position.set(monX - 2.35, 0.03, 2.35);
-      moto.rotation.y = Math.PI * 0.76;
+      moto.position.set(monX - 2.35, 0.03, 2.35); moto.rotation.y = Math.PI * 0.76;
       scene.add(moto);
 
-      /* Lentera Bola Halus Instanced */
-      var lCount = 46;
-      var lanterns = new THREE.InstancedMesh(
-        new THREE.SphereGeometry(0.075, 12, 12),
-        new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.86 }),
-        lCount
-      );
+      /* Pepohonan Pinus Instanced di Bukit Kiri & Kanan */
+      var treeCount = 38;
+      var trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.11, 0.18, 1.5, 8), new THREE.MeshStandardMaterial({ color: 0x3a2d24, roughness: 0.92 }), treeCount);
+      var foliageMat = new THREE.MeshStandardMaterial({ color: 0x104736, roughness: 0.86 });
+      var foliage = new THREE.InstancedMesh(new THREE.ConeGeometry(0.95, 2.8, 7), foliageMat, treeCount);
+      var tSeed = 9183; function tRand() { tSeed = (tSeed * 16807) % 2147483647; return (tSeed - 1) / 2147483646; }
+      var placed = 0, attempts = 0;
+      while (placed < treeCount && attempts < 400) {
+        attempts++;
+        var tSide = placed % 2 === 0 ? -1 : 1, tz2 = THREE.MathUtils.lerp(16, -60, tRand()), tx2 = roadX(tz2) + tSide * (5.4 + tRand() * 22);
+        if (Math.hypot(tx2 - monX, tz2 - monZ) < 8.4) continue;
+        var scl = 0.75 + tRand() * 0.85, gy = Math.max(-0.04, (Math.sin(tx2 * 0.075) * Math.cos(tz2 * 0.065) * 3.8 + Math.sin((tx2 + tz2) * 0.038) * 2.4 + 2.0) * 0.65);
+        dummy.position.set(tx2, gy + 0.7 * scl, tz2); dummy.rotation.set(0, tRand() * Math.PI * 2, 0); dummy.scale.setScalar(scl); dummy.updateMatrix(); trunks.setMatrixAt(placed, dummy.matrix);
+        dummy.position.set(tx2, gy + 2.35 * scl, tz2); dummy.updateMatrix(); foliage.setMatrixAt(placed, dummy.matrix);
+        placed++;
+      }
+      trunks.count = foliage.count = placed;
+      trunks.instanceMatrix.needsUpdate = foliage.instanceMatrix.needsUpdate = true;
+      trunks.computeBoundingSphere(); foliage.computeBoundingSphere();
+      scene.add(trunks, foliage);
+
+      /* Lentera Bola Halus & Bintang Langit */
+      var lCount = 52;
+      var lanterns = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.85 }), lCount);
       var lData = [];
       for (var k = 0; k < lCount; k++) {
-        var ang = (k / lCount) * Math.PI * 6, rad = 2.6 + (k % 6) * 1.6;
-        lData.push({ x: monX + Math.cos(ang) * rad, z: monZ - 2.0 + Math.sin(ang) * rad * 0.65, p: (k * 0.37) % 1, s: 0.035 + (k % 4) * 0.009 });
+        var ang = (k / lCount) * Math.PI * 6, rad = 2.6 + (k % 7) * 1.65;
+        lData.push({ x: monX + Math.cos(ang) * rad, z: monZ - 2.0 + Math.sin(ang) * rad * 0.65 - (k % 5) * 1.4, p: (k * 0.37) % 1, s: 0.035 + (k % 5) * 0.008, h: 9.2 + (k % 4) * 2.0, w: 0.65 + (k % 3) * 0.3, sc: 0.55 + (k % 4) * 0.2 });
         lanterns.setColorAt(k, new THREE.Color(k % 4 === 0 ? 0x34d399 : 0xffc20e));
       }
       if (lanterns.instanceColor) lanterns.instanceColor.needsUpdate = true;
       scene.add(lanterns);
+
+      var sCount = 240, sPos = new Float32Array(sCount * 3);
+      for (var si = 0; si < sCount; si++) {
+        var st = tRand() * Math.PI * 2, sp = tRand() * Math.PI * 0.42, sr = 68 + tRand() * 34;
+        sPos[si * 3] = Math.sin(sp) * Math.cos(st) * sr; sPos[si * 3 + 1] = Math.cos(sp) * sr * 0.65 + 6; sPos[si * 3 + 2] = Math.sin(sp) * Math.sin(st) * sr - 18;
+      }
+      var sGeo = new THREE.BufferGeometry(); sGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
+      var starMat = new THREE.PointsMaterial({ size: 0.75, map: sparkTex, transparent: true, opacity: 0.78, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffeec2 });
+      scene.add(new THREE.Points(sGeo, starMat));
 
       var ptr = { x: 0, y: 0, tx: 0, ty: 0 };
       function onMove(e) {
@@ -500,17 +537,14 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         ptr.ty = THREE.MathUtils.clamp(-(e.clientY / window.innerHeight) * 2 + 1, -1, 1);
       }
       function onResize() {
-        var nw = host.clientWidth || window.innerWidth, nh = host.clientHeight || window.innerHeight;
-        var na = nw / Math.max(nh, 1);
-        camera.aspect = na;
-        camera.fov = THREE.MathUtils.clamp(46 + (1 - Math.min(na, 1)) * 22, 46, 58);
-        camera.updateProjectionMatrix();
-        renderer.setSize(nw, nh);
+        var nw = host.clientWidth || window.innerWidth, nh = host.clientHeight || window.innerHeight, na = nw / Math.max(nh, 1);
+        camera.aspect = na; camera.fov = THREE.MathUtils.clamp(46 + (1 - Math.min(na, 1)) * 22, 46, 58);
+        camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
       }
       window.addEventListener("pointermove", onMove, { passive: true });
       window.addEventListener("resize", onResize);
 
-      var camPos = camera.position.clone(), camLook = new THREE.Vector3(monX, 1.8, monZ);
+      var camPos = camera.position.clone(), camLook = new THREE.Vector3(monX, 2.0, monZ);
       var desPos = new THREE.Vector3(), desLook = new THREE.Vector3(), last = performance.now(), animT = 0, rafId = 0, tLerp = activeTheme === "light" ? 1 : 0;
 
       function tick() {
@@ -522,26 +556,32 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
 
         tLerp = THREE.MathUtils.damp(tLerp, activeTheme === "light" ? 1 : 0, 4.5, dt);
         bgCol.copy(nightBg).lerp(dayBg, tLerp);
-        fog.color.copy(bgCol);
-        fog.density = THREE.MathUtils.lerp(0.0165, 0.0135, tLerp);
-        groundMat.color.setHex(0x132032).lerp(new THREE.Color(0xcfd6c4), tLerp);
+        fog.color.copy(bgCol); fog.density = THREE.MathUtils.lerp(0.0165, 0.0135, tLerp);
+        hemi.color.setHex(0x6b93d6).lerp(new THREE.Color(0xfff5de), tLerp);
+        hemi.groundColor.setHex(0x162234).lerp(new THREE.Color(0xcabaa0), tLerp);
         hemi.intensity = THREE.MathUtils.lerp(0.92, 1.05, tLerp);
         key.intensity = THREE.MathUtils.lerp(1.4, 2.15, tLerp);
+        terrainMat.color.setHex(0x132032).lerp(new THREE.Color(0xcfd6c4), tLerp);
+        foliageMat.color.setHex(0x104736).lerp(new THREE.Color(0x1e6b43), tLerp);
+        starMat.opacity = THREE.MathUtils.lerp(0.78, 0.0, tLerp);
         horizonMat.opacity = THREE.MathUtils.lerp(0.36, 0.55, tLerp);
+        beamMat.opacity = THREE.MathUtils.lerp(0.11, 0.045, tLerp) + donateBoost * 0.12;
         beacon.intensity = THREE.MathUtils.lerp(15, 7.5, tLerp) + donateBoost * 16;
 
-        /* Hati emas selalu menghadap kamera dan berayun lembut */
         heart.rotation.y = Math.sin(animT * 0.85) * 0.36;
-        heart.position.y = 4.1 + Math.sin(animT * 1.4) * 0.14;
+        heart.position.y = 4.15 + Math.sin(animT * 1.4) * 0.14;
         outerRing.rotation.y = animT * 0.35;
+        outerRing.rotation.z = Math.sin(animT * 0.5) * 0.15;
         innerRing.rotation.x = -animT * 0.48;
 
-        for (var j = 0; j < lCount; j++) {
+        var activeL = activeLite ? 20 : lCount;
+        lanterns.count = activeL;
+        for (var j = 0; j < activeL; j++) {
           var d = lData[j];
-          d.p = (d.p + d.s * (1 + donateBoost * 2.5) * dt * mRate) % 1;
-          dummy.position.set(d.x + Math.sin(animT * 0.8 + j) * 0.35, 0.6 + d.p * 9.2, d.z);
+          d.p = (d.p + d.s * (1 + donateBoost * 2.8) * dt * mRate) % 1;
+          dummy.position.set(d.x + Math.sin(animT * d.w + j) * 0.38, 0.6 + d.p * d.h, d.z + Math.cos(animT * 0.5 + j) * 0.28);
           dummy.rotation.set(0, 0, 0);
-          dummy.scale.setScalar(0.7 * Math.max(0.18, Math.sin(d.p * Math.PI)));
+          dummy.scale.setScalar(d.sc * Math.max(0.18, Math.sin(d.p * Math.PI)));
           dummy.updateMatrix();
           lanterns.setMatrixAt(j, dummy.matrix);
         }
@@ -549,30 +589,27 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
 
         ptr.x = THREE.MathUtils.damp(ptr.x, ptr.tx, 4.5, dt);
         ptr.y = THREE.MathUtils.damp(ptr.y, ptr.ty, 4.5, dt);
-        var vw = host.clientWidth || window.innerWidth, vh = host.clientHeight || window.innerHeight;
-        var curAsp = vw / Math.max(vh, 1);
-        var wide = vw >= 860 && curAsp >= 1.05;
+        var vw = host.clientWidth || window.innerWidth, vh = host.clientHeight || window.innerHeight, curAsp = vw / Math.max(vh, 1);
+        var wide = vw >= 768 && curAsp >= 0.95;
         var portZ = curAsp < 0.95 ? THREE.MathUtils.clamp((0.95 - curAsp) * 14.5, 0, 7.6) : 0;
+        var bx = Math.sin(animT * 0.35) * 0.2, by = Math.cos(animT * 0.45) * 0.1;
 
-        if (activeMode === "donasi") {
-          desPos.set(monX + 0.4 + ptr.x * 0.65, 3.25 + ptr.y * 0.3, 3.2 + portZ * 0.45);
-          desLook.set(monX, 3.8, monZ);
+        if (activeMode === "intro") {
+          desPos.set(monX + 1.2, 2.3, 14.2 + portZ); desLook.set(monX, 2.0, monZ);
+        } else if (activeMode === "donasi") {
+          desPos.set(monX + 0.4 + ptr.x * 0.65, 3.25 + ptr.y * 0.3, 3.2 + portZ * 0.45); desLook.set(monX, 3.8, monZ);
         } else if (activeMode === "open") {
-          desPos.set(monX, 2.25, -14.5);
-          desLook.set(roadX(-26), 2.1, -26);
+          desPos.set(monX, 2.25, -14.5); desLook.set(roadX(-26), 2.1, -26);
         } else if (wide) {
-          desPos.set(monX + 1.15 + ptr.x, 2.65 + ptr.y * 0.4, 8.7);
-          desLook.set(monX + 1.45, 2.35, monZ + 0.6);
+          desPos.set(monX + 2.35 + ptr.x * 1.05 + bx, 3.15 + ptr.y * 0.4 + by, 10.8); desLook.set(monX + 0.15, 2.05, monZ + 0.5);
         } else {
-          desPos.set(monX - 0.15 + ptr.x * 0.65, 3.45 + portZ * 0.12 + ptr.y * 0.3, 10.2 + portZ);
-          desLook.set(monX - 0.35, 1.35, monZ + 1.2);
+          desPos.set(monX - 0.15 + ptr.x * 0.65 + bx, 3.65 + portZ * 0.12 + ptr.y * 0.3 + by, 10.8 + portZ); desLook.set(monX - 0.35, 0.95, monZ + 1.2);
         }
 
         var lam = activeMode === "open" ? 2.4 : 3.5;
         camPos.lerp(desPos, 1 - Math.exp(-lam * dt));
         camLook.lerp(desLook, 1 - Math.exp(-lam * dt));
-        camera.position.copy(camPos);
-        camera.lookAt(camLook);
+        camera.position.copy(camPos); camera.lookAt(camLook);
         renderer.render(scene, camera);
         rafId = requestAnimationFrame(tick);
       }
@@ -586,7 +623,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           if (o.geometry) o.geometry.dispose();
           if (o.material) { if (Array.isArray(o.material)) o.material.forEach(function (m) { m.dispose(); }); else o.material.dispose(); }
         });
-        envRT.dispose(); sparkTex.dispose(); renderer.dispose();
+        envRT.dispose(); aspMap.dispose(); aspRough.dispose(); sparkTex.dispose(); renderer.dispose();
         if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement);
       };
     }).catch(function () {

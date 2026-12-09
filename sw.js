@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v14.1"; // v14.1 (perbaikan framing 3D potret HP, motor kurir, pencahayaan senja, & hati emas menghadap depan)
+const CACHE_NAME = "yassa-GOPAY-shell-v14.2"; // v14.2 (samakan 1:1 adegan 3D penuh: bukit, pohon, lampu taman, sorot cahaya, motor kurir, & layout 768px)
 const SHELL_FILES = [
   "./",
   "./index.html",
