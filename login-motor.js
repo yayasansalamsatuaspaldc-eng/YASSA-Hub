@@ -174,13 +174,13 @@
 @keyframes ysHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
 @keyframes ysCheer{0%,100%{transform:translateY(0)}45%{transform:translateY(-2.4px)}}
 .ys-heartroof{opacity:0;transition:opacity .8s .5s ease}#ysOverlay.lit .ys-heartroof{opacity:1}
-.ys-moto{opacity:0;transform:translateX(-175px);transition:transform 1.15s cubic-bezier(.22,.85,.32,1),opacity .45s ease}
+.ys-moto{opacity:0;transform:translateX(-175px);transition:transform 2.65s cubic-bezier(.22,.61,.36,1),opacity .6s ease}
 #ysOverlay.lit .ys-moto{opacity:1;transform:translateX(0)}
-.ys-moto-bounce{animation:ysRide .38s ease-in-out infinite;transform-origin:center bottom}
+.ys-moto-bounce{animation:ysRide .68s ease-in-out infinite;transform-origin:center bottom}
 #ysOverlay.arrived .ys-moto-bounce{animation:ysIdle 1.8s ease-in-out infinite}
-@keyframes ysRide{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4px)}}
+@keyframes ysRide{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
 @keyframes ysIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-.5px)}}
-.ys-wheel{transform-box:fill-box;transform-origin:center;animation:ysSpin .45s linear infinite}
+.ys-wheel{transform-box:fill-box;transform-origin:center;animation:ysSpin .95s linear infinite}
 #ysOverlay.arrived .ys-wheel{animation:none}
 @keyframes ysSpin{to{transform:rotate(360deg)}}
 .ys-headlight{opacity:.72;transition:opacity .5s ease}#ysOverlay.light .ys-headlight{opacity:.25}#ysOverlay.open .ys-headlight{opacity:0}
@@ -245,11 +245,11 @@ html[data-theme=light] #ysTruck{background:rgba(248,250,252,.78);color:#14202B}
 #ysTruck.on{display:flex}#ysTruck.vis{opacity:1}
 .yt-scene{position:relative;width:190px;height:110px;overflow:hidden}
 .yt-scene svg{display:block;width:100%;height:100%;overflow:visible}
-.yt-dash{animation:ytRoad .7s linear infinite}
+.yt-dash{animation:ytRoad 1.2s linear infinite}
 @keyframes ytRoad{from{stroke-dashoffset:0}to{stroke-dashoffset:28}}
-.yt-cruiser{animation:ytCruise .42s ease-in-out infinite}
-@keyframes ytCruise{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
-.yt-wheel{transform-box:fill-box;transform-origin:center;animation:ysSpin .4s linear infinite}
+.yt-cruiser{animation:ytCruise .72s ease-in-out infinite}
+@keyframes ytCruise{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.3px)}}
+.yt-wheel{transform-box:fill-box;transform-origin:center;animation:ysSpin .8s linear infinite}
 .yt-heart{animation:ytHeart 1.8s ease-out infinite}
 @keyframes ytHeart{0%{opacity:0;transform:translate(0,4px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translate(-10px,-22px) scale(1.1)}}
 #ysTruckText{font-size:14.5px;font-weight:700;letter-spacing:.01em;text-align:center;padding:0 24px}
@@ -518,9 +518,9 @@ html[data-theme=light] #ysTruck{background:rgba(248,250,252,.78);color:#14202B}
         else if (k === "kembali") kembaliKePersimpangan();
       });
       if (reduce) { enterChoose(); return; }
-      later(function () { if (overlay) overlay.classList.add("lit"); }, 120);
-      later(function () { if (overlay && mode === "intro") overlay.classList.add("brand"); }, 420);
-      later(enterChoose, 1250);
+      later(function () { if (overlay) overlay.classList.add("lit"); }, 150);
+      later(function () { if (overlay && mode === "intro") overlay.classList.add("brand"); }, 500);
+      later(enterChoose, 2750);
     } catch (err) {
       try { if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay); } catch (e2) {}
       overlay = null;
