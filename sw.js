@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v12.7"; // v12.7 (intro login: judul YASSA + bintang bercahaya) -- sebelumnya v12.6 (link Album Anak ke GitHub Pages) -- sebelumnya v12.3 agar browser otomatis mengaktifkan update baru ini
+const CACHE_NAME = "yassa-GOPAY-shell-v12.8"; // v12.8 (redesain intro login: kartu lentera responsif, tipografi kontras tinggi, & animasi lebih sigap)
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -48,18 +48,12 @@ const SHELL_FILES = [
   "./icon-192.png",
   "./icon-512.png",
   "./welcome-popup.js",
+  "./login-motor.js",
 ];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
-      // cache: "reload" -> paksa fetch beneran (bukan dari HTTP cache
-      // browser). Query param unik -> paksa tembus cache CDN GitHub Pages
-      // (Fastly) juga, biar shell yang pertama kali disimpan gak basi.
-      //
-      // PENTING: cache.put() pakai Request ASLI (tanpa param busting)
-      // sebagai key, biar nanti "./index.html" dkk tetap bisa dicocokkan
-      // dari kode lain (mis. caches.match("./index.html") di fallback offline).
       return Promise.all(
         SHELL_FILES.map(function (url) {
           const original = new Request(url, { cache: "reload" });
@@ -74,7 +68,7 @@ self.addEventListener("install", function (event) {
             })
             .catch(function (err) {
               console.error("[SW install] gagal cache shell file:", url, err);
-              throw err; // tetep gagalin install biar gak nyimpen shell yg gak lengkap
+              throw err;
             });
         })
       );
@@ -103,30 +97,14 @@ self.addEventListener("activate", function (event) {
 });
 
 self.addEventListener("fetch", function (event) {
-  // Cuma tangani request GET ke file shell sendiri (same-origin).
-  // Request ke iframe app lain (domain beda) dibiarkan lewat network seperti biasa.
   if (event.request.method !== "GET") return;
   if (new URL(event.request.url).origin !== self.location.origin) return;
 
-  // NETWORK-FIRST khusus buat halaman HTML (index.html): selalu coba ambil
-  // versi terbaru dulu dari server tiap dibuka, biar update GOPAY langsung
-  // kepakai tanpa perlu clear cache manual. Baru fallback ke cache kalau
-  // lagi offline/gagal fetch.
   const isHTMLRequest =
     event.request.mode === "navigate" ||
     (event.request.headers.get("accept") || "").includes("text/html");
 
   if (isHTMLRequest) {
-    // Bikin URL fetch punya query param unik tiap kali, KHUSUS buat request
-    // yang beneran dikirim ke jaringan. Ini buat "menembus" cache CDN GitHub
-    // Pages (Fastly) yang punya lapisan cache sendiri di luar kontrol browser
-    // -- cache:"no-store" di atas cuma ngomong ke browser, gak ngomong ke CDN.
-    // Dengan query param beda tiap request, CDN nganggep ini resource baru
-    // dan wajib ambil dari origin (GitHub), bukan dari cache edge-nya.
-    //
-    // PENTING: cache key yang disimpan/dicocokkan ke Cache Storage tetap
-    // pakai `event.request` yang ASLI (tanpa param busting), biar fallback
-    // offline (caches.match) masih bisa nemuin versi yang udah tersimpan.
     const bustedUrl = new URL(event.request.url);
     bustedUrl.searchParams.set("_swcb", Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
     const networkRequest = new Request(bustedUrl.toString(), {
@@ -156,9 +134,6 @@ self.addEventListener("fetch", function (event) {
           });
         }
 
-        // Jika sudah ada cache di HP, beri batas toleransi jaringan 2.5 detik.
-        // Jika jaringan cepat (<2.5s), dapat versi terbaru.
-        // Jika jaringan lambat/0.5 KB/s, langsung tampilkan dari cache lokal (0 detik)!
         return new Promise(function (resolve) {
           let resolved = false;
           fetchPromise.then(function (netRes) {
@@ -179,7 +154,6 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  // CACHE-FIRST buat aset statis (manifest, ikon): jarang berubah, aman diambil cepat dari cache.
   event.respondWith(
     caches.match(event.request).then(function (cached) {
       return (
