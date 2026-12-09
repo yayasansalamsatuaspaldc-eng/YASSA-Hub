@@ -147,11 +147,11 @@
 
 .ys-bloom{
   position:fixed;inset:0;pointer-events:none;opacity:0;z-index:4;
-  background:radial-gradient(circle at 50% 46%,rgba(255,226,148,.96) 0%,rgba(245,158,11,.58) 42%,transparent 80%);
-  transition:opacity .7s .15s ease;
+  background:radial-gradient(circle at 50% 50%,rgba(255,226,148,.85) 0%,rgba(245,158,11,.4) 42%,transparent 78%);
+  transition:opacity .4s .78s ease;
 }
-#ysOverlay.light .ys-bloom{background:radial-gradient(circle at 50% 46%,rgba(255,248,228,.98) 0%,rgba(255,216,120,.72) 44%,transparent 82%)}
-#ysOverlay.open .ys-bloom{opacity:1}
+#ysOverlay.light .ys-bloom{background:radial-gradient(circle at 50% 50%,rgba(255,244,214,.88) 0%,rgba(255,212,110,.45) 40%,transparent 76%)}
+#ysOverlay.open .ys-bloom{opacity:.85}
 
 .ys-backdrop{position:fixed;inset:0;z-index:4;background:rgba(5,8,17,.58);opacity:0;pointer-events:none;transition:opacity .32s ease}
 #ysOverlay.donasi .ys-backdrop{opacity:1;pointer-events:auto}
@@ -754,8 +754,13 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         outerRing.rotation.y = animT * 0.35;
         outerRing.rotation.z = Math.sin(animT * 0.5) * 0.15;
         innerRing.rotation.x = -animT * 0.48;
-        logoMedallion.rotation.y = Math.sin(animT * 0.85) * 0.22;
-        logoMedallion.position.y = 2.02 + Math.sin(animT * 1.4 - 0.6) * 0.08;
+        if (activeMode === "open") {
+          logoMedallion.rotation.y = THREE.MathUtils.damp(logoMedallion.rotation.y, 0, 8, dt);
+          logoMedallion.position.y = THREE.MathUtils.damp(logoMedallion.position.y, 2.02, 8, dt);
+        } else {
+          logoMedallion.rotation.y = Math.sin(animT * 0.85) * 0.22;
+          logoMedallion.position.y = 2.02 + Math.sin(animT * 1.4 - 0.6) * 0.08;
+        }
 
         for (var ki = 0; ki < kids.length; ki++) {
           var kd = kids[ki], rBoost = 1 + donateBoost * 0.45, stepD = kd.spd * rBoost * dt * mRate;
@@ -825,14 +830,14 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         } else if (activeMode === "donasi") {
           desPos.set(monX + 0.4 + ptr.x * 0.65, 3.25 + ptr.y * 0.3, 3.2 + portZ * 0.45); desLook.set(monX, 3.8, monZ);
         } else if (activeMode === "open") {
-          desPos.set(monX, 2.25, -14.5); desLook.set(roadX(-26), 2.1, -26);
+          desPos.set(monX, 2.06, monZ + 2.35 + portZ * 0.14); desLook.set(monX, 2.02, monZ);
         } else if (wide) {
           desPos.set(monX + 2.35 + ptr.x * 1.05 + bx, 3.15 + ptr.y * 0.4 + by, 10.8); desLook.set(monX + 0.15, 2.05, monZ + 0.5);
         } else {
           desPos.set(monX - 0.15 + ptr.x * 0.65 + bx, 3.65 + portZ * 0.12 + ptr.y * 0.3 + by, 10.8 + portZ); desLook.set(monX - 0.35, 0.95, monZ + 1.2);
         }
 
-        var lam = activeMode === "open" ? 2.4 : 3.5;
+        var lam = activeMode === "open" ? 4.4 : 3.5;
         camPos.lerp(desPos, 1 - Math.exp(-lam * dt));
         camLook.lerp(desLook, 1 - Math.exp(-lam * dt));
         camera.position.copy(camPos); camera.lookAt(camLook);
@@ -875,7 +880,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
     overlay.classList.remove("choose", "donasi");
     overlay.classList.add("open");
     if (overlay.__setSceneMode) overlay.__setSceneMode("open");
-    later(keLogin, reduce ? 100 : 920);
+    later(keLogin, reduce ? 120 : 1120);
   }
   function pilihDonasi() {
     if (!overlay || mode !== "choose") return;

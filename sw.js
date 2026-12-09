@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v14.6"; // v14.6 (ganti suasana hutan menjadi keramaian ibu kota: gedung bercahaya, PJU, & lalu lintas)
+const CACHE_NAME = "yassa-GOPAY-shell-v14.7"; // v14.7 (zoom fokus tepat ke logo YASSA saat tekan Masuk Pengurus)
 const SHELL_FILES = [
   "./",
   "./index.html",
