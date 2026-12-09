@@ -78,7 +78,7 @@
 .ys-kids{opacity:0;transition:opacity 1.4s 1.7s}
 #ysOverlay.lit .ys-kids{opacity:1}
 .ys-kid{animation:ysHop 2.2s ease-in-out infinite}
-@keyframes ysHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+@keyframes ysHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.3px)}}
 .ys-heartroof{opacity:0;transition:opacity 1s 1.5s}
 #ysOverlay.lit .ys-heartroof{opacity:1}
 .ys-up{position:absolute;left:64%;top:30%;width:14px;height:14px;opacity:0;pointer-events:none}
@@ -198,14 +198,14 @@ var LANTERN_SVG = '<svg viewBox="0 0 40 52" aria-hidden="true">' +
     return t + '</g></g>';
   }
   function kidsSVG() {
-    var Y = 251, S = 1.1;
+    var Y = 251, S = 1.9;
     return '<g class="ys-kids">' +
-      kid(58, Y, S, { shirt: "#FFC20E", skin: "#E0A27A", hair: "#1b1410", l: "u", r: "h", d: 0 }) +
-      kid(73.4, Y, S, { shirt: "#22C55E", skin: "#F0BC95", hijab: "#F9A8D4", dress: 1, l: "h", r: "h", d: 0.5 }) +
-      kid(88.8, Y, S, { shirt: "#60A5FA", skin: "#C98B5E", peci: 1, l: "h", r: "u", d: 1 }) +
-      kid(231, Y, S, { shirt: "#A78BFA", skin: "#B8764A", hijab: "#C4B5FD", dress: 1, l: "u", r: "h", d: 0.3 }) +
-      kid(246.4, Y, S, { shirt: "#FB923C", skin: "#E0A27A", hair: "#1b1410", l: "h", r: "h", d: 0.8 }) +
-      kid(261.8, Y, S, { shirt: "#F472B6", skin: "#F0BC95", hijab: "#FCA5A5", dress: 1, l: "h", r: "u", d: 1.3 }) +
+      kid(40, Y, S, { shirt: "#FFC20E", skin: "#E0A27A", hair: "#1b1410", l: "u", r: "h", d: 0 }) +
+      kid(66.6, Y, S, { shirt: "#22C55E", skin: "#F0BC95", hijab: "#F9A8D4", dress: 1, l: "h", r: "h", d: 0.5 }) +
+      kid(93.2, Y, S, { shirt: "#60A5FA", skin: "#C98B5E", peci: 1, l: "h", r: "u", d: 1 }) +
+      kid(227, Y, S, { shirt: "#A78BFA", skin: "#B8764A", hijab: "#C4B5FD", dress: 1, l: "u", r: "h", d: 0.3 }) +
+      kid(253.6, Y, S, { shirt: "#FB923C", skin: "#E0A27A", hair: "#1b1410", l: "h", r: "h", d: 0.8 }) +
+      kid(280.2, Y, S, { shirt: "#F472B6", skin: "#F0BC95", hijab: "#FCA5A5", dress: 1, l: "h", r: "u", d: 1.3 }) +
       '</g>';
   }
   var HOUSE_SVG = '<svg viewBox="0 0 320 260" aria-hidden="true">' +
