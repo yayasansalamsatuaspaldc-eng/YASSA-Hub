@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v12.8"; // v12.8 (redesain intro login: kartu lentera responsif, tipografi kontras tinggi, & animasi lebih sigap)
+const CACHE_NAME = "yassa-GOPAY-shell-v12.9"; // v12.9 (intro login: konsep Perjalanan Pulang Membawa Harapan - motor Satu Aspal ke rumah singgah)
 const SHELL_FILES = [
   "./",
   "./index.html",
