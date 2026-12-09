@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v12.9"; // v12.9 (intro login: konsep Perjalanan Pulang Membawa Harapan - motor Satu Aspal ke rumah singgah)
+const CACHE_NAME = "yassa-GOPAY-shell-v14.0"; // v14.0 (intro 3D WebGL Gerbang Harapan Satu Aspal + fallback otomatis)
 const SHELL_FILES = [
   "./",
   "./index.html",
