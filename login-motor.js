@@ -448,19 +448,64 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       var hGeo = new THREE.ExtrudeGeometry(hs, { depth: 0.26, bevelEnabled: true, bevelSegments: 5, steps: 1, bevelSize: 0.1, bevelThickness: 0.1 });
       hGeo.center();
       var heart = new THREE.Mesh(hGeo, new THREE.MeshPhysicalMaterial({ color: 0xFFC20E, emissive: 0xD97706, emissiveIntensity: 0.85, roughness: 0.18, metalness: 0.78, clearcoat: 1.0, clearcoatRoughness: 0.08 }));
-      heart.position.set(0, 4.15, 0); heart.scale.setScalar(0.82); heart.castShadow = true; monument.add(heart);
+      heart.position.set(0, 4.45, 0); heart.scale.setScalar(0.8); heart.castShadow = true; monument.add(heart);
 
-      var outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.045, 12, 64), brassMat);
-      outerRing.position.set(0, 4.15, 0); outerRing.rotation.x = Math.PI * 0.18; monument.add(outerRing);
-      var innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.035, 12, 56), ribGlowMat);
-      innerRing.position.set(0, 4.15, 0); innerRing.rotation.y = Math.PI * 0.35; monument.add(innerRing);
+      var outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.045, 12, 64), brassMat);
+      outerRing.position.set(0, 4.45, 0); outerRing.rotation.x = Math.PI * 0.18; monument.add(outerRing);
+      var innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.035, 12, 56), ribGlowMat);
+      innerRing.position.set(0, 4.45, 0); innerRing.rotation.y = Math.PI * 0.35; monument.add(innerRing);
+
+      /* Medali Logo YASSA 3D tepat di bawah Hati Emas */
+      var lc = document.createElement("canvas"); lc.width = lc.height = 512;
+      var lctx = lc.getContext("2d");
+      lctx.fillStyle = "#050505";
+      lctx.beginPath(); lctx.arc(256, 256, 252, 0, Math.PI * 2); lctx.fill();
+      lctx.save();
+      lctx.beginPath(); lctx.arc(256, 256, 246, 0, Math.PI * 2); lctx.clip();
+      var gGreen = "#38A143";
+      lctx.strokeStyle = gGreen; lctx.lineCap = "round"; lctx.fillStyle = gGreen;
+      // Tiga lengkung figur manusia saling merangkul
+      lctx.lineWidth = 22;
+      lctx.beginPath(); lctx.arc(256, 272, 82, Math.PI * 1.06, Math.PI * 1.94); lctx.stroke();
+      lctx.beginPath(); lctx.arc(256, 146, 22, 0, Math.PI * 2); lctx.fill();
+      lctx.lineWidth = 18;
+      lctx.beginPath(); lctx.arc(160, 290, 62, Math.PI * 1.08, Math.PI * 1.92); lctx.stroke();
+      lctx.beginPath(); lctx.arc(160, 192, 18, 0, Math.PI * 2); lctx.fill();
+      lctx.beginPath(); lctx.arc(352, 290, 62, Math.PI * 1.08, Math.PI * 1.92); lctx.stroke();
+      lctx.beginPath(); lctx.arc(352, 192, 18, 0, Math.PI * 2); lctx.fill();
+      // Tulisan YASSA (kiri putih, kanan hijau) dengan latar tipis di tengah agar tajam
+      lctx.font = "900 104px system-ui,-apple-system,sans-serif";
+      lctx.textAlign = "center"; lctx.textBaseline = "middle";
+      lctx.lineWidth = 10; lctx.strokeStyle = "#050505"; lctx.strokeText("YASSA", 256, 292);
+      lctx.save(); lctx.beginPath(); lctx.rect(0, 0, 260, 512); lctx.clip();
+      lctx.fillStyle = "#FFFFFF"; lctx.fillText("YASSA", 256, 292); lctx.restore();
+      lctx.save(); lctx.beginPath(); lctx.rect(260, 0, 252, 512); lctx.clip();
+      lctx.fillStyle = gGreen; lctx.fillText("YASSA", 256, 292); lctx.restore();
+      // Subjudul YAYASAN SALAM SATU ASPAL
+      lctx.font = "600 22px system-ui,-apple-system,sans-serif";
+      lctx.fillStyle = "#F8FAFC";
+      lctx.fillText("YAYASAN SALAM SATU ASPAL", 256, 366);
+      lctx.restore();
+      var logoTex = new THREE.CanvasTexture(lc);
+      logoTex.colorSpace = THREE.SRGBColorSpace;
+      logoTex.anisotropy = 4;
+
+      var logoMedallion = new THREE.Group();
+      logoMedallion.position.set(0, 2.02, 0);
+      var coinBody = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.08, 48), new THREE.MeshStandardMaterial({ color: 0x0b0f17, roughness: 0.45, metalness: 0.4 }));
+      coinBody.rotation.x = Math.PI / 2; coinBody.castShadow = true; logoMedallion.add(coinBody);
+      logoMedallion.add(new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.045, 14, 56), brassMat));
+      var logoFaceMat = new THREE.MeshStandardMaterial({ map: logoTex, emissive: 0xffffff, emissiveMap: logoTex, emissiveIntensity: 0.35, roughness: 0.32, metalness: 0.1 });
+      var frontFace = new THREE.Mesh(new THREE.CircleGeometry(0.73, 48), logoFaceMat); frontFace.position.z = 0.043; logoMedallion.add(frontFace);
+      var backFace = new THREE.Mesh(new THREE.CircleGeometry(0.73, 48), logoFaceMat); backFace.rotation.y = Math.PI; backFace.position.z = -0.043; logoMedallion.add(backFace);
+      monument.add(logoMedallion);
 
       var beamMat = new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.11, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
-      var beamMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 2.6, 5.2, 32, 1, true), beamMat);
-      beamMesh.position.set(0, 2.75, 0); monument.add(beamMesh);
+      var beamMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 2.6, 5.4, 32, 1, true), beamMat);
+      beamMesh.position.set(0, 2.85, 0); monument.add(beamMesh);
 
       var beacon = new THREE.PointLight(0xffbe3b, 15, 24, 1.6);
-      beacon.position.set(monX, 4.1, monZ + 0.4); scene.add(beacon);
+      beacon.position.set(monX, 4.35, monZ + 0.4); scene.add(beacon);
 
       /* Motor Kurir Kemanusiaan YASSA */
       var moto = new THREE.Group();
@@ -488,6 +533,54 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       var cLid = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 0.47), greenBody); cLid.position.set(0, 1.14, -0.72); moto.add(cLid);
       moto.position.set(monX - 2.35, 0.03, 2.35); moto.rotation.y = Math.PI * 0.76;
       scene.add(moto);
+
+      /* Anak-anak Berlari Menuju Logo YASSA */
+      function plazaGroundY(x, z) {
+        var d = Math.hypot(x - monX, z - monZ);
+        return 0.02 + (1 - THREE.MathUtils.smoothstep(d, 5.55, 6.05)) * 0.2 + (1 - THREE.MathUtils.smoothstep(d, 4.35, 4.85)) * 0.16;
+      }
+      function buildKid(cfg) {
+        var g = new THREE.Group();
+        var sMat = new THREE.MeshStandardMaterial({ color: cfg.shirt, roughness: 0.58, metalness: 0.06 });
+        var pMat = new THREE.MeshStandardMaterial({ color: cfg.pants, roughness: 0.72, metalness: 0.04 });
+        var skMat = new THREE.MeshStandardMaterial({ color: cfg.skin, roughness: 0.62, metalness: 0.02 });
+        var hrMat = new THREE.MeshStandardMaterial({ color: cfg.hair, roughness: 0.78, metalness: 0.05 });
+        var pkMat = new THREE.MeshStandardMaterial({ color: cfg.pack, roughness: 0.52, metalness: 0.12 });
+        var shMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5, metalness: 0.08 });
+        var shw = new THREE.Mesh(new THREE.CircleGeometry(0.24, 18), new THREE.MeshBasicMaterial({ color: 0x03050a, transparent: true, opacity: 0.36, depthWrite: false }));
+        shw.rotation.x = -Math.PI / 2; shw.position.y = 0.015; g.add(shw);
+        var pelvis = new THREE.Group(); pelvis.position.set(0, 0.44, 0); g.add(pelvis);
+        var torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.115, 0.18, 6, 12), sMat); torso.position.set(0, 0.18, 0); torso.castShadow = true; pelvis.add(torso);
+        var pack = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.21, 0.1), pkMat); pack.position.set(0, 0.19, -0.13); pack.castShadow = true; pelvis.add(pack);
+        var headG = new THREE.Group(); headG.position.set(0, 0.41, 0.01); pelvis.add(headG);
+        var hd = new THREE.Mesh(new THREE.SphereGeometry(0.128, 16, 14), skMat); hd.castShadow = true; headG.add(hd);
+        var hr = new THREE.Mesh(new THREE.SphereGeometry(0.134, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), cfg.cap ? pkMat : hrMat);
+        hr.rotation.x = -0.22; hr.position.y = 0.01; headG.add(hr);
+        if (cfg.cap) { var bm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.025, 0.1), pkMat); bm.position.set(0, 0.045, 0.11); bm.rotation.x = 0.12; headG.add(bm); }
+        function mkArm(side) {
+          var pv = new THREE.Group(); pv.position.set(side * 0.155, 0.28, 0);
+          var am = new THREE.Mesh(new THREE.CapsuleGeometry(0.036, 0.19, 4, 8), sMat); am.position.y = -0.1; am.castShadow = true; pv.add(am);
+          var hn = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 8), skMat); hn.position.y = -0.22; pv.add(hn);
+          pelvis.add(pv); return pv;
+        }
+        function mkLeg(side) {
+          var hp = new THREE.Group(); hp.position.set(side * 0.072, 0.01, 0);
+          var th = new THREE.Mesh(new THREE.CapsuleGeometry(0.044, 0.14, 4, 8), pMat); th.position.y = -0.1; th.castShadow = true; hp.add(th);
+          var kn = new THREE.Group(); kn.position.set(0, -0.21, 0); hp.add(kn);
+          var sn = new THREE.Mesh(new THREE.CapsuleGeometry(0.036, 0.14, 4, 8), skMat); sn.position.y = -0.1; sn.castShadow = true; kn.add(sn);
+          var so = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.052, 0.135), shMat); so.position.set(0, -0.2, 0.025); so.castShadow = true; kn.add(so);
+          pelvis.add(hp); return { hip: hp, knee: kn };
+        }
+        var lArm = mkArm(-1), rArm = mkArm(1), lLeg = mkLeg(-1), rLeg = mkLeg(1);
+        g.scale.setScalar(cfg.scale); scene.add(g);
+        return { g: g, pelvis: pelvis, headG: headG, lArm: lArm, rArm: rArm, lLeg: lLeg, rLeg: rLeg, path: cfg.path, len: cfg.path.getLength(), dist: 0, rad: cfg.rad, dir: cfg.dir, ang: cfg.entry, spd: cfg.speed, off: cfg.off, sc: cfg.scale };
+      }
+      var kids = [
+        buildKid({ shirt: 0xf59e0b, pants: 0x1e293b, pack: 0x0b7a4b, skin: 0xd99b72, hair: 0x18181b, cap: true, scale: 1.06, rad: 2.05, dir: -1, entry: 0, speed: 2.95, off: 0.2, path: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(4.4) + 0.9, 0, 4.4), new THREE.Vector3(roadX(1.6) + 1.35, 0, 1.6), new THREE.Vector3(monX + 2.05, 0, monZ + 2.0), new THREE.Vector3(monX + 2.05, 0, monZ)]) }),
+        buildKid({ shirt: 0x10b981, pants: 0x1e3a5f, pack: 0xffc20e, skin: 0xe2ad84, hair: 0x1f1916, cap: false, scale: 0.96, rad: 1.65, dir: 1, entry: Math.PI, speed: 2.75, off: 2.1, path: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(5.2) - 0.15, 0, 5.2), new THREE.Vector3(roadX(2.0) - 0.9, 0, 2.0), new THREE.Vector3(monX - 1.65, 0, monZ + 2.0), new THREE.Vector3(monX - 1.65, 0, monZ)]) }),
+        buildKid({ shirt: 0x38bdf8, pants: 0x1f2937, pack: 0xf97316, skin: 0xc98a63, hair: 0x171717, cap: false, scale: 0.9, rad: 2.48, dir: -1, entry: 0, speed: 3.1, off: 4.0, path: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(3.0) + 1.75, 0, 3.0), new THREE.Vector3(roadX(0.4) + 2.15, 0, 0.4), new THREE.Vector3(monX + 2.48, 0, monZ + 2.0), new THREE.Vector3(monX + 2.48, 0, monZ)]) })
+      ];
+      var kidPt = new THREE.Vector3(), kidTan = new THREE.Vector3();
 
       /* Pepohonan Pinus Instanced di Bukit Kiri & Kanan */
       var treeCount = 38;
@@ -569,10 +662,42 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         beacon.intensity = THREE.MathUtils.lerp(15, 7.5, tLerp) + donateBoost * 16;
 
         heart.rotation.y = Math.sin(animT * 0.85) * 0.36;
-        heart.position.y = 4.15 + Math.sin(animT * 1.4) * 0.14;
+        heart.position.y = 4.45 + Math.sin(animT * 1.4) * 0.12;
         outerRing.rotation.y = animT * 0.35;
         outerRing.rotation.z = Math.sin(animT * 0.5) * 0.15;
         innerRing.rotation.x = -animT * 0.48;
+        logoMedallion.rotation.y = Math.sin(animT * 0.85) * 0.22;
+        logoMedallion.position.y = 2.02 + Math.sin(animT * 1.4 - 0.6) * 0.08;
+
+        for (var ki = 0; ki < kids.length; ki++) {
+          var kd = kids[ki], rBoost = 1 + donateBoost * 0.45, stepD = kd.spd * rBoost * dt * mRate;
+          var kpx = 0, kpz = 0, khd = 0;
+          if (kd.dist < kd.len) {
+            kd.dist += stepD;
+            if (kd.dist < kd.len) {
+              kd.path.getPointAt(THREE.MathUtils.clamp(kd.dist / kd.len, 0, 1), kidPt);
+              kd.path.getTangentAt(THREE.MathUtils.clamp(kd.dist / kd.len, 0, 1), kidTan);
+              kpx = kidPt.x; kpz = kidPt.z; khd = Math.atan2(kidTan.x, kidTan.z);
+            } else {
+              kd.ang += ((kd.dist - kd.len) / kd.rad) * kd.dir;
+              kpx = monX + Math.cos(kd.ang) * kd.rad; kpz = monZ + Math.sin(kd.ang) * kd.rad;
+              khd = Math.atan2(-Math.sin(kd.ang) * kd.dir, Math.cos(kd.ang) * kd.dir);
+            }
+          } else {
+            kd.ang += (stepD / kd.rad) * kd.dir;
+            kpx = monX + Math.cos(kd.ang) * kd.rad; kpz = monZ + Math.sin(kd.ang) * kd.rad;
+            khd = Math.atan2(-Math.sin(kd.ang) * kd.dir, Math.cos(kd.ang) * kd.dir);
+          }
+          var strd = animT * 11.5 * rBoost + kd.off, ss = Math.sin(strd);
+          kd.g.position.set(kpx, plazaGroundY(kpx, kpz), kpz);
+          kd.g.rotation.y = khd;
+          kd.g.scale.setScalar(kd.sc);
+          kd.pelvis.position.y = 0.44 + Math.abs(ss) * 0.065; kd.pelvis.rotation.x = 0.2;
+          kd.headG.rotation.x = -0.14 + Math.sin(strd * 2) * 0.04;
+          kd.lArm.rotation.x = ss * 0.9; kd.rArm.rotation.x = -ss * 0.9;
+          kd.lLeg.hip.rotation.x = -ss * 0.92; kd.rLeg.hip.rotation.x = ss * 0.92;
+          kd.lLeg.knee.rotation.x = Math.max(0, ss) * 1.15; kd.rLeg.knee.rotation.x = Math.max(0, -ss) * 1.15;
+        }
 
         var activeL = activeLite ? 20 : lCount;
         lanterns.count = activeL;
@@ -623,7 +748,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           if (o.geometry) o.geometry.dispose();
           if (o.material) { if (Array.isArray(o.material)) o.material.forEach(function (m) { m.dispose(); }); else o.material.dispose(); }
         });
-        envRT.dispose(); aspMap.dispose(); aspRough.dispose(); sparkTex.dispose(); renderer.dispose();
+        envRT.dispose(); aspMap.dispose(); aspRough.dispose(); sparkTex.dispose(); logoTex.dispose(); renderer.dispose();
         if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement);
       };
     }).catch(function () {

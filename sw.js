@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v14.2"; // v14.2 (samakan 1:1 adegan 3D penuh: bukit, pohon, lampu taman, sorot cahaya, motor kurir, & layout 768px)
+const CACHE_NAME = "yassa-GOPAY-shell-v14.5"; // v14.5 (anak-anak 3D berlari menuju lalu terus memutar mengelilingi logo YASSA)
 const SHELL_FILES = [
   "./",
   "./index.html",
