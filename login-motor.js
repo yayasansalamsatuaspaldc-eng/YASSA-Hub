@@ -78,7 +78,7 @@
 .ys-kids{opacity:0;transition:opacity 1.4s 1.7s}
 #ysOverlay.lit .ys-kids{opacity:1}
 .ys-kid{animation:ysHop 2.2s ease-in-out infinite}
-@keyframes ysHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.3px)}}
+@keyframes ysHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-0.8px)}}
 .ys-heartroof{opacity:0;transition:opacity 1s 1.5s}
 #ysOverlay.lit .ys-heartroof{opacity:1}
 .ys-up{position:absolute;left:64%;top:30%;width:14px;height:14px;opacity:0;pointer-events:none}
@@ -180,7 +180,7 @@ var LANTERN_SVG = '<svg viewBox="0 0 40 52" aria-hidden="true">' +
   /* Anak-anak (ilustrasi sederhana). o: shirt, skin, hair, hijab, peci, dress, l/r = 'u' (angkat tangan) | 'h' (bergandengan) | 'd', d = delay lompat */
   function kid(x, y, sc, o) {
     function arm(side, pose) {
-      var e = pose === "u" ? [side * 8, -23] : (pose === "h" ? [side * 7, -10.5] : [side * 6, -8]);
+      var e = pose === "u" ? [side * 8, -23] : (pose === "h" ? [side * 5.75, -10.5] : [side * 6, -8]);
       return '<path d="M' + (side * 4) + ' -14.5L' + e[0] + ' ' + e[1] + '" stroke="' + o.skin + '" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="' + e[0] + '" cy="' + e[1] + '" r="1.6" fill="' + o.skin + '"/>';
     }
     var t = '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')"><g class="ys-kid" style="animation-delay:' + o.d + 's">';
@@ -198,17 +198,17 @@ var LANTERN_SVG = '<svg viewBox="0 0 40 52" aria-hidden="true">' +
     return t + '</g></g>';
   }
   function kidsSVG() {
-    var Y = 251, S = 1.9;
+    var Y = 251, S = 3.0;
     return '<g class="ys-kids">' +
-      kid(40, Y, S, { shirt: "#FFC20E", skin: "#E0A27A", hair: "#1b1410", l: "u", r: "h", d: 0 }) +
-      kid(66.6, Y, S, { shirt: "#22C55E", skin: "#F0BC95", hijab: "#F9A8D4", dress: 1, l: "h", r: "h", d: 0.5 }) +
-      kid(93.2, Y, S, { shirt: "#60A5FA", skin: "#C98B5E", peci: 1, l: "h", r: "u", d: 1 }) +
+      kid(24, Y, S, { shirt: "#FFC20E", skin: "#E0A27A", hair: "#1b1410", l: "u", r: "h", d: 0 }) +
+      kid(58.5, Y, S, { shirt: "#22C55E", skin: "#F0BC95", hijab: "#F9A8D4", dress: 1, l: "h", r: "h", d: 0.5 }) +
+      kid(93, Y, S, { shirt: "#60A5FA", skin: "#C98B5E", peci: 1, l: "h", r: "u", d: 1 }) +
       kid(227, Y, S, { shirt: "#A78BFA", skin: "#B8764A", hijab: "#C4B5FD", dress: 1, l: "u", r: "h", d: 0.3 }) +
-      kid(253.6, Y, S, { shirt: "#FB923C", skin: "#E0A27A", hair: "#1b1410", l: "h", r: "h", d: 0.8 }) +
-      kid(280.2, Y, S, { shirt: "#F472B6", skin: "#F0BC95", hijab: "#FCA5A5", dress: 1, l: "h", r: "u", d: 1.3 }) +
+      kid(261.5, Y, S, { shirt: "#FB923C", skin: "#E0A27A", hair: "#1b1410", l: "h", r: "h", d: 0.8 }) +
+      kid(296, Y, S, { shirt: "#F472B6", skin: "#F0BC95", hijab: "#FCA5A5", dress: 1, l: "h", r: "u", d: 1.3 }) +
       '</g>';
   }
-  var HOUSE_SVG = '<svg viewBox="0 0 320 260" aria-hidden="true">' +
+  var HOUSE_SVG = '<svg viewBox="0 0 320 260" style="overflow:visible" aria-hidden="true">' +
     '<defs><radialGradient id="ysGlowG"><stop offset="0" stop-color="#FFD35A" stop-opacity=".85"/><stop offset="1" stop-color="#FFD35A" stop-opacity="0"/></radialGradient></defs>' +
     '<g class="ys-sun"><circle cx="262" cy="44" r="30" fill="#FFC20E" opacity=".25"/><circle cx="262" cy="44" r="16" fill="#FFC20E"/></g>' +
     '<path class="ys-moon" d="M270 20a20 20 0 1 0 14 34 16 16 0 0 1-14-34z" fill="#FFE9A8"/>' +
