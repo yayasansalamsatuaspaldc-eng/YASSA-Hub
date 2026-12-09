@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v14.0"; // v14.0 (intro 3D WebGL Gerbang Harapan Satu Aspal + fallback otomatis)
+const CACHE_NAME = "yassa-GOPAY-shell-v14.1"; // v14.1 (perbaikan framing 3D potret HP, motor kurir, pencahayaan senja, & hati emas menghadap depan)
 const SHELL_FILES = [
   "./",
   "./index.html",

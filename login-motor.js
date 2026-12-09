@@ -1,8 +1,9 @@
 /* YASSA – Intro login 3D WebGL "Gerbang Harapan Satu Aspal" (Three.js ESM + Fallback Otomatis).
-   Menampilkan diorama 3D interaktif: jalan aspal berliku menuju gerbang lengkung YASSA,
-   monumen hati emas berputar, motor kurir kemanusiaan, dan lentera harapan yang melayang.
-   - Ketuk monumen 3D atau "Donasi untuk Anak Yatim" -> kamera mendekat ke hati emas + sheet Kitabisa
-   - Klik "Masuk Portal Pengurus" -> kamera meluncur menembus gerbang 3D ke form #loginScreen
+   Menampilkan diorama 3D interaktif yang responsif untuk layar HP maupun desktop:
+   jalan aspal berliku dengan marka emas & lampu taman, gerbang lengkung arsitektural,
+   monumen hati emas yang berayun menghadap ke depan, motor kurir kemanusiaan, dan lentera harapan.
+   - Ketuk monumen 3D atau "Donasi Anak Yatim" -> kamera mendekat ke hati emas + sheet Kitabisa
+   - Klik "Masuk Pengurus" -> kamera meluncur menembus gerbang 3D ke form #loginScreen
    - Saat tombol Masuk ditekan -> layar fokus cincin orbit presisi ("Sedang masuk...")
    Matikan: tambahkan ?intro=0 di URL. Tidak mengubah isi atau cara kerja login.
    (Nama file tetap login-motor.js supaya index.html tidak perlu diubah.) */
@@ -39,7 +40,7 @@
   }
   css.textContent = `
 #ysOverlay{
-  --ys-bg:#060B14;
+  --ys-bg:#091221;
   --ys-ink:#F8FAFC;
   --ys-sub:rgba(203,213,225,.84);
   --ys-muted:rgba(148,163,184,.82);
@@ -79,10 +80,10 @@
 
 .ys-scrim{
   position:fixed;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(6,11,20,.62) 0%,rgba(6,11,20,.08) 42%,rgba(6,11,20,.82) 100%);
+  background:linear-gradient(180deg,rgba(6,11,20,.55) 0%,rgba(6,11,20,0) 28%,rgba(6,11,20,0) 72%,rgba(6,11,20,.72) 100%);
 }
 #ysOverlay.light .ys-scrim{
-  background:linear-gradient(180deg,rgba(240,234,222,.58) 0%,rgba(240,234,222,.06) 40%,rgba(240,234,222,.78) 100%);
+  background:linear-gradient(180deg,rgba(240,234,222,.52) 0%,rgba(240,234,222,0) 28%,rgba(240,234,222,0) 70%,rgba(240,234,222,.68) 100%);
 }
 
 .ys-skip{
@@ -97,9 +98,9 @@
 #ysOverlay.open .ys-skip,#ysOverlay.choose .ys-skip{opacity:0;pointer-events:none}
 
 .ys-shell{
-  position:relative;z-index:3;min-height:100%;max-width:1152px;margin:0 auto;
-  display:flex;flex-direction:column;justify-content:space-between;gap:24px;
-  padding:calc(68px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px));
+  position:relative;z-index:3;min-height:100%;max-width:1152px;margin:0 auto;box-sizing:border-box;
+  display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+  padding:calc(52px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));
   transition:opacity .45s ease,transform .75s cubic-bezier(.16,1,.3,1);
 }
 #ysOverlay.open .ys-shell,#ysOverlay.donasi .ys-shell{opacity:0;transform:scale(1.02);pointer-events:none}
@@ -110,7 +111,7 @@
 .ys-wordmark b i{font-style:normal;color:var(--ys-accent)}
 .ys-wordmark span{font-size:12.5px;font-weight:600;color:var(--ys-muted)}
 .ys-headline{
-  margin:10px 0 0;font-family:'Fraunces',Georgia,serif;
+  margin:8px 0 0;font-family:'Fraunces',Georgia,serif;
   font-size:clamp(26px,4.5vw,42px);font-weight:600;line-height:1.14;letter-spacing:-.025em;
   opacity:0;transform:translateY(14px);transition:opacity .7s .1s ease,transform .7s .1s ease;
 }
@@ -184,8 +185,8 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
 #ysTruckText{font-size:14.5px;font-weight:600;text-align:center;padding:0 24px}
 
 @media (min-width:860px){
-  .ys-scrim{background:linear-gradient(90deg,rgba(6,11,20,.72) 0%,rgba(6,11,20,.16) 48%,rgba(6,11,20,.38) 100%)}
-  #ysOverlay.light .ys-scrim{background:linear-gradient(90deg,rgba(240,234,222,.72) 0%,rgba(240,234,222,.18) 46%,rgba(240,234,222,.34) 100%)}
+  .ys-scrim{background:linear-gradient(90deg,rgba(6,11,20,.68) 0%,rgba(6,11,20,.12) 46%,rgba(6,11,20,.28) 100%)}
+  #ysOverlay.light .ys-scrim{background:linear-gradient(90deg,rgba(240,234,222,.68) 0%,rgba(240,234,222,.12) 45%,rgba(240,234,222,.24) 100%)}
   .ys-shell{flex-direction:row;align-items:flex-end;justify-content:space-between;padding:48px 40px}
   .ys-hero{align-self:flex-start;padding-top:24px}
   .ys-gateway{align-self:flex-end}
@@ -207,7 +208,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
     var ctx = canvas.getContext("2d");
     var raf = 0, w = 0, h = 0;
     function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-    function draw(t) {
+    function draw() {
       if (!ctx) return;
       ctx.clearRect(0, 0, w, h);
       var cx = w * 0.5, cy = h * 0.42;
@@ -217,7 +218,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       g.addColorStop(1, "rgba(6,11,20,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = "rgba(255,194,14,.22)";
+      ctx.strokeStyle = "rgba(255,194,14,.25)";
       ctx.lineWidth = 1.4;
       for (var i = -4; i <= 4; i++) {
         ctx.beginPath();
@@ -233,13 +234,17 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
     return function () { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); if (canvas.parentNode) canvas.parentNode.removeChild(canvas); };
   }
 
-  /* ---------- Adegan 3D WebGL Three.js ESM ---------- */
+  /* ---------- Adegan 3D WebGL Penuh (Three.js ESM) ---------- */
   function init3DScene(host) {
     var alive = true, cleanup = null;
     var activeMode = "intro", activeTheme = isLight() ? "light" : "dark", activeLite = isLite() || reduce;
+    var donateBoost = 0;
 
     overlay.__syncTheme = function (th, lt) { activeTheme = th; activeLite = lt; };
-    overlay.__setSceneMode = function (m) { activeMode = m; };
+    overlay.__setSceneMode = function (m) {
+      activeMode = m;
+      if (m === "donasi") donateBoost = 1.25;
+    };
 
     import("https://cdn.jsdelivr.net/npm/three@0.174.0/+esm").then(function (THREE) {
       if (!alive || !host.isConnected) return;
@@ -252,65 +257,180 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       }
 
       var w = host.clientWidth || window.innerWidth, h = host.clientHeight || window.innerHeight;
+      var asp = w / Math.max(h, 1);
       renderer.setSize(w, h);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = activeTheme === "light" ? 1.18 : 1.14;
       host.appendChild(renderer.domElement);
 
       var scene = new THREE.Scene();
-      var nightBg = new THREE.Color(0x060B14), dayBg = new THREE.Color(0xECE6D8);
+      var nightBg = new THREE.Color(0x091221), dayBg = new THREE.Color(0xECE6D8);
       var bgCol = (activeTheme === "light" ? dayBg : nightBg).clone();
       scene.background = bgCol;
-      var fog = new THREE.FogExp2(bgCol.getHex(), 0.02);
+      var fog = new THREE.FogExp2(bgCol.getHex(), activeTheme === "light" ? 0.0135 : 0.0165);
       scene.fog = fog;
 
-      var camera = new THREE.PerspectiveCamera(46, w / h, 0.1, 160);
-      camera.position.set(1.5, 1.4, 14);
+      /* Procedural Studio PMREM Environment tanpa butuh file addon terpisah */
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      var envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x1f2d42);
+      var envDome = new THREE.Mesh(
+        new THREE.SphereGeometry(20, 16, 12),
+        new THREE.MeshBasicMaterial({ color: 0x3b5882, side: THREE.BackSide })
+      );
+      var envWarmLight = new THREE.Mesh(
+        new THREE.PlaneGeometry(18, 8),
+        new THREE.MeshBasicMaterial({ color: 0xffdf9e, side: THREE.DoubleSide })
+      );
+      envWarmLight.position.set(8, 9, 8);
+      envWarmLight.lookAt(0, 0, 0);
+      var envCoolLight = new THREE.Mesh(
+        new THREE.PlaneGeometry(16, 8),
+        new THREE.MeshBasicMaterial({ color: 0x34d399, side: THREE.DoubleSide })
+      );
+      envCoolLight.position.set(-9, 6, -8);
+      envCoolLight.lookAt(0, 0, 0);
+      envScene.add(envDome, envWarmLight, envCoolLight);
+      var envRT = pmrem.fromScene(envScene, 0.05);
+      scene.environment = envRT.texture;
+      scene.environmentIntensity = 0.72;
+      envDome.geometry.dispose(); envDome.material.dispose();
+      envWarmLight.geometry.dispose(); envWarmLight.material.dispose();
+      envCoolLight.geometry.dispose(); envCoolLight.material.dispose();
+      pmrem.dispose();
 
-      var hemi = new THREE.HemisphereLight(0x6c90cf, 0x101824, 0.85);
-      var key = new THREE.DirectionalLight(0xffe1a8, 1.45);
-      key.position.set(12, 16, 10);
-      var rim = new THREE.DirectionalLight(0x34d399, 0.8);
-      rim.position.set(-10, 6, -12);
+      var initFov = THREE.MathUtils.clamp(46 + (1 - Math.min(asp, 1)) * 22, 46, 58);
+      var camera = new THREE.PerspectiveCamera(initFov, asp, 0.1, 180);
+      camera.position.set(1.2, 2.5, 18);
+
+      var hemi = new THREE.HemisphereLight(0x6b93d6, 0x162234, activeTheme === "light" ? 1.05 : 0.92);
+      var key = new THREE.DirectionalLight(0xffe4ad, activeTheme === "light" ? 2.1 : 1.4);
+      key.position.set(14, 18, 12);
+      var rim = new THREE.DirectionalLight(0x34d399, 0.95);
+      rim.position.set(-12, 7, -14);
       scene.add(hemi, key, rim);
 
       function roadX(z) { return Math.sin(z * 0.065) * 1.8; }
 
-      /* Jalan Aspal Berliku + Garis Tengah Emas */
-      var roadMat = new THREE.MeshStandardMaterial({ color: 0x1e2531, roughness: 0.36, metalness: 0.18 });
-      var verts = [], idx = [], segs = 80;
-      for (var i = 0; i <= segs; i++) {
-        var z = THREE.MathUtils.lerp(32, -62, i / segs), rx = roadX(z);
-        verts.push(rx - 2.3, 0.02, z, rx + 2.3, 0.02, z);
-        if (i < segs) { var a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
-      }
-      var rGeo = new THREE.BufferGeometry();
-      rGeo.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
-      rGeo.setIndex(idx);
-      rGeo.computeVertexNormals();
-      scene.add(new THREE.Mesh(rGeo, roadMat));
+      /* Sprite Halo Senja di Horizon */
+      var sc = document.createElement("canvas"); sc.width = sc.height = 64;
+      var sctx = sc.getContext("2d");
+      var sg = sctx.createRadialGradient(32, 32, 1, 32, 32, 30);
+      sg.addColorStop(0, "rgba(255,255,255,1)");
+      sg.addColorStop(0.35, "rgba(255,232,168,0.68)");
+      sg.addColorStop(1, "rgba(255,255,255,0)");
+      sctx.fillStyle = sg; sctx.fillRect(0, 0, 64, 64);
+      var sparkTex = new THREE.CanvasTexture(sc);
+      sparkTex.colorSpace = THREE.SRGBColorSpace;
 
-      var ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(160, 160),
-        new THREE.MeshStandardMaterial({ color: 0x0f1a24, roughness: 0.94 })
-      );
+      var horizonMat = new THREE.SpriteMaterial({
+        map: sparkTex, color: 0xffb347, transparent: true, opacity: 0.38,
+        depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      var horizonSprite = new THREE.Sprite(horizonMat);
+      horizonSprite.position.set(roadX(-34), 4.4, -34);
+      horizonSprite.scale.set(42, 22, 1);
+      scene.add(horizonSprite);
+
+      /* Medan & Jalan Aspal Berliku + Trotoar + Marka Emas */
+      var groundMat = new THREE.MeshStandardMaterial({ color: 0x132032, roughness: 0.92, metalness: 0.04 });
+      var ground = new THREE.Mesh(new THREE.PlaneGeometry(170, 170), groundMat);
       ground.rotation.x = -Math.PI / 2;
-      ground.position.y = -0.02;
+      ground.position.y = -0.04;
       scene.add(ground);
 
-      /* Gerbang Lengkung & Monumen Hati Emas */
+      var roadMat = new THREE.MeshStandardMaterial({ color: 0x263142, roughness: 0.34, metalness: 0.2 });
+      var curbMat = new THREE.MeshStandardMaterial({ color: 0x4c5a6e, roughness: 0.68, metalness: 0.12 });
+      function buildRibbon(halfW, offX, hy, mat) {
+        var verts = [], idx = [], segs = 84;
+        for (var i = 0; i <= segs; i++) {
+          var z = THREE.MathUtils.lerp(34, -64, i / segs), rx = roadX(z) + offX;
+          verts.push(rx - halfW, hy, z, rx + halfW, hy, z);
+          if (i < segs) { var a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+        }
+        var g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
+        g.setIndex(idx); g.computeVertexNormals();
+        return new THREE.Mesh(g, mat);
+      }
+      scene.add(buildRibbon(2.3, 0, 0.02, roadMat));
+      scene.add(buildRibbon(0.14, -2.44, 0.08, curbMat));
+      scene.add(buildRibbon(0.14, 2.44, 0.08, curbMat));
+
+      var dummy = new THREE.Object3D();
+      var dashCount = 38;
+      var dashes = new THREE.InstancedMesh(
+        new THREE.BoxGeometry(0.11, 0.025, 0.9),
+        new THREE.MeshStandardMaterial({ color: 0xFFC20E, emissive: 0xF59E0B, emissiveIntensity: 1.4, roughness: 0.25 }),
+        dashCount
+      );
+      for (var dIdx = 0; dIdx < dashCount; dIdx++) {
+        var dz = THREE.MathUtils.lerp(28, -60, dIdx / (dashCount - 1)), dx = roadX(dz);
+        dummy.position.set(dx, 0.035, dz);
+        dummy.rotation.set(0, Math.atan2(roadX(dz - 0.5) - dx, -0.5), 0);
+        dummy.scale.setScalar(1);
+        dummy.updateMatrix();
+        dashes.setMatrixAt(dIdx, dummy.matrix);
+      }
+      dashes.instanceMatrix.needsUpdate = true;
+      dashes.computeBoundingSphere();
+      scene.add(dashes);
+
+      /* Lampu Bollard Pinggir Jalan */
+      var bolCount = 18;
+      var bolPosts = new THREE.InstancedMesh(
+        new THREE.CylinderGeometry(0.06, 0.08, 0.65, 10),
+        new THREE.MeshStandardMaterial({ color: 0x2a3648, roughness: 0.45, metalness: 0.55 }),
+        bolCount
+      );
+      var bolCaps = new THREE.InstancedMesh(
+        new THREE.CylinderGeometry(0.055, 0.055, 0.12, 10),
+        new THREE.MeshStandardMaterial({ color: 0xfff0c2, emissive: 0xffbe2e, emissiveIntensity: 2.0 }),
+        bolCount
+      );
+      for (var bIdx = 0; bIdx < bolCount; bIdx++) {
+        var side = bIdx % 2 === 0 ? -1 : 1;
+        var bz = THREE.MathUtils.lerp(16, -42, Math.floor(bIdx / 2) / (bolCount / 2 - 1));
+        var bx = roadX(bz) + side * 2.85;
+        dummy.position.set(bx, 0.32, bz); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix();
+        bolPosts.setMatrixAt(bIdx, dummy.matrix);
+        dummy.position.set(bx, 0.68, bz); dummy.updateMatrix();
+        bolCaps.setMatrixAt(bIdx, dummy.matrix);
+      }
+      bolPosts.instanceMatrix.needsUpdate = true; bolCaps.instanceMatrix.needsUpdate = true;
+      scene.add(bolPosts, bolCaps);
+
+      /* Gerbang Plaza YASSA + Monumen Hati Emas */
       var monZ = -3.8, monX = roadX(monZ);
       var monument = new THREE.Group();
       monument.position.set(monX, 0, monZ);
       scene.add(monument);
 
+      var stoneMat = new THREE.MeshStandardMaterial({ color: 0x2b384b, roughness: 0.68, metalness: 0.12 });
+      var brassMat = new THREE.MeshStandardMaterial({ color: 0xF6C232, roughness: 0.24, metalness: 0.84, emissive: 0x573700, emissiveIntensity: 0.38 });
+      var archMat = new THREE.MeshPhysicalMaterial({ color: 0x10945C, emissive: 0x052e1c, emissiveIntensity: 0.45, roughness: 0.24, metalness: 0.32, clearcoat: 0.85 });
+      var ribGlowMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x10b981, emissiveIntensity: 1.4, roughness: 0.22 });
+
+      var p1 = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.0, 0.2, 40), stoneMat); p1.position.y = 0.1; monument.add(p1);
+      var p2 = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.8, 0.16, 40), stoneMat); p2.position.y = 0.26; monument.add(p2);
+      var brassInlay = new THREE.Mesh(new THREE.TorusGeometry(4.4, 0.055, 12, 64), brassMat);
+      brassInlay.rotation.x = Math.PI / 2; brassInlay.position.y = 0.34; monument.add(brassInlay);
+
       var archCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-4, 0.2, 0), new THREE.Vector3(-3.4, 3.6, 0),
-        new THREE.Vector3(0, 6.2, 0), new THREE.Vector3(3.4, 3.6, 0), new THREE.Vector3(4, 0.2, 0)
+        new THREE.Vector3(-4.0, 0.2, 0), new THREE.Vector3(-3.5, 3.6, 0),
+        new THREE.Vector3(0, 6.25, 0), new THREE.Vector3(3.5, 3.6, 0), new THREE.Vector3(4.0, 0.2, 0)
       ]);
-      var archMat = new THREE.MeshPhysicalMaterial({ color: 0x0B7A4B, roughness: 0.24, metalness: 0.35, clearcoat: 0.85 });
-      monument.add(new THREE.Mesh(new THREE.TubeGeometry(archCurve, 48, 0.24, 14, false), archMat));
+      var mainArch = new THREE.Mesh(new THREE.TubeGeometry(archCurve, 48, 0.23, 14, false), archMat);
+      monument.add(mainArch);
+      var innerCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-3.7, 0.2, 0), new THREE.Vector3(-3.2, 3.45, 0),
+        new THREE.Vector3(0, 5.9, 0), new THREE.Vector3(3.2, 3.45, 0), new THREE.Vector3(3.7, 0.2, 0)
+      ]);
+      monument.add(new THREE.Mesh(new THREE.TubeGeometry(innerCurve, 44, 0.055, 10, false), ribGlowMat));
+      var crossArch = mainArch.clone(); crossArch.rotation.y = Math.PI * 0.28; crossArch.scale.set(0.95, 0.94, 0.95);
+      monument.add(crossArch);
 
       var hs = new THREE.Shape();
       hs.moveTo(0, -0.68);
@@ -322,27 +442,56 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       hs.bezierCurveTo(-0.88, -0.08, -0.18, -0.52, 0, -0.68);
       var hGeo = new THREE.ExtrudeGeometry(hs, { depth: 0.24, bevelEnabled: true, bevelSegments: 4, bevelSize: 0.09, bevelThickness: 0.09 });
       hGeo.center();
-      var heart = new THREE.Mesh(hGeo, new THREE.MeshStandardMaterial({ color: 0xFFC20E, emissive: 0xD97706, emissiveIntensity: 0.85, roughness: 0.2, metalness: 0.78 }));
-      heart.position.y = 4.1;
-      heart.scale.setScalar(0.82);
-      monument.add(heart);
+      var heart = new THREE.Mesh(hGeo, new THREE.MeshPhysicalMaterial({ color: 0xFFC20E, emissive: 0xD97706, emissiveIntensity: 0.9, roughness: 0.18, metalness: 0.78, clearcoat: 1.0 }));
+      heart.position.y = 4.1; heart.scale.setScalar(0.84); monument.add(heart);
 
-      var ring = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.045, 12, 56), new THREE.MeshStandardMaterial({ color: 0xF4B925, roughness: 0.28, metalness: 0.85 }));
-      ring.position.y = 4.1;
-      monument.add(ring);
+      var outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.045, 12, 56), brassMat);
+      outerRing.position.y = 4.1; outerRing.rotation.x = Math.PI * 0.16; monument.add(outerRing);
+      var innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.035, 12, 48), ribGlowMat);
+      innerRing.position.y = 4.1; innerRing.rotation.y = Math.PI * 0.35; monument.add(innerRing);
 
-      var beacon = new THREE.PointLight(0xffbe3b, 12, 22, 1.5);
-      beacon.position.set(monX, 4.1, monZ + 0.5);
+      var beacon = new THREE.PointLight(0xffbe3b, 15, 24, 1.5);
+      beacon.position.set(monX, 4.1, monZ + 0.6);
       scene.add(beacon);
 
-      /* Lentera Instanced */
-      var lCount = 48;
-      var lanterns = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.11, 1), new THREE.MeshBasicMaterial({ color: 0xffd166 }), lCount);
+      /* Motor Kurir Kemanusiaan YASSA */
+      var moto = new THREE.Group();
+      var tireMat = new THREE.MeshStandardMaterial({ color: 0x171c24, roughness: 0.85 });
+      var alloyMat = new THREE.MeshStandardMaterial({ color: 0xa6b2c4, roughness: 0.28, metalness: 0.86 });
+      var greenBody = new THREE.MeshPhysicalMaterial({ color: 0x10945C, roughness: 0.22, metalness: 0.32, clearcoat: 1.0 });
+      var boxAmber = new THREE.MeshPhysicalMaterial({ color: 0xF59E0B, roughness: 0.28, metalness: 0.18, clearcoat: 0.65 });
+      [0.75, -0.75].forEach(function (wz) {
+        var wh = new THREE.Group(); wh.position.set(0, 0.34, wz);
+        var tr = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.085, 12, 28), tireMat); tr.rotation.y = Math.PI / 2;
+        var rm = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.11, 18), alloyMat); rm.rotation.z = Math.PI / 2;
+        wh.add(tr, rm); moto.add(wh);
+      });
+      var eng = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.56), alloyMat); eng.position.set(0, 0.42, 0.02); moto.add(eng);
+      var tnk = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.66), greenBody); tnk.position.set(0, 0.72, 0.22); tnk.rotation.x = 0.08; moto.add(tnk);
+      var seat = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.54), tireMat); seat.position.set(0, 0.69, -0.22); moto.add(seat);
+      var cowl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.28, 0.32), greenBody); cowl.position.set(0, 0.88, 0.58); cowl.rotation.x = 0.28; moto.add(cowl);
+      var hl = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.06, 16), new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffd166, emissiveIntensity: 2.4 }));
+      hl.rotation.x = Math.PI / 2; hl.position.set(0, 0.85, 0.74); moto.add(hl);
+      var cBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.44), boxAmber); cBox.position.set(0, 0.94, -0.72); moto.add(cBox);
+      var cLid = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 0.47), greenBody); cLid.position.set(0, 1.14, -0.72); moto.add(cLid);
+      moto.position.set(monX - 2.35, 0.03, 2.35);
+      moto.rotation.y = Math.PI * 0.76;
+      scene.add(moto);
+
+      /* Lentera Bola Halus Instanced */
+      var lCount = 46;
+      var lanterns = new THREE.InstancedMesh(
+        new THREE.SphereGeometry(0.075, 12, 12),
+        new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.86 }),
+        lCount
+      );
       var lData = [];
       for (var k = 0; k < lCount; k++) {
-        var ang = (k / lCount) * Math.PI * 6, rad = 1.6 + (k % 6) * 1.4;
-        lData.push({ x: monX + Math.cos(ang) * rad, z: monZ + Math.sin(ang) * rad, p: (k * 0.37) % 1, s: 0.04 + (k % 4) * 0.01 });
+        var ang = (k / lCount) * Math.PI * 6, rad = 2.6 + (k % 6) * 1.6;
+        lData.push({ x: monX + Math.cos(ang) * rad, z: monZ - 2.0 + Math.sin(ang) * rad * 0.65, p: (k * 0.37) % 1, s: 0.035 + (k % 4) * 0.009 });
+        lanterns.setColorAt(k, new THREE.Color(k % 4 === 0 ? 0x34d399 : 0xffc20e));
       }
+      if (lanterns.instanceColor) lanterns.instanceColor.needsUpdate = true;
       scene.add(lanterns);
 
       var ptr = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -352,33 +501,47 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       }
       function onResize() {
         var nw = host.clientWidth || window.innerWidth, nh = host.clientHeight || window.innerHeight;
-        camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
+        var na = nw / Math.max(nh, 1);
+        camera.aspect = na;
+        camera.fov = THREE.MathUtils.clamp(46 + (1 - Math.min(na, 1)) * 22, 46, 58);
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh);
       }
       window.addEventListener("pointermove", onMove, { passive: true });
       window.addEventListener("resize", onResize);
 
-      var dummy = new THREE.Object3D(), camPos = camera.position.clone(), camLook = new THREE.Vector3(monX, 2.2, monZ);
+      var camPos = camera.position.clone(), camLook = new THREE.Vector3(monX, 1.8, monZ);
       var desPos = new THREE.Vector3(), desLook = new THREE.Vector3(), last = performance.now(), animT = 0, rafId = 0, tLerp = activeTheme === "light" ? 1 : 0;
 
       function tick() {
         if (!alive) return;
         var now = performance.now(), dt = Math.min((now - last) / 1000, 0.08); last = now;
-        animT += dt * (activeLite ? 0.15 : 1);
+        var mRate = activeLite ? 0.15 : 1;
+        animT += dt * mRate;
+        donateBoost = Math.max(0, donateBoost - dt * 0.7);
+
         tLerp = THREE.MathUtils.damp(tLerp, activeTheme === "light" ? 1 : 0, 4.5, dt);
         bgCol.copy(nightBg).lerp(dayBg, tLerp);
         fog.color.copy(bgCol);
-        ground.material.color.setHex(0x0f1a24).lerp(new THREE.Color(0xcfd6c4), tLerp);
+        fog.density = THREE.MathUtils.lerp(0.0165, 0.0135, tLerp);
+        groundMat.color.setHex(0x132032).lerp(new THREE.Color(0xcfd6c4), tLerp);
+        hemi.intensity = THREE.MathUtils.lerp(0.92, 1.05, tLerp);
+        key.intensity = THREE.MathUtils.lerp(1.4, 2.15, tLerp);
+        horizonMat.opacity = THREE.MathUtils.lerp(0.36, 0.55, tLerp);
+        beacon.intensity = THREE.MathUtils.lerp(15, 7.5, tLerp) + donateBoost * 16;
 
-        heart.rotation.y = animT * 0.55;
+        /* Hati emas selalu menghadap kamera dan berayun lembut */
+        heart.rotation.y = Math.sin(animT * 0.85) * 0.36;
         heart.position.y = 4.1 + Math.sin(animT * 1.4) * 0.14;
-        ring.rotation.y = animT * 0.35;
+        outerRing.rotation.y = animT * 0.35;
+        innerRing.rotation.x = -animT * 0.48;
 
         for (var j = 0; j < lCount; j++) {
           var d = lData[j];
-          d.p = (d.p + d.s * dt * (activeLite ? 0.15 : 1)) % 1;
-          dummy.position.set(d.x + Math.sin(animT + j) * 0.35, 0.5 + d.p * 9.5, d.z);
-          dummy.rotation.set(animT + j, animT, 0);
-          dummy.scale.setScalar(0.75 * Math.sin(d.p * Math.PI));
+          d.p = (d.p + d.s * (1 + donateBoost * 2.5) * dt * mRate) % 1;
+          dummy.position.set(d.x + Math.sin(animT * 0.8 + j) * 0.35, 0.6 + d.p * 9.2, d.z);
+          dummy.rotation.set(0, 0, 0);
+          dummy.scale.setScalar(0.7 * Math.max(0.18, Math.sin(d.p * Math.PI)));
           dummy.updateMatrix();
           lanterns.setMatrixAt(j, dummy.matrix);
         }
@@ -386,16 +549,23 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
 
         ptr.x = THREE.MathUtils.damp(ptr.x, ptr.tx, 4.5, dt);
         ptr.y = THREE.MathUtils.damp(ptr.y, ptr.ty, 4.5, dt);
-        var wide = window.innerWidth >= 860;
+        var vw = host.clientWidth || window.innerWidth, vh = host.clientHeight || window.innerHeight;
+        var curAsp = vw / Math.max(vh, 1);
+        var wide = vw >= 860 && curAsp >= 1.05;
+        var portZ = curAsp < 0.95 ? THREE.MathUtils.clamp((0.95 - curAsp) * 14.5, 0, 7.6) : 0;
+
         if (activeMode === "donasi") {
-          desPos.set(monX + 0.5 + ptr.x * 0.7, 3.1 + ptr.y * 0.3, 2.5);
-          desLook.set(monX, 3.85, monZ);
+          desPos.set(monX + 0.4 + ptr.x * 0.65, 3.25 + ptr.y * 0.3, 3.2 + portZ * 0.45);
+          desLook.set(monX, 3.8, monZ);
         } else if (activeMode === "open") {
           desPos.set(monX, 2.25, -14.5);
           desLook.set(roadX(-26), 2.1, -26);
+        } else if (wide) {
+          desPos.set(monX + 1.15 + ptr.x, 2.65 + ptr.y * 0.4, 8.7);
+          desLook.set(monX + 1.45, 2.35, monZ + 0.6);
         } else {
-          desPos.set(monX + (wide ? 1.15 : 0.4) + ptr.x, 2.75 + ptr.y * 0.38, wide ? 8.7 : 10.4);
-          desLook.set(monX + (wide ? 1.4 : -0.3), wide ? 2.35 : 1.65, monZ + 0.5);
+          desPos.set(monX - 0.15 + ptr.x * 0.65, 3.45 + portZ * 0.12 + ptr.y * 0.3, 10.2 + portZ);
+          desLook.set(monX - 0.35, 1.35, monZ + 1.2);
         }
 
         var lam = activeMode === "open" ? 2.4 : 3.5;
@@ -416,7 +586,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           if (o.geometry) o.geometry.dispose();
           if (o.material) { if (Array.isArray(o.material)) o.material.forEach(function (m) { m.dispose(); }); else o.material.dispose(); }
         });
-        renderer.dispose();
+        envRT.dispose(); sparkTex.dispose(); renderer.dispose();
         if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement);
       };
     }).catch(function () {
