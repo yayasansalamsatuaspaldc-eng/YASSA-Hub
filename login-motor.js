@@ -1,6 +1,7 @@
 /* YASSA GOPAY – Intro login "Rumah Hangat & Lentera Harapan".
    Malam yang tenang dengan bulan sabit dan bintang; sebuah rumah dengan jendela yang menyala satu per satu,
    sementara lentera-lentera harapan (berhias hati) terbang pelan ke langit.
+   Di depan rumah, anak-anak (ilustrasi) berkumpul bergandengan tangan sambil memandang lentera.
    - Pilihan Donasi & Login berupa dua lentera besar yang melayang; lentera yang disentuh terbang ke langit
    - Lentera "Donasi" -> menampilkan link Kitabisa (sekawanan lentera melambung dari atap rumah)
    - Lentera "Login" -> pintu rumah terbuka, cahaya hangat memenuhi layar, lalu menu login yang sudah ada muncul
@@ -70,6 +71,10 @@
 .ys-spill{opacity:0;transition:opacity .9s .2s}
 #ysOverlay.open .ys-spill{opacity:.65}
 #ysOverlay.open .ys-scene{transform:scale(2.6)}
+.ys-kids{opacity:0;transition:opacity 1.4s 1.7s}
+#ysOverlay.lit .ys-kids{opacity:1}
+.ys-kid{animation:ysHop 2.2s ease-in-out infinite}
+@keyframes ysHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
 .ys-heartroof{opacity:0;transition:opacity 1s 1.5s}
 #ysOverlay.lit .ys-heartroof{opacity:1}
 .ys-up{position:absolute;left:64%;top:30%;width:14px;height:14px;opacity:0;pointer-events:none}
@@ -88,7 +93,8 @@
 @keyframes ysFloat{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translate(var(--sx,16px),-72vh)}}
 .ys-flame{animation:ysFlame 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
 @keyframes ysFlame{0%,100%{transform:scale(1,1);opacity:.95}50%{transform:scale(.85,1.2);opacity:1}}
-#ysOverlay.donasi .ys-scene{transform:translateY(-4vh) scale(.9)}
+#ysOverlay.donasi .ys-scene{transform:translateY(-11vh) scale(.88)}
+#ysOverlay.donasi .ys-brand{opacity:.0}
 .ys-bloom{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 58%,rgba(255,232,150,.98) 0%,rgba(255,210,90,.75) 38%,rgba(255,194,14,0) 78%);transition:opacity .9s .4s}
 #ysOverlay.open .ys-bloom{opacity:1}
 .ys-bottom{width:100%;transition:opacity .4s,transform .45s}
@@ -139,10 +145,10 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
 @keyframes ytLan{0%{transform:translateY(14px);opacity:0}20%{opacity:1}78%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
 .yt-star{animation:ysTw 2.4s ease-in-out infinite}.yt-star.b{animation-delay:.8s}
 #ysTruckText{font-size:14px;font-weight:700;letter-spacing:.02em;text-align:center;padding:0 24px}
-.lite-mode .ys-stars i,.lite-mode .ys-up,.lite-mode .ys-flame,.lite-mode .ys-lb{animation:none}
+.lite-mode .ys-stars i,.lite-mode .ys-up,.lite-mode .ys-flame,.lite-mode .ys-lb,.lite-mode .ys-kid{animation:none}
 .lite-mode .ys-up,.lite-mode .ys-lan.x{display:none}
 .lite-mode .ys-lan::before{display:none}
-@media (prefers-reduced-motion:reduce){.ys-stars i,.ys-up,.ys-flame,.ys-lb,.yt-win,.yt-lan,.yt-star{animation:none!important}.ys-lan{opacity:.85}.yt-win{opacity:1}#ysOverlay *{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.ys-stars i,.ys-up,.ys-flame,.ys-lb,.ys-kid,.yt-win,.yt-lan,.yt-star{animation:none!important}.ys-lan{opacity:.85}.yt-win{opacity:1}#ysOverlay *{transition-duration:.01s!important;transition-delay:0s!important}}
 `;
   document.head.appendChild(css);
 
@@ -165,6 +171,37 @@ var LANTERN_SVG = '<svg viewBox="0 0 40 52" aria-hidden="true">' +
       '<path d="M32 30Q50 12 68 30L62 90H38Z" fill="#FFE9A8" opacity=".22"/>' +
       '<rect x="26" y="94" width="48" height="8" rx="3" fill="' + rim + '"/>' +
       '<ellipse class="ys-flame" cx="50" cy="112" rx="9" ry="13" fill="#FFE08A"/><ellipse class="ys-flame" cx="50" cy="114" rx="4.5" ry="7" fill="#fff" opacity=".85"/></svg>';
+  }
+  /* Anak-anak (ilustrasi sederhana). o: shirt, skin, hair, hijab, peci, dress, l/r = 'u' (angkat tangan) | 'h' (bergandengan) | 'd', d = delay lompat */
+  function kid(x, y, sc, o) {
+    function arm(side, pose) {
+      var e = pose === "u" ? [side * 8, -23] : (pose === "h" ? [side * 7, -10.5] : [side * 6, -8]);
+      return '<path d="M' + (side * 4) + ' -14.5L' + e[0] + ' ' + e[1] + '" stroke="' + o.skin + '" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="' + e[0] + '" cy="' + e[1] + '" r="1.6" fill="' + o.skin + '"/>';
+    }
+    var t = '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')"><g class="ys-kid" style="animation-delay:' + o.d + 's">';
+    t += '<rect x="-3.6" y="-6" width="2.7" height="6" rx="1" fill="#3a4560"/><rect x="0.9" y="-6" width="2.7" height="6" rx="1" fill="#3a4560"/>';
+    t += arm(-1, o.l) + arm(1, o.r);
+    t += o.dress ? '<path d="M-6.5 -3L-4 -16.5Q0 -18.5 4 -16.5L6.5 -3Z" fill="' + o.shirt + '"/>' : '<path d="M-5 -6L-4.2 -16.5Q0 -18.5 4.2 -16.5L5 -6Z" fill="' + o.shirt + '"/>';
+    if (o.hijab) {
+      t += '<path d="M-7 -14Q-8.4 -28.6 0 -28.8Q8.4 -28.6 7 -14Q0 -12 -7 -14Z" fill="' + o.hijab + '"/><circle cx="0" cy="-21" r="4.4" fill="' + o.skin + '"/>';
+    } else {
+      t += '<circle cx="0" cy="-21" r="5.2" fill="' + o.skin + '"/>';
+      t += o.peci ? '<path d="M-5.4 -23.2L-5 -25.8Q0 -32 5 -25.8L5.4 -23.2Z" fill="#1c1c24"/>'
+                  : '<path d="M-5.3 -22.2Q-5.6 -28.6 0 -28.2Q5.6 -28.6 5.3 -22.2Q0 -25 -5.3 -22.2Z" fill="' + o.hair + '"/>';
+    }
+    t += '<circle cx="-1.8" cy="-21.3" r=".65" fill="#222"/><circle cx="1.8" cy="-21.3" r=".65" fill="#222"/><path d="M-1.7 -19.3Q0 -17.8 1.7 -19.3" stroke="#222" stroke-width=".6" fill="none" stroke-linecap="round"/>';
+    return t + '</g></g>';
+  }
+  function kidsSVG() {
+    var Y = 251, S = 1.1;
+    return '<g class="ys-kids">' +
+      kid(58, Y, S, { shirt: "#FFC20E", skin: "#E0A27A", hair: "#1b1410", l: "u", r: "h", d: 0 }) +
+      kid(73.4, Y, S, { shirt: "#22C55E", skin: "#F0BC95", hijab: "#F9A8D4", dress: 1, l: "h", r: "h", d: 0.5 }) +
+      kid(88.8, Y, S, { shirt: "#60A5FA", skin: "#C98B5E", peci: 1, l: "h", r: "u", d: 1 }) +
+      kid(231, Y, S, { shirt: "#A78BFA", skin: "#B8764A", hijab: "#C4B5FD", dress: 1, l: "u", r: "h", d: 0.3 }) +
+      kid(246.4, Y, S, { shirt: "#FB923C", skin: "#E0A27A", hair: "#1b1410", l: "h", r: "h", d: 0.8 }) +
+      kid(261.8, Y, S, { shirt: "#F472B6", skin: "#F0BC95", hijab: "#FCA5A5", dress: 1, l: "h", r: "u", d: 1.3 }) +
+      '</g>';
   }
   var HOUSE_SVG = '<svg viewBox="0 0 320 260" aria-hidden="true">' +
     '<defs><radialGradient id="ysGlowG"><stop offset="0" stop-color="#FFD35A" stop-opacity=".85"/><stop offset="1" stop-color="#FFD35A" stop-opacity="0"/></radialGradient></defs>' +
@@ -190,6 +227,7 @@ var LANTERN_SVG = '<svg viewBox="0 0 40 52" aria-hidden="true">' +
     '<rect class="ys-step" x="140" y="224" width="40" height="5" rx="2"/>' +
     '<ellipse cx="92" cy="226" rx="16" ry="11" class="ys-leaf"/><ellipse cx="230" cy="226" rx="18" ry="12" class="ys-leaf"/>' +
     '<circle cx="74" cy="238" r="3" fill="#FFC20E"/><circle cx="82" cy="242" r="2.5" fill="#F472B6"/><circle cx="250" cy="240" r="3" fill="#FFC20E"/><circle cx="259" cy="236" r="2.5" fill="#F472B6"/><circle cx="60" cy="230" r="2.5" fill="#F472B6"/>' +
+    kidsSVG() +
     '</svg>';
 
   var MINI_SVG = '<svg viewBox="0 0 150 120" aria-hidden="true">' +

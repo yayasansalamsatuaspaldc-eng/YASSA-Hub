@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v12.5"; // dinaikkan ke v12.5 (link Album Anak ke GitHub Pages) -- sebelumnya v12.3 agar browser otomatis mengaktifkan update baru ini
+const CACHE_NAME = "yassa-GOPAY-shell-v12.6"; // dinaikkan ke v12.6 (link Album Anak ke GitHub Pages) -- sebelumnya v12.3 agar browser otomatis mengaktifkan update baru ini
 const SHELL_FILES = [
   "./",
   "./index.html",
