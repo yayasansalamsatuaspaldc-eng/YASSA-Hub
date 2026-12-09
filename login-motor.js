@@ -1,4 +1,4 @@
-/* YASSA GOPAY – Intro login "Rumah Hangat & Lentera Harapan".
+/* YASSA – Intro login "Rumah Hangat & Lentera Harapan".
    Malam yang tenang dengan bulan sabit dan bintang; sebuah rumah dengan jendela yang menyala satu per satu,
    sementara lentera-lentera harapan (berhias hati) terbang pelan ke langit.
    Di depan rumah, anak-anak (ilustrasi) berkumpul bergandengan tangan sambil memandang lentera.
@@ -34,7 +34,11 @@
 .ys-stars{position:absolute;top:0;left:0;right:0;height:62%;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 #ysOverlay.lit .ys-stars{opacity:1}
 #ysOverlay.light .ys-stars{display:none}
-.ys-stars i{position:absolute;border-radius:50%;background:#fff;opacity:.85;animation:ysTw 3.2s ease-in-out infinite}
+.ys-stars i{position:absolute;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 5px 1px rgba(255,244,200,.95),0 0 12px 3px rgba(255,214,110,.55);animation:ysStar var(--d,3s) ease-in-out infinite;will-change:opacity,transform}
+.ys-stars i.w{background:#cfe3ff;box-shadow:0 0 5px 1px rgba(190,220,255,.95),0 0 12px 3px rgba(130,180,255,.5)}
+.ys-stars i.k::before,.ys-stars i.k::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);width:420%;height:1.5px}
+.ys-stars i.k::after{width:1.5px;height:420%;background:linear-gradient(transparent,#fff,transparent)}
+@keyframes ysStar{0%,100%{opacity:.15;transform:scale(.55)}50%{opacity:1;transform:scale(1.4)}}
 @keyframes ysTw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 .ys-skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:4;padding:7px 14px;border-radius:99px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:opacity .3s}
 .ys-wrap{position:absolute;top:0;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(34px + env(safe-area-inset-top,0px)) 18px calc(22px + env(safe-area-inset-bottom,0px))}
@@ -143,8 +147,9 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
 @keyframes ytWin{0%,8%{opacity:.14}28%,86%{opacity:1}100%{opacity:.14}}
 .yt-lan{animation:ytLan 3.2s ease-in-out infinite}
 @keyframes ytLan{0%{transform:translateY(14px);opacity:0}20%{opacity:1}78%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
-.yt-star{animation:ysTw 2.4s ease-in-out infinite}.yt-star.b{animation-delay:.8s}
+.yt-star{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 3px #FFE9A8);animation:ysStar 2.4s ease-in-out infinite}.yt-star.b{animation-delay:.8s}
 #ysTruckText{font-size:14px;font-weight:700;letter-spacing:.02em;text-align:center;padding:0 24px}
+.lite-mode .ys-stars i{box-shadow:0 0 4px 1px rgba(255,236,170,.8)}.lite-mode .ys-stars i.k::before,.lite-mode .ys-stars i.k::after{display:none}
 .lite-mode .ys-stars i,.lite-mode .ys-up,.lite-mode .ys-flame,.lite-mode .ys-lb,.lite-mode .ys-kid{animation:none}
 .lite-mode .ys-up,.lite-mode .ys-lan.x{display:none}
 .lite-mode .ys-lan::before{display:none}
@@ -246,8 +251,9 @@ var LANTERN_SVG = '<svg viewBox="0 0 40 52" aria-hidden="true">' +
     var n = (reduce || isLite()) ? 16 : 34, seed = 11, out = "", i;
     function r() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
     for (i = 0; i < n; i++) {
-      var s = (1 + r() * 2).toFixed(1);
-      out += '<i style="left:' + (r() * 100).toFixed(1) + '%;top:' + (r() * 100).toFixed(1) + '%;width:' + s + 'px;height:' + s + 'px;animation-delay:' + (r() * 3).toFixed(2) + 's"></i>';
+      var k = (i % 6 === 0), sz = k ? (2.6 + r() * 1.4) : (1.6 + r() * 1.8);
+      var cls = (k ? "k" : "") + (i % 4 === 1 ? " w" : "");
+      out += '<i class="' + cls.trim() + '" style="left:' + (r() * 100).toFixed(1) + '%;top:' + (r() * 100).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;--d:' + (2 + r() * 2.8).toFixed(2) + 's;animation-delay:-' + (r() * 4).toFixed(2) + 's"></i>';
     }
     return out;
   }
@@ -342,7 +348,7 @@ var LANTERN_SVG = '<svg viewBox="0 0 40 52" aria-hidden="true">' +
         '<div class="ys-stars">' + starsHTML() + '</div>' + lanternsHTML() +
         '<button type="button" class="ys-skip">Lewati &rsaquo;</button>' +
         '<div class="ys-wrap">' +
-          '<div class="ys-brand"><b>YAS<i>SA</i> GOPAY</b><span>Yayasan Salam Satu Aspal</span><em>Setiap anak berhak punya rumah yang hangat</em></div>' +
+          '<div class="ys-brand"><b>YAS<i>SA</i></b><span>Yayasan Salam Satu Aspal</span><em>Setiap anak berhak punya rumah yang hangat</em></div>' +
           '<div class="ys-scene">' + HOUSE_SVG + upHeartsHTML() + burstHTML() + '</div>' +
           '<div class="ys-bottom"><div class="ys-prompt">Pilih lenteramu</div>' +
             '<div class="ys-choices">' +
