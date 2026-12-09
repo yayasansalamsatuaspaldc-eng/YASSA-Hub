@@ -1,7 +1,7 @@
-/* YASSA – Intro login 3D WebGL "Gerbang Harapan Satu Aspal" (Three.js ESM 1:1 Full Scene + Fallback Otomatis).
-   Menampilkan diorama 3D penuh di HP & laptop: bukit landai berkabut, pepohonan pinus instanced,
-   jalan aspal berliku bertekstur dengan marka emas & lampu taman, gerbang lengkung kembar + sorot cahaya,
-   plaza melingkar, motor kurir kemanusiaan, hati emas menghadap depan, dan lentera harapan.
+/* YASSA – Intro login 3D WebGL "Gerbang Harapan Ibu Kota" (Three.js ESM 1:1 Full Scene + Fallback Otomatis).
+   Menampilkan diorama 3D penuh di HP & laptop: gedung pencakar langit ibu kota bercahaya, lampu jalan PJU,
+   jalan aspal bulevar + jalan silang dengan lalu lintas mobil/bus/motor yang ramai, gerbang lengkung kembar,
+   logo YASSA 3D di bawah hati emas, motor kurir, dan anak-anak berlari memutari logo YASSA.
    - Ketuk "Donasi Anak Yatim" -> kamera mendekat ke hati emas + sheet Kitabisa
    - Klik "Masuk Pengurus" -> kamera meluncur menembus gerbang 3D ke form #loginScreen
    - Saat tombol Masuk ditekan -> layar fokus cincin orbit presisi ("Sedang masuk...")
@@ -339,28 +339,38 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       sctx.fillStyle = sg; sctx.fillRect(0, 0, 64, 64);
       var sparkTex = new THREE.CanvasTexture(sc); sparkTex.colorSpace = THREE.SRGBColorSpace;
 
+      var wc = document.createElement("canvas"); wc.width = 256; wc.height = 512;
+      var wctx = wc.getContext("2d"); wctx.fillStyle = "#1d283a"; wctx.fillRect(0, 0, 256, 512);
+      var ec = document.createElement("canvas"); ec.width = 256; ec.height = 512;
+      var ectx = ec.getContext("2d"); ectx.fillStyle = "#000000"; ectx.fillRect(0, 0, 256, 512);
+      for (var wr = 0; wr < 24; wr++) {
+        var fBias = 0.25 + rand() * 0.45;
+        for (var wcIdx = 0; wcIdx < 8; wcIdx++) {
+          var wx = wcIdx * 32 + 3, wy = wr * (512 / 24) + 2.5, ww = 26, wh = 512 / 24 - 5;
+          wctx.fillStyle = "#2d3f59"; wctx.fillRect(wx, wy, ww, wh);
+          if (rand() < fBias) {
+            var tr = rand(), lc2 = tr < 0.62 ? "#ffd98a" : (tr < 0.85 ? "#dbeafe" : "#6ee7b7");
+            wctx.fillStyle = lc2; wctx.fillRect(wx, wy, ww, wh);
+            ectx.fillStyle = lc2; ectx.fillRect(wx, wy, ww, wh);
+          }
+        }
+      }
+      var winMap = new THREE.CanvasTexture(wc); winMap.wrapS = winMap.wrapT = THREE.RepeatWrapping; winMap.colorSpace = THREE.SRGBColorSpace;
+      var winEmMap = new THREE.CanvasTexture(ec); winEmMap.wrapS = winEmMap.wrapT = THREE.RepeatWrapping; winEmMap.colorSpace = THREE.SRGBColorSpace;
+
       var horizonMat = new THREE.SpriteMaterial({ map: sparkTex, color: 0xffb347, transparent: true, opacity: 0.38, depthWrite: false, blending: THREE.AdditiveBlending });
       var horizonSprite = new THREE.Sprite(horizonMat);
       horizonSprite.position.set(roadX(-34), 4.5, -34); horizonSprite.scale.set(42, 22, 1);
       scene.add(horizonSprite);
 
-      /* Bukit Berkontur Landai (Terrain Displaced) */
-      var tGeo = new THREE.PlaneGeometry(180, 180, 72, 72); tGeo.rotateX(-Math.PI / 2);
-      var tPos = tGeo.attributes.position;
-      for (var ti = 0; ti < tPos.count; ti++) {
-        var tx = tPos.getX(ti), tz = tPos.getZ(ti);
-        var msk = Math.min(THREE.MathUtils.smoothstep(Math.abs(tx - roadX(tz)), 3.6, 11.5), THREE.MathUtils.smoothstep(Math.hypot(tx, tz + 3.5), 6.2, 13.0));
-        var hl = (Math.sin(tx * 0.075) * Math.cos(tz * 0.065) * 3.8 + Math.sin((tx + tz) * 0.038) * 2.4 + 2.1) * msk;
-        tPos.setY(ti, hl - 0.06);
-      }
-      tGeo.computeVertexNormals();
-      var terrainMat = new THREE.MeshStandardMaterial({ color: 0x132032, roughness: 0.94, metalness: 0.02 });
-      var terrain = new THREE.Mesh(tGeo, terrainMat); terrain.receiveShadow = true;
+      /* Lantai Perkotaan Ibu Kota & Jalan Bulevar + Jalan Silang */
+      var tGeo = new THREE.PlaneGeometry(190, 190); tGeo.rotateX(-Math.PI / 2);
+      var terrainMat = new THREE.MeshStandardMaterial({ color: 0x141d2b, roughness: 0.88, metalness: 0.08 });
+      var terrain = new THREE.Mesh(tGeo, terrainMat); terrain.position.y = -0.05; terrain.receiveShadow = true;
       scene.add(terrain);
 
-      /* Jalan Aspal Berliku + Trotoar + Marka Emas + Bollard */
-      var roadMat = new THREE.MeshStandardMaterial({ color: 0x263142, map: aspMap, roughnessMap: aspRough, roughness: 0.34, metalness: 0.18 });
-      var curbMat = new THREE.MeshStandardMaterial({ color: 0x4c5a6e, roughness: 0.68, metalness: 0.12 });
+      var roadMat = new THREE.MeshStandardMaterial({ color: 0x263142, map: aspMap, roughnessMap: aspRough, roughness: 0.32, metalness: 0.2 });
+      var curbMat = new THREE.MeshStandardMaterial({ color: 0x4c5a6e, roughness: 0.65, metalness: 0.14 });
       function buildRibbon(halfW, offX, hy, mat) {
         var verts = [], uvs = [], idx = [], segs = 90;
         for (var i = 0; i <= segs; i++) {
@@ -379,10 +389,17 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       scene.add(buildRibbon(2.3, 0, 0.02, roadMat));
       scene.add(buildRibbon(0.14, -2.44, 0.08, curbMat));
       scene.add(buildRibbon(0.14, 2.44, 0.08, curbMat));
+      scene.add(buildRibbon(1.35, -7.4, 0.015, roadMat));
+      scene.add(buildRibbon(1.35, 7.4, 0.015, roadMat));
+
+      var crossRoad = new THREE.Mesh(new THREE.PlaneGeometry(170, 5.6), roadMat);
+      crossRoad.rotation.x = -Math.PI / 2; crossRoad.position.set(0, 0.018, -22.5); crossRoad.receiveShadow = true;
+      scene.add(crossRoad);
 
       var dummy = new THREE.Object3D();
       var dashCount = 42;
-      var dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 0.025, 0.92), new THREE.MeshStandardMaterial({ color: 0xFFC20E, emissive: 0xF59E0B, emissiveIntensity: 1.35, roughness: 0.25 }), dashCount);
+      var dashMat = new THREE.MeshStandardMaterial({ color: 0xFFC20E, emissive: 0xF59E0B, emissiveIntensity: 1.35, roughness: 0.25 });
+      var dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 0.025, 0.92), dashMat, dashCount);
       for (var dIdx = 0; dIdx < dashCount; dIdx++) {
         var dz = THREE.MathUtils.lerp(30, -64, dIdx / (dashCount - 1)), dx = roadX(dz);
         dummy.position.set(dx, 0.035, dz);
@@ -393,17 +410,30 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       dashes.instanceMatrix.needsUpdate = true; dashes.computeBoundingSphere();
       scene.add(dashes);
 
-      var bolCount = 22;
-      var bolPosts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.065, 0.085, 0.68, 12), new THREE.MeshStandardMaterial({ color: 0x263140, roughness: 0.48, metalness: 0.55 }), bolCount);
-      var bolCaps = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.055, 0.055, 0.12, 12), new THREE.MeshStandardMaterial({ color: 0xfff0c2, emissive: 0xffbe2e, emissiveIntensity: 2.1, roughness: 0.2 }), bolCount);
-      for (var bIdx = 0; bIdx < bolCount; bIdx++) {
-        var side = bIdx % 2 === 0 ? -1 : 1, bz = THREE.MathUtils.lerp(18, -46, Math.floor(bIdx / 2) / (bolCount / 2 - 1)), bx = roadX(bz) + side * 2.85;
-        dummy.position.set(bx, 0.34, bz); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); bolPosts.setMatrixAt(bIdx, dummy.matrix);
-        dummy.position.set(bx, 0.72, bz); dummy.updateMatrix(); bolCaps.setMatrixAt(bIdx, dummy.matrix);
+      var cDashCount = 26, cDashes = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.025, 0.12), dashMat, cDashCount);
+      for (var cdi = 0; cdi < cDashCount; cdi++) {
+        dummy.position.set(THREE.MathUtils.lerp(-50, 50, cdi / (cDashCount - 1)), 0.03, -22.5);
+        dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix();
+        cDashes.setMatrixAt(cdi, dummy.matrix);
       }
-      bolPosts.instanceMatrix.needsUpdate = true; bolPosts.computeBoundingSphere();
-      bolCaps.instanceMatrix.needsUpdate = true; bolCaps.computeBoundingSphere();
-      scene.add(bolPosts, bolCaps);
+      cDashes.instanceMatrix.needsUpdate = true; cDashes.computeBoundingSphere();
+      scene.add(cDashes);
+
+      var lampCount = 20;
+      var poleMat = new THREE.MeshStandardMaterial({ color: 0x263140, roughness: 0.42, metalness: 0.68 });
+      var bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffc845, emissiveIntensity: 2.4, roughness: 0.15 });
+      var poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.055, 0.08, 4.1, 10), poleMat, lampCount);
+      var arms = new THREE.InstancedMesh(new THREE.BoxGeometry(0.85, 0.06, 0.07), poleMat, lampCount);
+      var bulbs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.36, 0.06, 0.16), bulbMat, lampCount);
+      for (var bIdx = 0; bIdx < lampCount; bIdx++) {
+        var side = bIdx % 2 === 0 ? -1 : 1, bz = THREE.MathUtils.lerp(18, -48, Math.floor(bIdx / 2) / (lampCount / 2 - 1)), bx = roadX(bz) + side * 2.88;
+        dummy.position.set(bx, 2.05, bz); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); poles.setMatrixAt(bIdx, dummy.matrix);
+        dummy.position.set(bx - side * 0.36, 4.06, bz); dummy.updateMatrix(); arms.setMatrixAt(bIdx, dummy.matrix);
+        dummy.position.set(bx - side * 0.62, 4.01, bz); dummy.updateMatrix(); bulbs.setMatrixAt(bIdx, dummy.matrix);
+      }
+      poles.instanceMatrix.needsUpdate = arms.instanceMatrix.needsUpdate = bulbs.instanceMatrix.needsUpdate = true;
+      poles.computeBoundingSphere(); arms.computeBoundingSphere(); bulbs.computeBoundingSphere();
+      scene.add(poles, arms, bulbs);
 
       /* Gerbang Plaza Kembar + Sorot Cahaya + Monumen Hati Emas */
       var monZ = -3.8, monX = roadX(monZ);
@@ -582,26 +612,82 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       ];
       var kidPt = new THREE.Vector3(), kidTan = new THREE.Vector3();
 
-      /* Pepohonan Pinus Instanced di Bukit Kiri & Kanan */
-      var treeCount = 38;
-      var trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.11, 0.18, 1.5, 8), new THREE.MeshStandardMaterial({ color: 0x3a2d24, roughness: 0.92 }), treeCount);
-      var foliageMat = new THREE.MeshStandardMaterial({ color: 0x104736, roughness: 0.86 });
-      var foliage = new THREE.InstancedMesh(new THREE.ConeGeometry(0.95, 2.8, 7), foliageMat, treeCount);
+      /* Gedung Pencakar Langit Ibu Kota + Lalu Lintas Kendaraan Ramai */
+      var bldgCount = 52;
+      var bldgMat = new THREE.MeshStandardMaterial({ color: 0x4b5c78, map: winMap, emissive: 0xffffff, emissiveMap: winEmMap, emissiveIntensity: 1.15, roughness: 0.38, metalness: 0.45 });
+      var bldgs = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), bldgMat, bldgCount);
+      var spires = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.08, 1.4, 8), new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.7, roughness: 0.3 }), bldgCount);
+      var rBeacons = new THREE.InstancedMesh(new THREE.SphereGeometry(0.16, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff3b30 }), bldgCount);
       var tSeed = 9183; function tRand() { tSeed = (tSeed * 16807) % 2147483647; return (tSeed - 1) / 2147483646; }
-      var placed = 0, attempts = 0;
-      while (placed < treeCount && attempts < 400) {
+      var placed = 0, spCnt = 0, attempts = 0, bPal = [0x64748b, 0x475569, 0x52657d, 0x3b4d66];
+      while (placed < bldgCount && attempts < 600) {
         attempts++;
-        var tSide = placed % 2 === 0 ? -1 : 1, tz2 = THREE.MathUtils.lerp(16, -60, tRand()), tx2 = roadX(tz2) + tSide * (5.4 + tRand() * 22);
-        if (Math.hypot(tx2 - monX, tz2 - monZ) < 8.4) continue;
-        var scl = 0.75 + tRand() * 0.85, gy = Math.max(-0.04, (Math.sin(tx2 * 0.075) * Math.cos(tz2 * 0.065) * 3.8 + Math.sin((tx2 + tz2) * 0.038) * 2.4 + 2.0) * 0.65);
-        dummy.position.set(tx2, gy + 0.7 * scl, tz2); dummy.rotation.set(0, tRand() * Math.PI * 2, 0); dummy.scale.setScalar(scl); dummy.updateMatrix(); trunks.setMatrixAt(placed, dummy.matrix);
-        dummy.position.set(tx2, gy + 2.35 * scl, tz2); dummy.updateMatrix(); foliage.setMatrixAt(placed, dummy.matrix);
+        var far = placed >= 34, tz2 = far ? THREE.MathUtils.lerp(-30, -68, tRand()) : THREE.MathUtils.lerp(16, -54, tRand());
+        var tx2 = far ? THREE.MathUtils.lerp(-38, 38, tRand()) : roadX(tz2) + (placed % 2 === 0 ? -1 : 1) * (10.2 + tRand() * 20);
+        if (Math.abs(tx2 - roadX(tz2)) < 9.8 && !far) continue;
+        if (Math.abs(tz2 + 22.5) < 5.2) continue;
+        if (Math.hypot(tx2 - monX, tz2 - monZ) < 10.6) continue;
+        var bw = 3.0 + tRand() * 3.8, bd = 3.0 + tRand() * 3.8, bh = (far ? 13 : 8) + tRand() * (far ? 17 : 15);
+        dummy.position.set(tx2, bh * 0.5 - 0.05, tz2); dummy.rotation.set(0, Math.floor(tRand() * 2) * Math.PI * 0.5, 0); dummy.scale.set(bw, bh, bd); dummy.updateMatrix();
+        bldgs.setMatrixAt(placed, dummy.matrix); bldgs.setColorAt(placed, new THREE.Color(bPal[placed % bPal.length]));
+        if (bh > 16) {
+          dummy.position.set(tx2, bh + 0.65, tz2); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); spires.setMatrixAt(spCnt, dummy.matrix);
+          dummy.position.set(tx2, bh + 1.4, tz2); dummy.updateMatrix(); rBeacons.setMatrixAt(spCnt, dummy.matrix); spCnt++;
+        }
         placed++;
       }
-      trunks.count = foliage.count = placed;
-      trunks.instanceMatrix.needsUpdate = foliage.instanceMatrix.needsUpdate = true;
-      trunks.computeBoundingSphere(); foliage.computeBoundingSphere();
-      scene.add(trunks, foliage);
+      bldgs.count = placed; bldgs.castShadow = true; bldgs.receiveShadow = true;
+      bldgs.instanceMatrix.needsUpdate = true; if (bldgs.instanceColor) bldgs.instanceColor.needsUpdate = true; bldgs.computeBoundingSphere();
+      spires.count = rBeacons.count = spCnt; spires.instanceMatrix.needsUpdate = rBeacons.instanceMatrix.needsUpdate = true;
+      spires.computeBoundingSphere(); rBeacons.computeBoundingSphere();
+      scene.add(bldgs, spires, rBeacons);
+
+      function buildCityVeh(kind, col) {
+        var g = new THREE.Group();
+        var bm = new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.28, metalness: 0.42, clearcoat: 0.75 });
+        var gm = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.18, metalness: 0.75 });
+        var hm = new THREE.MeshBasicMaterial({ color: 0xfff3c4 }), tm = new THREE.MeshBasicMaterial({ color: 0xff3b3b });
+        if (kind === "bus") {
+          var bdy = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.25, 3.3), bm); bdy.position.y = 0.78;
+          var str = new THREE.Mesh(new THREE.BoxGeometry(1.17, 0.2, 3.32), new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.35 })); str.position.y = 0.56;
+          var win = new THREE.Mesh(new THREE.BoxGeometry(1.17, 0.45, 2.95), gm); win.position.y = 1.02;
+          var h1 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 0.06), hm); h1.position.set(0, 0.46, 1.66);
+          var t1 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 0.06), tm); t1.position.set(0, 0.48, -1.66);
+          g.add(bdy, str, win, h1, t1);
+        } else if (kind === "scooter") {
+          var ch = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.38, 1.05), bm); ch.position.y = 0.42;
+          var rd = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.34, 4, 8), new THREE.MeshStandardMaterial({ color: 0x0b7a4b, roughness: 0.5 })); rd.position.set(0, 0.82, -0.05);
+          var hl2 = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10), new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.25 })); hl2.position.set(0, 1.12, -0.02);
+          var h2 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.06), hm); h2.position.set(0, 0.56, 0.54);
+          var t2 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.06), tm); t2.position.set(0, 0.52, -0.54);
+          g.add(ch, rd, hl2, h2, t2);
+        } else {
+          var lw = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.4, 2.05), bm); lw.position.y = 0.36;
+          var cb = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.34, 1.1), gm); cb.position.set(0, 0.71, -0.08);
+          var h3 = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.09, 0.05), hm); h3.position.set(0, 0.38, 1.03);
+          var t3 = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.09, 0.05), tm); t3.position.set(0, 0.4, -1.03);
+          g.add(lw, cb, h3, t3);
+        }
+        scene.add(g);
+        return g;
+      }
+      var crossTraffic = [
+        { m: buildCityVeh("bus", 0xe2e8f0), z: -21.2, dir: 1, x: -26, spd: 6.2 },
+        { m: buildCityVeh("car", 0xf59e0b), z: -21.2, dir: 1, x: -8, spd: 7.4 },
+        { m: buildCityVeh("scooter", 0x10b981), z: -21.2, dir: 1, x: 14, spd: 8.6 },
+        { m: buildCityVeh("car", 0x38bdf8), z: -21.2, dir: 1, x: 30, spd: 6.8 },
+        { m: buildCityVeh("bus", 0x0b7a4b), z: -23.8, dir: -1, x: 24, spd: 5.9 },
+        { m: buildCityVeh("car", 0xef4444), z: -23.8, dir: -1, x: 6, spd: 7.8 },
+        { m: buildCityVeh("scooter", 0xfbbf24), z: -23.8, dir: -1, x: -12, spd: 8.9 },
+        { m: buildCityVeh("car", 0xf8fafc), z: -23.8, dir: -1, x: -32, spd: 7.1 }
+      ];
+      crossTraffic.forEach(function (v) { v.m.rotation.y = v.dir > 0 ? Math.PI / 2 : -Math.PI / 2; v.m.position.set(v.x, 0.02, v.z); });
+      var sideTraffic = [
+        { m: buildCityVeh("car", 0xe2e8f0), off: -7.4, dir: -1, z: 10, spd: 8.4 },
+        { m: buildCityVeh("scooter", 0x10b981), off: -7.4, dir: -1, z: -28, spd: 9.6 },
+        { m: buildCityVeh("car", 0xfbbf24), off: 7.4, dir: 1, z: -18, spd: 8.2 },
+        { m: buildCityVeh("bus", 0x0b7a4b), off: 7.4, dir: 1, z: -48, spd: 6.4 }
+      ];
 
       /* Lentera Bola Halus & Bintang Langit */
       var lCount = 52;
@@ -654,9 +740,11 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         hemi.groundColor.setHex(0x162234).lerp(new THREE.Color(0xcabaa0), tLerp);
         hemi.intensity = THREE.MathUtils.lerp(0.92, 1.05, tLerp);
         key.intensity = THREE.MathUtils.lerp(1.4, 2.15, tLerp);
-        terrainMat.color.setHex(0x132032).lerp(new THREE.Color(0xcfd6c4), tLerp);
-        foliageMat.color.setHex(0x104736).lerp(new THREE.Color(0x1e6b43), tLerp);
-        starMat.opacity = THREE.MathUtils.lerp(0.78, 0.0, tLerp);
+        terrainMat.color.setHex(0x141d2b).lerp(new THREE.Color(0xc8d2de), tLerp);
+        bldgMat.color.setHex(0x4b5c78).lerp(new THREE.Color(0xd5dfec), tLerp);
+        bldgMat.emissiveIntensity = THREE.MathUtils.lerp(1.15, 0.15, tLerp);
+        bulbMat.emissiveIntensity = THREE.MathUtils.lerp(2.4, 0.35, tLerp);
+        starMat.opacity = THREE.MathUtils.lerp(0.62, 0.0, tLerp);
         horizonMat.opacity = THREE.MathUtils.lerp(0.36, 0.55, tLerp);
         beamMat.opacity = THREE.MathUtils.lerp(0.11, 0.045, tLerp) + donateBoost * 0.12;
         beacon.intensity = THREE.MathUtils.lerp(15, 7.5, tLerp) + donateBoost * 16;
@@ -697,6 +785,19 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           kd.lArm.rotation.x = ss * 0.9; kd.rArm.rotation.x = -ss * 0.9;
           kd.lLeg.hip.rotation.x = -ss * 0.92; kd.rLeg.hip.rotation.x = ss * 0.92;
           kd.lLeg.knee.rotation.x = Math.max(0, ss) * 1.15; kd.rLeg.knee.rotation.x = Math.max(0, -ss) * 1.15;
+        }
+
+        for (var cvi = 0; cvi < crossTraffic.length; cvi++) {
+          var cv = crossTraffic[cvi]; cv.x += cv.dir * cv.spd * dt * mRate;
+          if (cv.x > 48) cv.x = -48; if (cv.x < -48) cv.x = 48;
+          cv.m.position.x = cv.x;
+        }
+        for (var svi = 0; svi < sideTraffic.length; svi++) {
+          var sv = sideTraffic[svi]; sv.z += sv.dir * sv.spd * dt * mRate;
+          if (sv.z > 32) sv.z = -62; if (sv.z < -62) sv.z = 32;
+          var sx = roadX(sv.z) + sv.off, nx = roadX(sv.z + sv.dir * 0.6) + sv.off;
+          sv.m.position.set(sx, 0.015, sv.z);
+          sv.m.rotation.y = Math.atan2(nx - sx, sv.dir * 0.6);
         }
 
         var activeL = activeLite ? 20 : lCount;
@@ -748,7 +849,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           if (o.geometry) o.geometry.dispose();
           if (o.material) { if (Array.isArray(o.material)) o.material.forEach(function (m) { m.dispose(); }); else o.material.dispose(); }
         });
-        envRT.dispose(); aspMap.dispose(); aspRough.dispose(); sparkTex.dispose(); logoTex.dispose(); renderer.dispose();
+        envRT.dispose(); aspMap.dispose(); aspRough.dispose(); sparkTex.dispose(); logoTex.dispose(); winMap.dispose(); winEmMap.dispose(); renderer.dispose();
         if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement);
       };
     }).catch(function () {
