@@ -1,8 +1,10 @@
-/* YASSA GOPAY – Intro login "Rumah yang Hangat".
-   Malam yang tenang, sebuah rumah dengan jendela yang menyala satu per satu (simbol rumah/pelukan bagi anak-anak).
-   - Pintu "Donasi" -> menampilkan link Kitabisa (hati-hati kecil naik dari rumah)
-   - Pintu "Login" -> pintu rumah terbuka, cahaya hangat memenuhi layar, lalu menu login yang sudah ada muncul
-   - Saat tombol Masuk ditekan -> layar mengabur + rumah mungil dengan jendela menyala & hati berdenyut ("Sedang masuk...")
+/* YASSA GOPAY – Intro login "Rumah Hangat & Lentera Harapan".
+   Malam yang tenang dengan bulan sabit dan bintang; sebuah rumah dengan jendela yang menyala satu per satu,
+   sementara lentera-lentera harapan (berhias hati) terbang pelan ke langit.
+   - Pilihan Donasi & Login berupa dua lentera besar yang melayang; lentera yang disentuh terbang ke langit
+   - Lentera "Donasi" -> menampilkan link Kitabisa (sekawanan lentera melambung dari atap rumah)
+   - Lentera "Login" -> pintu rumah terbuka, cahaya hangat memenuhi layar, lalu menu login yang sudah ada muncul
+   - Saat tombol Masuk ditekan -> layar mengabur + rumah mungil dengan jendela menyala & satu lentera berhati yang melayang ("Sedang masuk...")
    Matikan: tambahkan ?intro=0 di URL.  Tidak mengubah isi atau cara kerja login.
    (Nama file sengaja tetap login-motor.js supaya index.html tidak perlu diubah.) */
 (function () {
@@ -74,27 +76,45 @@
 .ys-up svg{width:100%;height:100%;display:block}
 #ysOverlay.lit .ys-up{animation:ysUp 4.2s ease-in infinite}
 @keyframes ysUp{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,10px),-86px) scale(1.15)}}
-.ys-fx{position:absolute;left:50%;top:58%;width:18px;height:18px;margin:-9px 0 0 -9px;opacity:0;pointer-events:none}
-.ys-fx svg{width:100%;height:100%;display:block}
-#ysOverlay.give .ys-fx{animation:ysBurst 1.6s ease-out forwards}
-@keyframes ysBurst{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1.2)}}
+.ys-fx{position:absolute;left:50%;top:40%;width:26px;height:34px;margin:-17px 0 0 -13px;opacity:0;pointer-events:none}
+.ys-fx svg{width:100%;height:100%;display:block;overflow:visible}
+#ysOverlay.give .ys-fx{animation:ysBurst 2.6s ease-out forwards}
+@keyframes ysBurst{0%{opacity:0;transform:translate(0,0) scale(.3)}18%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1.35)}}
+.ys-lan{position:absolute;left:var(--x);bottom:var(--y,30%);width:calc(var(--s,28px));height:calc(var(--s,28px)*1.3);margin-left:calc(var(--s,28px)*-.5);opacity:0;pointer-events:none}
+.ys-lan svg{display:block;width:100%;height:100%;overflow:visible}
+.ys-lan::before{content:'';position:absolute;left:-60%;top:-30%;width:220%;height:180%;border-radius:50%;background:radial-gradient(circle,rgba(255,190,70,.38),rgba(255,190,70,0) 65%)}
+#ysOverlay.light .ys-lan::before{background:radial-gradient(circle,rgba(255,170,40,.28),rgba(255,170,40,0) 65%)}
+#ysOverlay.lit .ys-lan{animation:ysFloat var(--t,15s) linear infinite;animation-delay:var(--d,0s)}
+@keyframes ysFloat{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translate(var(--sx,16px),-72vh)}}
+.ys-flame{animation:ysFlame 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes ysFlame{0%,100%{transform:scale(1,1);opacity:.95}50%{transform:scale(.85,1.2);opacity:1}}
 #ysOverlay.donasi .ys-scene{transform:translateY(-4vh) scale(.9)}
 .ys-bloom{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 58%,rgba(255,232,150,.98) 0%,rgba(255,210,90,.75) 38%,rgba(255,194,14,0) 78%);transition:opacity .9s .4s}
 #ysOverlay.open .ys-bloom{opacity:1}
 .ys-bottom{width:100%;transition:opacity .4s,transform .45s}
 .ys-prompt{margin:0 0 10px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ys-prompt);opacity:0;transition:opacity .4s}
-.ys-choices{display:flex;gap:12px;visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.ys-choices{display:flex;justify-content:center;align-items:flex-start;gap:24px;visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
 #ysOverlay.choose .ys-choices{visibility:visible;opacity:1;transform:none}
 #ysOverlay.choose .ys-prompt{opacity:1}
-#ysOverlay.open .ys-bottom,#ysOverlay.open .ys-brand,#ysOverlay.open .ys-skip{opacity:0;pointer-events:none}
+#ysOverlay.open .ys-brand,#ysOverlay.open .ys-skip{opacity:0;pointer-events:none}
 #ysOverlay.donasi .ys-bottom{opacity:0;visibility:hidden}
-.ys-opt{flex:1;display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:18px;border:2px solid rgba(255,255,255,.8);font:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}
-.ys-opt:active{transform:scale(.97)}
-.ys-opt svg{width:30px;height:30px;flex-shrink:0}
-.ys-opt span{display:block;min-width:0}
-.ys-opt b{display:block;font-size:15px;font-weight:800;line-height:1.1}
-.ys-opt small{display:block;margin-top:3px;font-size:11px;font-weight:600;opacity:.8;line-height:1.2}
-.ys-opt.donasi{background:#FFC20E;color:#1F2328}.ys-opt.login{background:#0B7A4B;color:#fff}
+.ys-lb{position:relative;flex:none;width:min(122px,31vw);padding:0;background:none;border:none;font:inherit;color:inherit;cursor:pointer;text-align:center;animation:ysBob 3.6s ease-in-out infinite;transition:transform .7s,opacity .6s;-webkit-tap-highlight-color:transparent}
+.ys-lb.login{animation-delay:-1.8s}
+@keyframes ysBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.ys-lb:active{filter:brightness(1.12)}
+.ys-lb-body{position:relative;display:block}
+.ys-lb-body::before{content:'';position:absolute;left:-32%;top:-20%;width:164%;height:150%;border-radius:50%;background:radial-gradient(circle,rgba(255,190,70,.42),rgba(255,190,70,0) 65%);pointer-events:none}
+#ysOverlay.light .ys-lb-body::before{background:radial-gradient(circle,rgba(255,170,40,.3),rgba(255,170,40,0) 65%)}
+.ys-lb-body>svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
+.ys-lb-in{position:absolute;left:18%;right:18%;top:23%;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ys-lb-in svg{width:27px;height:27px;display:block}
+.ys-lb-in b{font-size:15px;font-weight:800;line-height:1.1}
+.ys-lb.donasi .ys-lb-in b{color:#4a2300}.ys-lb.login .ys-lb-in b{color:#fff}
+.ys-lb small{display:block;margin-top:4px;font-size:11px;font-weight:700;color:var(--ys-sub);line-height:1.2}
+#ysOverlay.pick .ys-prompt{opacity:0}
+#ysOverlay.pick .ys-choices{visibility:visible;opacity:1;transform:none}
+#ysOverlay.pick .ys-lb:not(.sel){opacity:0;transform:scale(.85);animation:none}
+#ysOverlay.pick .ys-lb.sel{animation:none;transform:translateY(-60vh) scale(.5);opacity:0;transition:transform 1.5s cubic-bezier(.4,0,.6,1),opacity 1.1s .4s}
 .ys-sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#161d2b;color:#fff;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -14px 40px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.9,.25,1);z-index:5}
 #ysOverlay.light .ys-sheet{background:#fff;color:#1F2328}
 #ysOverlay.donasi .ys-sheet{transform:none}
@@ -115,13 +135,14 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
 .yt-win{opacity:.14;animation:ytWin 2.6s ease-in-out infinite}
 .yt-win.b{animation-delay:.5s}.yt-win.c{animation-delay:1s}
 @keyframes ytWin{0%,8%{opacity:.14}28%,86%{opacity:1}100%{opacity:.14}}
-.yt-heart{transform-box:fill-box;transform-origin:center;animation:ytHeart 1.2s ease-in-out infinite}
-@keyframes ytHeart{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.18)}}
+.yt-lan{animation:ytLan 3.2s ease-in-out infinite}
+@keyframes ytLan{0%{transform:translateY(14px);opacity:0}20%{opacity:1}78%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
 .yt-star{animation:ysTw 2.4s ease-in-out infinite}.yt-star.b{animation-delay:.8s}
 #ysTruckText{font-size:14px;font-weight:700;letter-spacing:.02em;text-align:center;padding:0 24px}
-.lite-mode .ys-stars i,.lite-mode .ys-up{animation:none}
-.lite-mode .ys-up{display:none}
-@media (prefers-reduced-motion:reduce){.ys-stars i,.ys-up,.yt-win,.yt-heart,.yt-star{animation:none!important}.yt-win{opacity:1}#ysOverlay *{transition-duration:.01s!important;transition-delay:0s!important}}
+.lite-mode .ys-stars i,.lite-mode .ys-up,.lite-mode .ys-flame,.lite-mode .ys-lb{animation:none}
+.lite-mode .ys-up,.lite-mode .ys-lan.x{display:none}
+.lite-mode .ys-lan::before{display:none}
+@media (prefers-reduced-motion:reduce){.ys-stars i,.ys-up,.ys-flame,.ys-lb,.yt-win,.yt-lan,.yt-star{animation:none!important}.ys-lan{opacity:.85}.yt-win{opacity:1}#ysOverlay *{transition-duration:.01s!important;transition-delay:0s!important}}
 `;
   document.head.appendChild(css);
 
@@ -130,10 +151,26 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
   var HEART_BTN = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54 12 34a11 11 0 0 1 20-12 11 11 0 0 1 20 12Z" fill="#EF4444" stroke="#1F2328" stroke-width="3" stroke-linejoin="round"/></svg>';
   var DOOR_BTN = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 56V28a16 16 0 0 1 32 0v28Z" fill="#FFC20E" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="41" cy="40" r="2.8" fill="#0B7A4B"/></svg>';
 
+var LANTERN_SVG = '<svg viewBox="0 0 40 52" aria-hidden="true">' +
+    '<path d="M8 10Q20-3 32 10L28 37H12Z" fill="#FF9F1C" stroke="#C2570C" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '<path d="M14 12Q20 5 26 12L24 35H16Z" fill="#FFD35A" opacity=".55"/>' +
+    '<path d="M20 31 13 23a4.2 4.2 0 0 1 7-4.6 4.2 4.2 0 0 1 7 4.6Z" fill="#fff" opacity=".92"/>' +
+    '<rect x="11" y="37" width="18" height="3.5" rx="1.5" fill="#8a4b0f"/>' +
+    '<ellipse class="ys-flame" cx="20" cy="45" rx="3.6" ry="5.5" fill="#FFE08A"/></svg>';
+
+  function lbSvg(id, c1, c2, rim) {
+    return '<svg viewBox="0 0 100 128" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
+      '<path d="M18 28Q50-8 82 28L72 94H28Z" fill="url(#' + id + ')" stroke="rgba(0,0,0,.28)" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M38 14 40 94M62 14 60 94" stroke="rgba(60,25,0,.22)" stroke-width="1.6" fill="none"/>' +
+      '<path d="M32 30Q50 12 68 30L62 90H38Z" fill="#FFE9A8" opacity=".22"/>' +
+      '<rect x="26" y="94" width="48" height="8" rx="3" fill="' + rim + '"/>' +
+      '<ellipse class="ys-flame" cx="50" cy="112" rx="9" ry="13" fill="#FFE08A"/><ellipse class="ys-flame" cx="50" cy="114" rx="4.5" ry="7" fill="#fff" opacity=".85"/></svg>';
+  }
   var HOUSE_SVG = '<svg viewBox="0 0 320 260" aria-hidden="true">' +
     '<defs><radialGradient id="ysGlowG"><stop offset="0" stop-color="#FFD35A" stop-opacity=".85"/><stop offset="1" stop-color="#FFD35A" stop-opacity="0"/></radialGradient></defs>' +
     '<g class="ys-sun"><circle cx="262" cy="44" r="30" fill="#FFC20E" opacity=".25"/><circle cx="262" cy="44" r="16" fill="#FFC20E"/></g>' +
     '<path class="ys-moon" d="M270 20a20 20 0 1 0 14 34 16 16 0 0 1-14-34z" fill="#FFE9A8"/>' +
+    '<polygon class="ys-moon" points="243.0,25.5 245.0,31.2 251.1,31.4 246.2,35.1 248.0,40.9 243.0,37.4 238.0,40.9 239.8,35.1 234.9,31.4 241.0,31.2" fill="#FFE9A8"/>' +
     '<ellipse class="ys-hill" cx="160" cy="262" rx="640" ry="66"/>' +
     '<path class="ys-pathway" d="M146 224H174L214 260H106Z"/>' +
     '<rect class="ys-trunk" x="36" y="198" width="6" height="30"/><circle class="ys-leaf" cx="39" cy="190" r="21"/>' +
@@ -163,7 +200,7 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
     '<rect class="yt-win a" x="44" y="70" width="20" height="18" rx="2" fill="#FFC20E"/>' +
     '<rect class="yt-win c" x="86" y="70" width="20" height="18" rx="2" fill="#FFC20E"/>' +
     '<path class="yt-win b" d="M68 106V92a7 7 0 0 1 14 0V106Z" fill="#FFD35A"/>' +
-    '<g transform="translate(66.5 -2) scale(.28)"><path class="yt-heart" d="M32 56 9 33a13 13 0 0 1 23-15 13 13 0 0 1 23 15Z" fill="#EF4444" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g>' +
+    '<g transform="translate(62 -16) scale(.62)"><g class="yt-lan">' + LANTERN_SVG.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + '</g></g>' +
     '</svg>';
 
   /* ---------- Bintang & hati (dibuat sekali) ---------- */
@@ -182,8 +219,17 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
       '<span class="ys-up" style="--dx:14px;animation-delay:2.8s">' + HEART_SM + '</span>';
   }
   function burstHTML() {
-    var d = [[-120, -150], [-70, -190], [-20, -170], [30, -200], [80, -165], [125, -140], [-95, -95], [100, -100]], out = "", i;
-    for (i = 0; i < d.length; i++) out += '<span class="ys-fx" style="--bx:' + d[i][0] + 'px;--by:' + d[i][1] + 'px;animation-delay:' + (i * 0.07).toFixed(2) + 's">' + HEART_SM + '</span>';
+    var d = [[-125, -190], [-70, -250], [-20, -215], [35, -270], [85, -225], [130, -185]], out = "", i;
+    for (i = 0; i < d.length; i++) out += '<span class="ys-fx" style="--bx:' + d[i][0] + 'px;--by:' + d[i][1] + 'px;animation-delay:' + (i * 0.1).toFixed(2) + 's">' + LANTERN_SVG + '</span>';
+    return out;
+  }
+  function lanternsHTML() {
+    /* x(%), ukuran(px), durasi(s), delay(s), geser-x(px), tinggi-awal(%) */
+    var L = [[14, 22, 16, 0.2, 14, 34], [30, 30, 13, 2.6, -18, 30], [47, 20, 18, 5.2, 10, 38], [63, 26, 15, 1.4, -12, 28],
+             [80, 32, 12, 3.8, 20, 32], [90, 20, 17, 7.0, -14, 36], [6, 26, 14, 9.0, 16, 30]], n = (reduce || isLite()) ? 4 : L.length, out = "", i;
+    for (i = 0; i < n; i++) {
+      out += '<span class="ys-lan' + (i > 3 ? ' x' : '') + '" style="--x:' + L[i][0] + '%;--s:' + L[i][1] + 'px;--t:' + L[i][2] + 's;--d:' + L[i][3] + 's;--sx:' + L[i][4] + 'px;--y:' + L[i][5] + '%">' + LANTERN_SVG + '</span>';
+    }
     return out;
   }
 
@@ -195,19 +241,21 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
     var sk = overlay.querySelector(".ys-skip"); if (sk) { sk.style.opacity = 0; sk.style.pointerEvents = "none"; }
   }
 
-  function masukLogin() {
+  function masukLogin(btn) {
     if (!overlay || (mode !== "choose" && mode !== "donasi")) return;
     mode = "busy";
+    if (btn && btn.classList && btn.classList.contains("ys-lb")) btn.classList.add("sel");
     overlay.classList.remove("choose", "donasi", "give");
-    overlay.classList.add("open");
+    overlay.classList.add("pick", "open");
     later(keLogin, reduce ? 50 : 1500);
   }
 
-  function pilihDonasi() {
+  function pilihDonasi(btn) {
     if (!overlay || mode !== "choose") return;
     mode = "busy";
+    if (btn && btn.classList) btn.classList.add("sel");
     overlay.classList.remove("choose");
-    overlay.classList.add("give");
+    overlay.classList.add("pick", "give");
     later(function () { if (overlay) { overlay.classList.add("donasi"); mode = "donasi"; } }, reduce ? 50 : 700);
   }
 
@@ -228,7 +276,9 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
 
   function kembaliKePersimpangan() {
     if (!overlay || mode !== "donasi") return;
-    overlay.classList.remove("donasi", "give");
+    overlay.classList.remove("donasi", "give", "pick");
+    var sl = overlay.querySelectorAll(".ys-lb.sel");
+    for (var i = 0; i < sl.length; i++) sl[i].classList.remove("sel");
     mode = "choose";
     overlay.classList.add("choose");
   }
@@ -251,15 +301,15 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
       var teks = KITABISA_URL.replace(/^https?:\/\//i, "").replace(/\/$/, "");
       var HREF = KITABISA_URL.replace(/&/g, "&amp;");
       overlay.innerHTML =
-        '<div class="ys-stars">' + starsHTML() + '</div>' +
+        '<div class="ys-stars">' + starsHTML() + '</div>' + lanternsHTML() +
         '<button type="button" class="ys-skip">Lewati &rsaquo;</button>' +
         '<div class="ys-wrap">' +
           '<div class="ys-brand"><b>YAS<i>SA</i> GOPAY</b><span>Yayasan Salam Satu Aspal</span><em>Setiap anak berhak punya rumah yang hangat</em></div>' +
           '<div class="ys-scene">' + HOUSE_SVG + upHeartsHTML() + burstHTML() + '</div>' +
-          '<div class="ys-bottom"><div class="ys-prompt">Pilih pintumu</div>' +
+          '<div class="ys-bottom"><div class="ys-prompt">Pilih lenteramu</div>' +
             '<div class="ys-choices">' +
-              '<button type="button" class="ys-opt donasi" data-ys="donasi" aria-label="Mulai Donasi (Kitabisa)">' + HEART_BTN + '<span><b>Donasi</b><small>untuk anak yatim</small></span></button>' +
-              '<button type="button" class="ys-opt login" data-ys="login" aria-label="Langsung Login">' + DOOR_BTN + '<span><b>Login</b><small>pengurus YASSA</small></span></button>' +
+              '<button type="button" class="ys-lb donasi" data-ys="donasi" aria-label="Mulai Donasi (Kitabisa)"><span class="ys-lb-body">' + lbSvg("ysLbD", "#FF8A1F", "#FFD35A", "#8a4b0f") + '<span class="ys-lb-in">' + HEART_BTN + '<b>Donasi</b></span></span><small>untuk anak yatim</small></button>' +
+              '<button type="button" class="ys-lb login" data-ys="login" aria-label="Langsung Login"><span class="ys-lb-body">' + lbSvg("ysLbL", "#0B7A4B", "#4ADE80", "#064e3b") + '<span class="ys-lb-in">' + DOOR_BTN + '<b>Login</b></span></span><small>pengurus YASSA</small></button>' +
             '</div></div>' +
         '</div>' +
         '<div class="ys-bloom"></div>' +
@@ -275,8 +325,8 @@ html[data-theme=light] #ysTruck{background:rgba(255,255,255,.62);color:#1F2328}
         if (!t) return;
         if (t.classList.contains("ys-skip")) { enterChoose(); return; }
         var k = t.getAttribute("data-ys");
-        if (k === "donasi") pilihDonasi();
-        else if (k === "login" || k === "keLogin") masukLogin();
+        if (k === "donasi") pilihDonasi(t);
+        else if (k === "login" || k === "keLogin") masukLogin(t);
         else if (k === "salin") salin(t);
         else if (k === "kembali") kembaliKePersimpangan();
       });
