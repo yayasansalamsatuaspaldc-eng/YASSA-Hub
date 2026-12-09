@@ -561,8 +561,77 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       hl.rotation.x = Math.PI / 2; hl.position.set(0, 0.85, 0.74); moto.add(hl);
       var cBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.44), boxAmber); cBox.position.set(0, 0.94, -0.72); cBox.castShadow = true; moto.add(cBox);
       var cLid = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 0.47), greenBody); cLid.position.set(0, 1.14, -0.72); moto.add(cLid);
-      moto.position.set(monX - 2.35, 0.03, 2.35); moto.rotation.y = Math.PI * 0.76;
+      moto.position.set(monX - 3.35, 0.03, 2.25); moto.rotation.y = Math.PI * 0.72;
       scene.add(moto);
+
+      /* 4 Bangku Plaza: Kanan, Kiri, Atas Lingkaran & Pasangan Duduk di Samping Kanan Motor */
+      var bIronMat = new THREE.MeshStandardMaterial({ color: 0x1e2633, roughness: 0.45, metalness: 0.72 });
+      var bWoodMat = new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.66, metalness: 0.06 });
+      var bColMat = new THREE.MeshStandardMaterial({ color: 0xffc20e, roughness: 0.42 });
+      var bShoeMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.65 });
+      function addBenchAdult(dx, y, dz, opts) {
+        var isCouple = !!opts.partner;
+        var legSpan = isCouple ? 0.74 : 0.62, slatW = isCouple ? 1.66 : 1.42;
+        var bG = new THREE.Group();
+        [-legSpan, legSpan].forEach(function (sx) {
+          var fl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.42, 0.06), bIronMat); fl.position.set(sx, 0.21, 0.2); fl.castShadow = true; bG.add(fl);
+          var bl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.88, 0.06), bIronMat); bl.position.set(sx, 0.44, -0.22); bl.rotation.x = -0.1; bl.castShadow = true; bG.add(bl);
+          var sr = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.48), bIronMat); sr.position.set(sx, 0.39, 0); bG.add(sr);
+          var ar = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.045, 0.44), bWoodMat); ar.position.set(sx, 0.62, 0); ar.castShadow = true; bG.add(ar);
+          var as = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.22, 0.045), bIronMat); as.position.set(sx, 0.5, 0.16); bG.add(as);
+        });
+        [-0.13, 0.01, 0.15].forEach(function (sz) {
+          var sl = new THREE.Mesh(new THREE.BoxGeometry(slatW, 0.045, 0.11), bWoodMat); sl.position.set(0, 0.425, sz); sl.castShadow = true; sl.receiveShadow = true; bG.add(sl);
+        });
+        [[0.64, -0.23], [0.82, -0.25]].forEach(function (bs) {
+          var bsl = new THREE.Mesh(new THREE.BoxGeometry(slatW, 0.12, 0.045), bWoodMat); bsl.position.set(0, bs[0], bs[1]); bsl.rotation.x = -0.1; bsl.castShadow = true; bG.add(bsl);
+        });
+        function buildPerson(pCfg) {
+          var adG = new THREE.Group(); adG.position.set(pCfg.sx || -0.12, 0, 0); bG.add(adG);
+          var adPant = new THREE.MeshStandardMaterial({ color: pCfg.pants, roughness: 0.78, metalness: 0.04 });
+          var adSkin = new THREE.MeshStandardMaterial({ color: pCfg.skin, roughness: 0.6, metalness: 0.02 });
+          var adJacket = new THREE.MeshPhysicalMaterial({ color: pCfg.jacket, roughness: 0.48, metalness: 0.12, clearcoat: 0.25 });
+          var adHips = new THREE.Mesh(new THREE.CapsuleGeometry(0.145, 0.12, 6, 12), adPant); adHips.rotation.z = Math.PI / 2; adHips.position.set(0, 0.49, -0.02); adHips.castShadow = true; adG.add(adHips);
+          [-0.1, 0.1].forEach(function (ls) {
+            var th = new THREE.Mesh(new THREE.CapsuleGeometry(0.068, 0.26, 6, 10), adPant); th.rotation.x = Math.PI / 2; th.position.set(ls, 0.49, 0.16); th.castShadow = true; adG.add(th);
+            var sh = new THREE.Mesh(new THREE.CapsuleGeometry(0.056, 0.28, 6, 10), adPant); sh.position.set(ls, 0.24, 0.34); sh.castShadow = true; adG.add(sh);
+            var so = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.065, 0.18), bShoeMat); so.position.set(ls, 0.033, 0.38); so.castShadow = true; adG.add(so);
+          });
+          var adTorso = new THREE.Group(); adTorso.position.set(0, 0.52, -0.02); adTorso.rotation.x = 0.08; adG.add(adTorso);
+          var adChest = new THREE.Mesh(new THREE.CapsuleGeometry(0.155, 0.27, 6, 14), adJacket); adChest.position.set(0, 0.22, 0); adChest.castShadow = true; adTorso.add(adChest);
+          var adCol = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.026, 8, 20), bColMat); adCol.rotation.x = Math.PI / 2; adCol.position.set(0, 0.41, 0.01); adTorso.add(adCol);
+          [-1, 1].forEach(function (sd) {
+            var ua = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.2, 4, 8), adJacket); ua.position.set(sd * 0.2, 0.24, 0.06); ua.rotation.x = 0.48; ua.rotation.z = sd * 0.1; ua.castShadow = true; adTorso.add(ua);
+            var fa = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.19, 4, 8), adJacket); fa.position.set(sd * 0.16, 0.07, 0.21); fa.rotation.x = 1.05; fa.rotation.z = -sd * 0.12; fa.castShadow = true; adTorso.add(fa);
+            var hn = new THREE.Mesh(new THREE.SphereGeometry(0.046, 10, 10), adSkin); hn.position.set(sd * 0.12, 0, 0.32); adTorso.add(hn);
+          });
+          var adHeadG = new THREE.Group(); adHeadG.position.set(0, 0.54, 0.02); adHeadG.rotation.x = -0.22; adTorso.add(adHeadG);
+          var adHd = new THREE.Mesh(new THREE.SphereGeometry(0.138, 16, 14), adSkin); adHd.castShadow = true; adHeadG.add(adHd);
+          var adHrMat = new THREE.MeshStandardMaterial({ color: pCfg.hair, roughness: pCfg.hijab ? 0.56 : 0.78 });
+          if (pCfg.hijab) {
+            var hj = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.78), adHrMat); hj.rotation.x = -0.35; hj.position.set(0, 0.005, -0.012); hj.castShadow = true; adHeadG.add(hj);
+            var dr = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.175, 0.19, 14), adHrMat); dr.position.set(0, -0.11, -0.015); adHeadG.add(dr);
+          } else {
+            var adHr = new THREE.Mesh(new THREE.SphereGeometry(0.144, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), adHrMat); adHr.rotation.x = -0.25; adHr.position.y = 0.01; adHeadG.add(adHr);
+          }
+          return { torso: adTorso, head: adHeadG };
+        }
+        var adults = [buildPerson(opts)];
+        if (opts.partner) adults.push(buildPerson(opts.partner));
+        bG.position.set(monX + dx, y, monZ + dz);
+        bG.rotation.y = Math.atan2(-dx, -dz);
+        scene.add(bG);
+        return { adults: adults, phase: opts.phase };
+      }
+      var benches = [
+        addBenchAdult(4.85, 0.22, 2.1, { jacket: 0x0b7a4b, pants: 0x1e293b, skin: 0xd99b72, hair: 0x18181b, sx: -0.14, phase: 0 }),
+        addBenchAdult(-4.95, 0.22, -1.65, { jacket: 0x1e3a5f, pants: 0x334155, skin: 0xe2ad84, hair: 0x27201c, sx: 0.14, phase: 1.4 }),
+        addBenchAdult(-1.25, 0.22, -5.06, { jacket: 0xb45309, pants: 0x1f2937, skin: 0xc98a63, hair: 0x171717, sx: -0.1, phase: 2.7 }),
+        addBenchAdult(-2.05, 0.02, 6.2, {
+          jacket: 0x0f766e, pants: 0x1e293b, skin: 0xd99b72, hair: 0x1f1916, sx: -0.32, phase: 4.1,
+          partner: { jacket: 0x9f1239, pants: 0x1f2937, skin: 0xe2ad84, hair: 0xf59e0b, sx: 0.32, hijab: true }
+        })
+      ];
 
       /* Anak-anak Berlari Menuju Logo YASSA */
       function plazaGroundY(x, z) {
@@ -760,6 +829,15 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         } else {
           logoMedallion.rotation.y = Math.sin(animT * 0.85) * 0.22;
           logoMedallion.position.y = 2.02 + Math.sin(animT * 1.4 - 0.6) * 0.08;
+        }
+        for (var bi = 0; bi < benches.length; bi++) {
+          var bn = benches[bi];
+          for (var ai = 0; ai < bn.adults.length; ai++) {
+            var ap = bn.adults[ai], ph = bn.phase + ai * 0.85;
+            ap.torso.rotation.x = 0.08 + Math.sin(animT * 1.45 + ph) * 0.015;
+            ap.head.rotation.y = Math.sin(animT * 0.8 + ph) * 0.045;
+            ap.head.rotation.x = -0.22 + Math.sin(animT * 1.35 + ph - 0.5) * 0.02;
+          }
         }
 
         for (var ki = 0; ki < kids.length; ki++) {

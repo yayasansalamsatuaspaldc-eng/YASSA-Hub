@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v14.7"; // v14.7 (zoom fokus tepat ke logo YASSA saat tekan Masuk Pengurus)
+const CACHE_NAME = "yassa-GOPAY-shell-v15.0"; // v15.0 (bangku di samping kanan motor lebih terlihat dengan pasangan duduk menatap logo YASSA)
 const SHELL_FILES = [
   "./",
   "./index.html",
