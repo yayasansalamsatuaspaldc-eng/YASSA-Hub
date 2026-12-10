@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v15.5"; // v15.5 (tombol Donasi Anak Yatim & Masuk Pengurus sejajar menyamping)
+const CACHE_NAME = "yassa-GOPAY-shell-v15.6"; // v15.6 (kecepatan penuh di mode lite HP + kontrol orbit sentuh 3D 360 derajat kiri-kanan-atas-bawah)
 const SHELL_FILES = [
   "./",
   "./index.html",

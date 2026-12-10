@@ -28,7 +28,7 @@
     if (!overlay) return;
     if (isLight()) overlay.classList.add("light");
     else overlay.classList.remove("light");
-    if (overlay.__syncTheme) overlay.__syncTheme(isLight() ? "light" : "dark", isLite() || reduce);
+    if (overlay.__syncTheme) overlay.__syncTheme(isLight() ? "light" : "dark", isLite());
   }
 
   /* ---------- CSS (Tanpa backdrop-filter di atas kanvas WebGL aktif) ---------- */
@@ -52,7 +52,7 @@
   --ys-row-hover:rgba(255,255,255,.11);
   --ys-skip-bg:rgba(13,21,36,.92);
   --ys-skip-bd:rgba(255,255,255,.2);
-  position:fixed;inset:0;z-index:9000;overflow-y:auto;overflow-x:hidden;
+  position:fixed;inset:0;z-index:9000;overflow:hidden;touch-action:none;
   color:var(--ys-ink);
   font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
   background:var(--ys-bg);
@@ -73,8 +73,9 @@
   --ys-skip-bd:rgba(17,25,34,.16);
 }
 #ysOverlay.out{opacity:0;pointer-events:none}
-#ys3dHost{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
-#ys3dHost canvas{display:block;width:100%;height:100%}
+#ys3dHost{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;cursor:grab}
+#ys3dHost:active{cursor:grabbing}
+#ys3dHost canvas{display:block;width:100%;height:100%;touch-action:none}
 
 .ys-scrim{
   position:fixed;inset:0;pointer-events:none;
@@ -97,13 +98,14 @@
 
 .ys-shell{
   position:relative;z-index:3;min-height:100%;max-width:1152px;margin:0 auto;box-sizing:border-box;
+  pointer-events:none;
   display:flex;flex-direction:column;justify-content:space-between;gap:14px;
   padding:calc(38px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));
   transition:opacity .45s ease,transform .75s cubic-bezier(.16,1,.3,1);
 }
 #ysOverlay.open .ys-shell,#ysOverlay.donasi .ys-shell{opacity:0;transform:scale(1.02);pointer-events:none}
 
-.ys-hero{width:100%;max-width:380px}
+.ys-hero{width:100%;max-width:380px;pointer-events:auto}
 .ys-wordmark{display:flex;align-items:baseline;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
 .ys-wordmark b{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .ys-wordmark b i{font-style:normal;color:var(--ys-accent)}
@@ -153,7 +155,7 @@
 #ysOverlay.brand .ys-wordmark,#ysOverlay.brand .ys-headline,#ysOverlay.brand .ys-progs-wrap{opacity:1;transform:none}
 
 .ys-gateway{
-  width:100%;max-width:440px;align-self:center;box-sizing:border-box;
+  width:100%;max-width:440px;align-self:center;box-sizing:border-box;pointer-events:auto;
   border-radius:18px;padding:8px;background:var(--ys-panel-bg);border:1px solid var(--ys-panel-bd);
   box-shadow:0 24px 60px -15px rgba(0,0,0,.65);
   opacity:0;transform:translateY(22px);
@@ -203,7 +205,7 @@
 .ys-backdrop{position:fixed;inset:0;z-index:4;background:rgba(5,8,17,.58);opacity:0;pointer-events:none;transition:opacity .32s ease}
 #ysOverlay.donasi .ys-backdrop{opacity:1;pointer-events:auto}
 .ys-sheet{
-  position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;
+  position:fixed;left:0;right:0;bottom:0;max-width:480px;max-height:88vh;overflow-y:auto;touch-action:pan-y;margin:0 auto;
   padding:16px 22px calc(26px + env(safe-area-inset-bottom,0px));
   border-radius:24px 24px 0 0;background:#0D1524;color:#F8FAFC;border-top:1px solid rgba(255,255,255,.15);
   box-shadow:0 -20px 56px rgba(0,0,0,.6);transform:translateY(105%);transition:transform .42s cubic-bezier(.16,1,.3,1);z-index:5;
@@ -288,7 +290,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         ctx.quadraticCurveTo(cx + i * w * 0.04, h * 0.62, cx, cy);
         ctx.stroke();
       }
-      if (!isLite() && !reduce) raf = requestAnimationFrame(draw);
+      if (!reduce) raf = requestAnimationFrame(draw);
     }
     resize();
     window.addEventListener("resize", resize);
@@ -299,10 +301,10 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
   /* ---------- Adegan 3D WebGL 1:1 Penuh (Three.js ESM) ---------- */
   function init3DScene(host) {
     var alive = true, cleanup = null;
-    var activeMode = "intro", activeTheme = isLight() ? "light" : "dark", activeLite = isLite() || reduce;
-    var donateBoost = 0;
+    var activeMode = "intro", activeTheme = isLight() ? "light" : "dark", activeLite = isLite();
+    var donateBoost = 0, applyDpr = null;
 
-    overlay.__syncTheme = function (th, lt) { activeTheme = th; activeLite = lt; };
+    overlay.__syncTheme = function (th, lt) { activeTheme = th; activeLite = !!lt; if (applyDpr) applyDpr(); };
     overlay.__setSceneMode = function (m) {
       activeMode = m;
       if (m === "donasi") donateBoost = 1.25;
@@ -324,13 +326,15 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
 
       var w = host.clientWidth || window.innerWidth, h = host.clientHeight || window.innerHeight;
       var asp = w / Math.max(h, 1);
+      applyDpr = function () { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, activeLite ? 1.25 : 2)); };
       renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      applyDpr();
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = activeTheme === "light" ? 1.18 : 1.14;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.domElement.style.touchAction = "none";
       host.appendChild(renderer.domElement);
 
       var scene = new THREE.Scene();
@@ -923,16 +927,69 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       scene.add(new THREE.Points(sGeo, starMat));
 
       var ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+      var ptrMap = {}, ptrCount = 0, isDrag = false, prevPinch = 0;
+      var tYaw = 0, tPitch = 0, tZoom = 1, oYaw = 0, oPitch = 0, oZoom = 1, vYaw = 0, vPitch = 0;
+      function pinchDist() {
+        var ks = Object.keys(ptrMap);
+        if (ks.length < 2) return 0;
+        var a = ptrMap[ks[0]], b = ptrMap[ks[1]];
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      }
+      function onDown(e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (!ptrMap[e.pointerId]) ptrCount++;
+        ptrMap[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (ptrCount === 1) { isDrag = true; vYaw = 0; vPitch = 0; }
+        else if (ptrCount >= 2) { prevPinch = pinchDist(); }
+        try { renderer.domElement.setPointerCapture(e.pointerId); } catch (err) {}
+      }
       function onMove(e) {
         ptr.tx = THREE.MathUtils.clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
         ptr.ty = THREE.MathUtils.clamp(-(e.clientY / window.innerHeight) * 2 + 1, -1, 1);
+        var trk = ptrMap[e.pointerId];
+        if (trk && activeMode === "choose") {
+          if (ptrCount === 1 && isDrag) {
+            var dx = e.clientX - trk.x, dy = e.clientY - trk.y;
+            trk.x = e.clientX; trk.y = e.clientY;
+            var dY = -dx * 0.0085, dP = dy * 0.0065;
+            tYaw += dY;
+            tPitch = THREE.MathUtils.clamp(tPitch + dP, -0.14, 1.05);
+            vYaw = dY; vPitch = dP;
+            return;
+          }
+          trk.x = e.clientX; trk.y = e.clientY;
+          if (ptrCount >= 2) {
+            var cd = pinchDist();
+            if (prevPinch > 4 && cd > 4) tZoom = THREE.MathUtils.clamp(tZoom * (prevPinch / cd), 0.48, 1.85);
+            prevPinch = cd;
+          }
+        }
+      }
+      function onUp(e) {
+        if (ptrMap[e.pointerId]) { delete ptrMap[e.pointerId]; ptrCount = Math.max(0, ptrCount - 1); }
+        if (ptrCount === 0) isDrag = false;
+        else if (ptrCount === 1) prevPinch = 0;
+      }
+      function onWheel(e) {
+        if (activeMode !== "choose") return;
+        e.preventDefault();
+        tZoom = THREE.MathUtils.clamp(tZoom + e.deltaY * 0.001, 0.48, 1.85);
+      }
+      function onDbl() {
+        if (activeMode !== "choose") return;
+        tYaw = 0; tPitch = 0; tZoom = 1; vYaw = 0; vPitch = 0;
       }
       function onResize() {
         var nw = host.clientWidth || window.innerWidth, nh = host.clientHeight || window.innerHeight, na = nw / Math.max(nh, 1);
         camera.aspect = na; camera.fov = THREE.MathUtils.clamp(46 + (1 - Math.min(na, 1)) * 22, 46, 58);
-        camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
+        camera.updateProjectionMatrix(); renderer.setSize(nw, nh); applyDpr();
       }
+      renderer.domElement.addEventListener("pointerdown", onDown);
       window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("pointerup", onUp, { passive: true });
+      window.addEventListener("pointercancel", onUp, { passive: true });
+      renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
+      renderer.domElement.addEventListener("dblclick", onDbl);
       window.addEventListener("resize", onResize);
 
       var camPos = camera.position.clone(), camLook = new THREE.Vector3(monX, 2.0, monZ);
@@ -941,7 +998,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       function tick() {
         if (!alive) return;
         var now = performance.now(), dt = Math.min((now - last) / 1000, 0.08); last = now;
-        var mRate = activeLite ? 0.15 : 1;
+        var mRate = reduce ? 0.35 : 1;
         animT += dt * mRate;
         donateBoost = Math.max(0, donateBoost - dt * 0.7);
 
@@ -1103,10 +1160,24 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
 
         ptr.x = THREE.MathUtils.damp(ptr.x, ptr.tx, 4.5, dt);
         ptr.y = THREE.MathUtils.damp(ptr.y, ptr.ty, 4.5, dt);
+        if (activeMode === "choose") {
+          if (!isDrag) {
+            tYaw += vYaw * 0.85;
+            tPitch = THREE.MathUtils.clamp(tPitch + vPitch * 0.85, -0.14, 1.05);
+            var dec = Math.exp(-8 * dt);
+            vYaw *= dec; vPitch *= dec;
+          }
+        } else {
+          tYaw = 0; tPitch = 0; tZoom = 1; vYaw = 0; vPitch = 0;
+        }
+        var oLam = isDrag ? 18 : 7.5;
+        oYaw = THREE.MathUtils.damp(oYaw, tYaw, oLam, dt);
+        oPitch = THREE.MathUtils.damp(oPitch, tPitch, oLam, dt);
+        oZoom = THREE.MathUtils.damp(oZoom, tZoom, oLam, dt);
+
         var vw = host.clientWidth || window.innerWidth, vh = host.clientHeight || window.innerHeight, curAsp = vw / Math.max(vh, 1);
         var wide = vw >= 768 && curAsp >= 0.95;
         var portZ = curAsp < 0.95 ? THREE.MathUtils.clamp((0.95 - curAsp) * 14.5, 0, 7.6) : 0;
-        var bx = Math.sin(animT * 0.35) * 0.2, by = Math.cos(animT * 0.45) * 0.1;
 
         if (activeMode === "intro") {
           desPos.set(monX + 1.2, 2.3, 14.2 + portZ); desLook.set(monX, 2.0, monZ);
@@ -1114,13 +1185,19 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           desPos.set(monX + 0.4 + ptr.x * 0.65, 3.25 + ptr.y * 0.3, 3.2 + portZ * 0.45); desLook.set(monX, 3.8, monZ);
         } else if (activeMode === "open") {
           desPos.set(monX, 2.06, monZ + 2.35 + portZ * 0.14); desLook.set(monX, 2.02, monZ);
-        } else if (wide) {
-          desPos.set(monX + 2.35 + ptr.x * 1.05 + bx, 3.15 + ptr.y * 0.4 + by, 10.8); desLook.set(monX + 0.15, 2.05, monZ + 0.5);
         } else {
-          desPos.set(monX - 0.15 + ptr.x * 0.65 + bx, 3.55 + portZ * 0.12 + ptr.y * 0.3 + by, 10.8 + portZ); desLook.set(monX - 0.35, 1.28, monZ + 1.2);
+          var bX = monX + (wide ? 2.35 : -0.15), bY = wide ? 3.15 : 3.55 + portZ * 0.12, bZ = 10.8 + (wide ? 0 : portZ);
+          if (wide) desLook.set(monX + 0.15, 2.05, monZ + 0.5);
+          else desLook.set(monX - 0.35, 1.28, monZ + 1.2);
+          var rX = bX - desLook.x, rY = bY - desLook.y, rZ = bZ - desLook.z;
+          var bDist = Math.hypot(rX, rY, rZ), bYaw = Math.atan2(rX, rZ), bPitch = Math.asin(THREE.MathUtils.clamp(rY / bDist, -0.95, 0.95));
+          var totY = bYaw + oYaw + ptr.x * 0.05 + Math.sin(animT * 0.35) * 0.012;
+          var totP = THREE.MathUtils.clamp(bPitch + oPitch + ptr.y * 0.02 + Math.cos(animT * 0.45) * 0.006, 0.04, 1.22);
+          var oDist = bDist * oZoom, hDist = oDist * Math.cos(totP);
+          desPos.set(desLook.x + Math.sin(totY) * hDist, desLook.y + Math.sin(totP) * oDist, desLook.z + Math.cos(totY) * hDist);
         }
 
-        var lam = activeMode === "open" ? 4.4 : 3.5;
+        var lam = activeMode === "open" ? 4.4 : (activeMode === "donasi" ? 3.2 : (isDrag ? 14 : 5.5));
         camPos.lerp(desPos, 1 - Math.exp(-lam * dt));
         camLook.lerp(desLook, 1 - Math.exp(-lam * dt));
         camera.position.copy(camPos); camera.lookAt(camLook);
@@ -1131,7 +1208,12 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
 
       cleanup = function () {
         cancelAnimationFrame(rafId);
+        renderer.domElement.removeEventListener("pointerdown", onDown);
         window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        renderer.domElement.removeEventListener("wheel", onWheel);
+        renderer.domElement.removeEventListener("dblclick", onDbl);
         window.removeEventListener("resize", onResize);
         scene.traverse(function (o) {
           if (o.geometry) o.geometry.dispose();
