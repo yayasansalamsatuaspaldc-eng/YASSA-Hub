@@ -98,36 +98,39 @@
 .ys-shell{
   position:relative;z-index:3;min-height:100%;max-width:1152px;margin:0 auto;box-sizing:border-box;
   display:flex;flex-direction:column;justify-content:space-between;gap:14px;
-  padding:calc(44px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));
+  padding:calc(38px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));
   transition:opacity .45s ease,transform .75s cubic-bezier(.16,1,.3,1);
 }
 #ysOverlay.open .ys-shell,#ysOverlay.donasi .ys-shell{opacity:0;transform:scale(1.02);pointer-events:none}
 
-.ys-hero{width:100%;max-width:352px}
+.ys-hero{width:100%;max-width:380px}
 .ys-wordmark{display:flex;align-items:baseline;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
 .ys-wordmark b{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .ys-wordmark b i{font-style:normal;color:var(--ys-accent)}
 .ys-wordmark span{font-size:12.5px;font-weight:600;color:var(--ys-muted)}
 .ys-headline{
-  margin:6px 0 0;font-family:'Fraunces',Georgia,serif;
+  margin:4px 0 0;font-family:'Fraunces',Georgia,serif;
   font-size:clamp(22px,3.8vw,36px);font-weight:600;line-height:1.14;letter-spacing:-.025em;
   opacity:0;transform:translateY(14px);transition:opacity .7s .1s ease,transform .7s .1s ease;
 }
 .ys-headline em{font-style:italic;color:var(--ys-amber);font-weight:600}
-.ys-progs{
-  margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
-  opacity:0;transform:translateY(14px);transition:opacity .7s .2s ease,transform .7s .2s ease;
+.ys-progs-wrap{
+  margin-top:8px;opacity:0;transform:translateY(12px);transition:opacity .7s .2s ease,transform .7s .2s ease;
 }
+.ys-progs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .ys-prog{
-  display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;
-  background:rgba(11,18,32,.9);border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 2px 8px rgba(0,0,0,.18);min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:6px 3px;border-radius:12px;font:inherit;cursor:pointer;text-align:center;min-width:0;
+  background:rgba(11,18,32,.86);border:1px solid rgba(255,255,255,.12);
+  color:var(--ys-ink);transition:border-color .18s ease,background .18s ease;
 }
-#ysOverlay.light .ys-prog{background:rgba(252,251,247,.92);border-color:rgba(17,25,34,.1);box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.ys-prog.on{border-color:rgba(255,194,14,.65);background:rgba(17,27,46,.96);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+#ysOverlay.light .ys-prog{background:rgba(252,251,247,.88);border-color:rgba(17,25,34,.1)}
+#ysOverlay.light .ys-prog.on{border-color:rgba(180,83,9,.65);background:#FFFFFF;box-shadow:0 2px 8px rgba(15,23,42,.08)}
 .ys-prog-ico{
-  flex-shrink:0;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;
 }
-.ys-prog-ico.gopay{border-radius:999px;padding:0;overflow:hidden;border:1px solid rgba(255,194,14,.55)}
+.ys-prog-ico.gopay{border-radius:999px;padding:0;overflow:hidden;border:1px solid rgba(255,194,14,.6)}
 .ys-prog-ico.sapa{background:rgba(16,185,129,.15);color:#34D399}
 .ys-prog-ico.baso{background:rgba(245,158,11,.16);color:#FBBF24}
 .ys-prog-ico.badik{background:rgba(56,189,248,.16);color:#7DD3FC}
@@ -138,12 +141,16 @@
 #ysOverlay.light .ys-prog-ico.badik{color:#0369A1}
 #ysOverlay.light .ys-prog-ico.batan{color:#BE123C}
 #ysOverlay.light .ys-prog-ico.pedas{color:#0F766E}
-.ys-prog-ico svg{width:15px;height:15px;display:block}
+.ys-prog-ico svg{width:14px;height:14px;display:block}
 .ys-prog-ico.gopay svg{width:100%;height:100%}
-.ys-prog-txt{min-width:0}
-.ys-prog-code{font-size:11px;font-weight:800;line-height:1.05;letter-spacing:-.01em;color:var(--ys-ink)}
-.ys-prog-name{margin-top:2px;font-size:9.5px;font-weight:500;line-height:1.15;color:var(--ys-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#ysOverlay.brand .ys-wordmark,#ysOverlay.brand .ys-headline,#ysOverlay.brand .ys-progs{opacity:1;transform:none}
+.ys-prog-code{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.ys-prog-cap{
+  display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 10px;border-radius:8px;
+  background:rgba(11,18,32,.86);border:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:500;color:var(--ys-sub);
+}
+#ysOverlay.light .ys-prog-cap{background:rgba(252,251,247,.88);border-color:rgba(17,25,34,.08)}
+.ys-prog-cap b{font-weight:800;color:var(--ys-amber)}
+#ysOverlay.brand .ys-wordmark,#ysOverlay.brand .ys-headline,#ysOverlay.brand .ys-progs-wrap{opacity:1;transform:none}
 
 .ys-gateway{
   width:100%;max-width:320px;align-self:center;
@@ -215,12 +222,11 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
   .ys-scrim{background:linear-gradient(90deg,rgba(6,11,20,.65) 0%,rgba(6,11,20,.08) 44%,rgba(6,11,20,.26) 100%)}
   #ysOverlay.light .ys-scrim{background:linear-gradient(90deg,rgba(240,234,222,.65) 0%,rgba(240,234,222,.08) 42%,rgba(240,234,222,.22) 100%)}
   .ys-shell{flex-direction:row;align-items:flex-end;justify-content:space-between;padding:40px 36px}
-  .ys-hero{align-self:flex-start;padding-top:16px;max-width:432px}
-  .ys-progs{margin-top:12px;gap:8px}
-  .ys-prog{padding:7px 10px}
-  .ys-prog-ico{width:32px;height:32px}
-  .ys-prog-code{font-size:12px}
-  .ys-prog-name{font-size:10.5px}
+  .ys-hero{align-self:flex-start;padding-top:16px;max-width:440px}
+  .ys-progs{gap:6px}
+  .ys-prog{padding:7px 4px}
+  .ys-prog-ico{width:28px;height:28px}
+  .ys-prog-code{font-size:10px}
   .ys-gateway{align-self:flex-end}
   .ys-sheet{bottom:auto;top:50%;transform:translateY(-44%) scale(.96);opacity:0;border-radius:24px;border:1px solid rgba(255,255,255,.15);padding:24px;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .3s ease}
   #ysOverlay.donasi .ys-sheet{transform:translateY(-50%) scale(1);opacity:1}
@@ -234,13 +240,16 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
   var ORBIT_SVG = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1.5"/><g class="yt-ring-a"><circle cx="40" cy="40" r="32" fill="none" stroke="#0B7A4B" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="64 140"/></g><g class="yt-ring-b"><circle cx="40" cy="40" r="22" fill="none" stroke="#FFC20E" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="38 100"/></g><circle cx="40" cy="40" r="5" fill="#FFC20E"/></svg>';
   var GOPAY_BADGE = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0B0E14" stroke="#EAB308" stroke-width="3.5" stroke-dasharray="4 2"/><path d="M18 20c5-5 14-6 21-2l7 4-4 4-8-3c-5-2-10-1-13 2z" fill="#E2E8F0"/><path d="M46 44c-5 5-14 6-21 2l-7-4 4-4 8 3c5 2 10 1 13-2z" fill="#E2E8F0"/><rect x="25" y="25" width="14" height="11" rx="2.5" fill="#0EA5E9"/><rect x="33" y="29" width="6.5" height="3.5" rx="1.2" fill="#0284C7" stroke="#0B0E14" stroke-width=".9"/><circle cx="36.2" cy="30.8" r=".9" fill="#E2E8F0"/><text x="16" y="34" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="11" fill="#FACC15">GO</text><text x="48" y="34" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="10.5" fill="#FACC15">PAY</text></svg>';
   var PROGS_HTML =
-    '<div class="ys-progs" aria-label="6 Program Yayasan YASSA">' +
-      '<div class="ys-prog"><span class="ys-prog-ico gopay">' + GOPAY_BADGE + '</span><div class="ys-prog-txt"><div class="ys-prog-code">GOPAY</div><div class="ys-prog-name">Gojek Peduli Anak Yatim</div></div></div>' +
-      '<div class="ys-prog"><span class="ys-prog-ico sapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div class="ys-prog-txt"><div class="ys-prog-code">SAPA</div><div class="ys-prog-name">Sahabat Peduli Anak</div></div></div>' +
-      '<div class="ys-prog"><span class="ys-prog-ico baso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/></svg></span><div class="ys-prog-txt"><div class="ys-prog-code">BASO</div><div class="ys-prog-name">Bantuan Sembako</div></div></div>' +
-      '<div class="ys-prog"><span class="ys-prog-ico badik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><div class="ys-prog-txt"><div class="ys-prog-code">BADIK</div><div class="ys-prog-name">Bantuan Pendidikan</div></div></div>' +
-      '<div class="ys-prog"><span class="ys-prog-ico batan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><div class="ys-prog-txt"><div class="ys-prog-code">BATAN</div><div class="ys-prog-name">Bantuan Kesehatan</div></div></div>' +
-      '<div class="ys-prog"><span class="ys-prog-ico pedas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg></span><div class="ys-prog-txt"><div class="ys-prog-code">PEDAS</div><div class="ys-prog-name">Peduli Disabilitas</div></div></div>' +
+    '<div class="ys-progs-wrap" aria-label="6 Program Yayasan YASSA">' +
+      '<div class="ys-progs">' +
+        '<button type="button" class="ys-prog on" data-prog="GOPAY|Gojek Peduli Anak Yatim"><span class="ys-prog-ico gopay">' + GOPAY_BADGE + '</span><span class="ys-prog-code">GOPAY</span></button>' +
+        '<button type="button" class="ys-prog" data-prog="SAPA|Sahabat Peduli Anak"><span class="ys-prog-ico sapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="ys-prog-code">SAPA</span></button>' +
+        '<button type="button" class="ys-prog" data-prog="BASO|Bantuan Sembako"><span class="ys-prog-ico baso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/></svg></span><span class="ys-prog-code">BASO</span></button>' +
+        '<button type="button" class="ys-prog" data-prog="BADIK|Bantuan Pendidikan"><span class="ys-prog-ico badik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="ys-prog-code">BADIK</span></button>' +
+        '<button type="button" class="ys-prog" data-prog="BATAN|Bantuan Kesehatan"><span class="ys-prog-ico batan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><span class="ys-prog-code">BATAN</span></button>' +
+        '<button type="button" class="ys-prog" data-prog="PEDAS|Peduli Disabilitas"><span class="ys-prog-ico pedas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg></span><span class="ys-prog-code">PEDAS</span></button>' +
+      '</div>' +
+      '<div class="ys-prog-cap" id="ysProgCap"><b>GOPAY</b> &middot; <span>Gojek Peduli Anak Yatim</span></div>' +
     '</div>';
 
   /* ---------- Fallback 2D Ringan jika Offline / Non-WebGL ---------- */
@@ -956,7 +965,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         } else if (wide) {
           desPos.set(monX + 2.35 + ptr.x * 1.05 + bx, 3.15 + ptr.y * 0.4 + by, 10.8); desLook.set(monX + 0.15, 2.05, monZ + 0.5);
         } else {
-          desPos.set(monX - 0.15 + ptr.x * 0.65 + bx, 3.65 + portZ * 0.12 + ptr.y * 0.3 + by, 10.8 + portZ); desLook.set(monX - 0.35, 0.95, monZ + 1.2);
+          desPos.set(monX - 0.15 + ptr.x * 0.65 + bx, 3.55 + portZ * 0.12 + ptr.y * 0.3 + by, 10.8 + portZ); desLook.set(monX - 0.35, 1.28, monZ + 1.2);
         }
 
         var lam = activeMode === "open" ? 4.4 : 3.5;
@@ -1095,6 +1104,17 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       if (hostEl) cleanupScene = init3DScene(hostEl);
 
       overlay.addEventListener("click", function (e) {
+        var pg = e.target.closest ? e.target.closest("[data-prog]") : null;
+        if (pg) {
+          var parts = pg.getAttribute("data-prog").split("|");
+          var cap = overlay.querySelector("#ysProgCap");
+          if (cap && parts.length === 2) {
+            cap.innerHTML = "<b>" + parts[0] + "</b> &middot; <span>" + parts[1] + "</span>";
+            overlay.querySelectorAll("[data-prog]").forEach(function (el) { el.classList.remove("on"); });
+            pg.classList.add("on");
+          }
+          return;
+        }
         var t = e.target.closest ? e.target.closest("[data-ys],.ys-skip") : null;
         if (!t) return;
         if (t.classList.contains("ys-skip")) { enterChoose(); return; }

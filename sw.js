@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v15.1"; // v15.1 (tampilkan 6 program yayasan GOPAY, SAPA, BASO, BADIK, BATAN, PEDAS di bawah Satu aspal, satu harapan)
+const CACHE_NAME = "yassa-GOPAY-shell-v15.2"; // v15.2 (susun 6 program yayasan sejajar 1 baris horizontal agar tidak menutupi hati emas & gerbang 3D)
 const SHELL_FILES = [
   "./",
   "./index.html",
