@@ -686,10 +686,61 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         })
       ];
 
-      /* Anak-anak Berlari Menuju Logo YASSA */
+      /* Pengantaran Berurutan Driver Ojol & Anak Menuju Logo YASSA */
       function plazaGroundY(x, z) {
         var d = Math.hypot(x - monX, z - monZ);
         return 0.02 + (1 - THREE.MathUtils.smoothstep(d, 5.55, 6.05)) * 0.2 + (1 - THREE.MathUtils.smoothstep(d, 4.35, 4.85)) * 0.16;
+      }
+      function shortestAng(a, b) {
+        var d = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI;
+        return d < -Math.PI ? d + Math.PI * 2 : d;
+      }
+      function buildOjolMoto(bikeCol, jktCol) {
+        var g = new THREE.Group();
+        var bm = new THREE.MeshPhysicalMaterial({ color: bikeCol, roughness: 0.25, metalness: 0.45, clearcoat: 0.85 });
+        var fm = new THREE.MeshStandardMaterial({ color: 0x1a202c, roughness: 0.48, metalness: 0.72 });
+        var tm = new THREE.MeshStandardMaterial({ color: 0x11141a, roughness: 0.88, metalness: 0.05 });
+        var am = new THREE.MeshStandardMaterial({ color: 0xc8d2de, roughness: 0.28, metalness: 0.88 });
+        var sm = new THREE.MeshStandardMaterial({ color: 0x1e2530, roughness: 0.72, metalness: 0.06 });
+        function mkW(zp) {
+          var w = new THREE.Group(); w.position.set(0, 0.32, zp);
+          var tr = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.08, 14, 28), tm); tr.rotation.y = Math.PI / 2; tr.castShadow = true; w.add(tr);
+          var rm = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.1, 18), am); rm.rotation.z = Math.PI / 2; w.add(rm);
+          return w;
+        }
+        var fw = mkW(0.68), rw = mkW(-0.68); g.add(fw, rw);
+        var eng = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.78), fm); eng.position.set(0, 0.36, -0.02); eng.castShadow = true; g.add(eng);
+        var cw = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.42, 0.34), bm); cw.position.set(0, 0.74, 0.52); cw.rotation.x = 0.22; cw.castShadow = true; g.add(cw);
+        var fr = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.22, 0.96), bm); fr.position.set(0, 0.58, -0.18); fr.castShadow = true; g.add(fr);
+        var st = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.1, 0.86), sm); st.position.set(0, 0.71, -0.1); st.castShadow = true; g.add(st);
+        var hb = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.62, 10), fm); hb.rotation.z = Math.PI / 2; hb.position.set(0, 0.98, 0.44); g.add(hb);
+        var hl = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 16), new THREE.MeshBasicMaterial({ color: 0xfff3c4 })); hl.rotation.x = Math.PI / 2; hl.position.set(0, 0.78, 0.69); g.add(hl);
+        var tl = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.07, 0.05), new THREE.MeshBasicMaterial({ color: 0xff3b3b })); tl.position.set(0, 0.65, -0.68); g.add(tl);
+        var mShw = new THREE.Mesh(new THREE.CircleGeometry(0.88, 24), new THREE.MeshBasicMaterial({ color: 0x03050a, transparent: true, opacity: 0.4, depthWrite: false }));
+        mShw.rotation.x = -Math.PI / 2; mShw.scale.set(0.55, 1.32, 1); mShw.position.set(0, 0.015, 0); g.add(mShw);
+        var jkMat = new THREE.MeshPhysicalMaterial({ color: jktCol, roughness: 0.46, metalness: 0.1, clearcoat: 0.25 });
+        var dpMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.78, metalness: 0.04 });
+        var dsMat = new THREE.MeshStandardMaterial({ color: 0xd99b72, roughness: 0.6, metalness: 0.02 });
+        var hlmMat = new THREE.MeshPhysicalMaterial({ color: 0x0b7a4b, roughness: 0.22, metalness: 0.25, clearcoat: 0.9 });
+        var drv = new THREE.Group(); drv.position.set(0, 0, 0.16); g.add(drv);
+        [-0.14, 0.14].forEach(function (ls) {
+          var th = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.22, 4, 8), dpMat); th.position.set(ls, 0.66, 0.11); th.rotation.x = 0.85; th.castShadow = true; drv.add(th);
+          var sh = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.24, 4, 8), dpMat); sh.position.set(ls, 0.42, 0.16); sh.rotation.x = -0.18; drv.add(sh);
+          var so = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.17), fm); so.position.set(ls, 0.24, 0.16); drv.add(so);
+        });
+        var dTorso = new THREE.Group(); dTorso.position.set(0, 0.76, 0); dTorso.rotation.x = 0.18; drv.add(dTorso);
+        var dChest = new THREE.Mesh(new THREE.CapsuleGeometry(0.145, 0.25, 6, 12), jkMat); dChest.position.set(0, 0.21, 0); dChest.castShadow = true; dTorso.add(dChest);
+        var dStr = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.07, 0.24), new THREE.MeshStandardMaterial({ color: 0xffc20e, roughness: 0.35 })); dStr.position.set(0, 0.25, 0); dTorso.add(dStr);
+        var dLA = new THREE.Group(); dLA.position.set(-0.18, 0.32, 0.02); dLA.rotation.x = -1.05; dLA.rotation.z = -0.08;
+        var dLAm = new THREE.Mesh(new THREE.CapsuleGeometry(0.044, 0.26, 4, 8), jkMat); dLAm.position.y = -0.14; dLAm.castShadow = true; dLA.add(dLAm); dTorso.add(dLA);
+        var dRA = new THREE.Group(); dRA.position.set(0.18, 0.32, 0.02); dRA.rotation.x = -1.05; dRA.rotation.z = 0.08;
+        var dRAm = new THREE.Mesh(new THREE.CapsuleGeometry(0.044, 0.26, 4, 8), jkMat); dRAm.position.y = -0.14; dRAm.castShadow = true; dRA.add(dRAm); dTorso.add(dRA);
+        var dHead = new THREE.Group(); dHead.position.set(0, 0.49, 0.03); dTorso.add(dHead);
+        dHead.add(new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 12), dsMat));
+        var hlm = new THREE.Mesh(new THREE.SphereGeometry(0.158, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.68), hlmMat); hlm.rotation.x = -0.2; hlm.position.y = 0.015; hlm.castShadow = true; dHead.add(hlm);
+        var vis = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.075, 0.09), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.18, metalness: 0.75 })); vis.position.set(0, 0.01, 0.12); dHead.add(vis);
+        g.visible = false; scene.add(g);
+        return { g: g, fw: fw, rw: rw, torso: dTorso, head: dHead, rArm: dRA };
       }
       function buildKid(cfg) {
         var g = new THREE.Group();
@@ -724,15 +775,43 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           pelvis.add(hp); return { hip: hp, knee: kn };
         }
         var lArm = mkArm(-1), rArm = mkArm(1), lLeg = mkLeg(-1), rLeg = mkLeg(1);
-        g.scale.setScalar(cfg.scale); scene.add(g);
-        return { g: g, pelvis: pelvis, headG: headG, lArm: lArm, rArm: rArm, lLeg: lLeg, rLeg: rLeg, path: cfg.path, len: cfg.path.getLength(), dist: 0, rad: cfg.rad, dir: cfg.dir, ang: cfg.entry, spd: cfg.speed, off: cfg.off, sc: cfg.scale };
+        g.scale.setScalar(cfg.scale); g.visible = false; scene.add(g);
+        return { g: g, shw: shw, pelvis: pelvis, headG: headG, lArm: lArm, rArm: rArm, lLeg: lLeg, rLeg: rLeg, sc: cfg.scale };
       }
-      var kids = [
-        buildKid({ shirt: 0xf59e0b, pants: 0x1e293b, pack: 0x0b7a4b, skin: 0xd99b72, hair: 0x18181b, cap: true, scale: 1.06, rad: 2.05, dir: -1, entry: 0, speed: 2.95, off: 0.2, path: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(4.4) + 0.9, 0, 4.4), new THREE.Vector3(roadX(1.6) + 1.35, 0, 1.6), new THREE.Vector3(monX + 2.05, 0, monZ + 2.0), new THREE.Vector3(monX + 2.05, 0, monZ)]) }),
-        buildKid({ shirt: 0x10b981, pants: 0x1e3a5f, pack: 0xffc20e, skin: 0xe2ad84, hair: 0x1f1916, cap: false, scale: 0.96, rad: 1.65, dir: 1, entry: Math.PI, speed: 2.75, off: 2.1, path: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(5.2) - 0.15, 0, 5.2), new THREE.Vector3(roadX(2.0) - 0.9, 0, 2.0), new THREE.Vector3(monX - 1.65, 0, monZ + 2.0), new THREE.Vector3(monX - 1.65, 0, monZ)]) }),
-        buildKid({ shirt: 0x38bdf8, pants: 0x1f2937, pack: 0xf97316, skin: 0xc98a63, hair: 0x171717, cap: false, scale: 0.9, rad: 2.48, dir: -1, entry: 0, speed: 3.1, off: 4.0, path: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(3.0) + 1.75, 0, 3.0), new THREE.Vector3(roadX(0.4) + 2.15, 0, 0.4), new THREE.Vector3(monX + 2.48, 0, monZ + 2.0), new THREE.Vector3(monX + 2.48, 0, monZ)]) })
+      var waves = [
+        {
+          delay: 0.0, arrDur: 1.65, disDur: 0.65, waitDur: 2.15, depDur: 5.5,
+          moto: buildOjolMoto(0x0b7a4b, 0x10b981),
+          kid: buildKid({ shirt: 0xf59e0b, pants: 0x1e293b, pack: 0x0b7a4b, skin: 0xd99b72, hair: 0x18181b, cap: true, scale: 1.06 }),
+          rad: 2.05, dir: -1, ang: 0, spd: 2.95, off: 0.2, dist: 0, spin: 0,
+          arrPath: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(8.5) + 1.0, 0, 8.5), new THREE.Vector3(roadX(5.2) + 1.35, 0, 5.2), new THREE.Vector3(monX + 1.65, 0, 2.65)]),
+          depPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX + 1.65, 0, 2.65), new THREE.Vector3(monX + 4.85, 0, 1.85), new THREE.Vector3(roadX(-2.5) + 7.4, 0, -2.5), new THREE.Vector3(roadX(-16) + 7.4, 0, -16), new THREE.Vector3(roadX(-52) + 7.4, 0, -52)]),
+          land: new THREE.Vector3(monX + 1.05, 0, 2.0),
+          runPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX + 1.05, 0, 2.0), new THREE.Vector3(monX + 1.85, 0, monZ + 2.0), new THREE.Vector3(monX + 2.05, 0, monZ)])
+        },
+        {
+          delay: 4.2, arrDur: 2.0, disDur: 0.65, waitDur: 2.15, depDur: 5.5,
+          moto: buildOjolMoto(0x14532d, 0x22c55e),
+          kid: buildKid({ shirt: 0x10b981, pants: 0x1e3a5f, pack: 0xffc20e, skin: 0xe2ad84, hair: 0x1f1916, cap: false, scale: 0.96 }),
+          rad: 1.65, dir: 1, ang: Math.PI, spd: 2.75, off: 2.1, dist: 0, spin: 0,
+          arrPath: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(12.2) - 0.35, 0, 12.2), new THREE.Vector3(roadX(7.0) - 0.3, 0, 7.0), new THREE.Vector3(monX - 0.15, 0, 2.85)]),
+          depPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX - 0.15, 0, 2.85), new THREE.Vector3(monX + 4.6, 0, 1.95), new THREE.Vector3(roadX(-2.5) + 7.4, 0, -2.5), new THREE.Vector3(roadX(-18) + 7.4, 0, -18), new THREE.Vector3(roadX(-54) + 7.4, 0, -54)]),
+          land: new THREE.Vector3(monX - 0.85, 0, 2.05),
+          runPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX - 0.85, 0, 2.05), new THREE.Vector3(monX - 1.55, 0, monZ + 2.2), new THREE.Vector3(monX - 1.65, 0, monZ)])
+        },
+        {
+          delay: 8.4, arrDur: 2.0, disDur: 0.65, waitDur: 2.15, depDur: 5.5,
+          moto: buildOjolMoto(0x0f766e, 0x10b981),
+          kid: buildKid({ shirt: 0x38bdf8, pants: 0x1f2937, pack: 0xf97316, skin: 0xc98a63, hair: 0x171717, cap: false, scale: 0.9 }),
+          rad: 2.48, dir: -1, ang: 0, spd: 3.1, off: 4.0, dist: 0, spin: 0,
+          arrPath: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(12.5) + 1.3, 0, 12.5), new THREE.Vector3(roadX(7.4) + 1.6, 0, 7.4), new THREE.Vector3(monX + 2.75, 0, 2.25)]),
+          depPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX + 2.75, 0, 2.25), new THREE.Vector3(monX + 5.6, 0, 1.6), new THREE.Vector3(roadX(-2.5) + 7.4, 0, -2.5), new THREE.Vector3(roadX(-20) + 7.4, 0, -20), new THREE.Vector3(roadX(-56) + 7.4, 0, -56)]),
+          land: new THREE.Vector3(monX + 2.15, 0, 1.55),
+          runPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX + 2.15, 0, 1.55), new THREE.Vector3(monX + 2.45, 0, monZ + 2.0), new THREE.Vector3(monX + 2.48, 0, monZ)])
+        }
       ];
-      var kidPt = new THREE.Vector3(), kidTan = new THREE.Vector3();
+      waves.forEach(function (w) { w.arrLen = w.arrPath.getLength(); w.depLen = w.depPath.getLength(); w.runLen = w.runPath.getLength(); });
+      var kidPt = new THREE.Vector3(), kidTan = new THREE.Vector3(), motoPt = new THREE.Vector3(), motoTan = new THREE.Vector3(), seatPos = new THREE.Vector3(), runStartTan = new THREE.Vector3();
 
       /* Gedung Pencakar Langit Ibu Kota + Lalu Lintas Kendaraan Ramai */
       var bldgCount = 52;
@@ -893,34 +972,96 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           }
         }
 
-        for (var ki = 0; ki < kids.length; ki++) {
-          var kd = kids[ki], rBoost = 1 + donateBoost * 0.45, stepD = kd.spd * rBoost * dt * mRate;
-          var kpx = 0, kpz = 0, khd = 0;
-          if (kd.dist < kd.len) {
-            kd.dist += stepD;
-            if (kd.dist < kd.len) {
-              kd.path.getPointAt(THREE.MathUtils.clamp(kd.dist / kd.len, 0, 1), kidPt);
-              kd.path.getTangentAt(THREE.MathUtils.clamp(kd.dist / kd.len, 0, 1), kidTan);
-              kpx = kidPt.x; kpz = kidPt.z; khd = Math.atan2(kidTan.x, kidTan.z);
-            } else {
-              kd.ang += ((kd.dist - kd.len) / kd.rad) * kd.dir;
-              kpx = monX + Math.cos(kd.ang) * kd.rad; kpz = monZ + Math.sin(kd.ang) * kd.rad;
-              khd = Math.atan2(-Math.sin(kd.ang) * kd.dir, Math.cos(kd.ang) * kd.dir);
-            }
+        for (var wi = 0; wi < waves.length; wi++) {
+          var w = waves[wi], lt = animT - w.delay;
+          if (lt < 0) { w.moto.g.visible = false; w.kid.g.visible = false; continue; }
+          var disStart = w.arrDur + 0.15, disEnd = disStart + w.disDur, depStart = w.arrDur + w.waitDur, depEnd = depStart + w.depDur;
+          var mRotY = 0;
+          if (lt < w.arrDur) {
+            w.moto.g.visible = true;
+            var rU = THREE.MathUtils.clamp(lt / w.arrDur, 0, 1), eU = 1 - (1 - rU) * (1 - rU);
+            w.arrPath.getPointAt(eU, motoPt); w.arrPath.getTangentAt(eU, motoTan);
+            mRotY = Math.atan2(motoTan.x, motoTan.z);
+            w.moto.g.position.set(motoPt.x, 0.02, motoPt.z); w.moto.g.rotation.y = mRotY;
+            w.spin += (w.arrLen / w.arrDur) * ((1 - rU) * 2) * dt * mRate * 3.1;
+            w.moto.fw.rotation.x = w.spin; w.moto.rw.rotation.x = w.spin;
+            w.moto.torso.rotation.x = 0.22; w.moto.head.rotation.y = 0; w.moto.rArm.rotation.x = -1.05; w.moto.rArm.rotation.z = 0.08;
+          } else if (lt < depStart) {
+            w.moto.g.visible = true;
+            w.arrPath.getPointAt(1, motoPt); w.arrPath.getTangentAt(1, motoTan);
+            mRotY = Math.atan2(motoTan.x, motoTan.z);
+            w.moto.g.position.set(motoPt.x, 0.02, motoPt.z); w.moto.g.rotation.y = mRotY;
+            w.moto.torso.rotation.x = 0.1;
+            w.moto.head.rotation.y = THREE.MathUtils.lerp(0, -0.38, THREE.MathUtils.smoothstep(lt, w.arrDur, disStart + 0.3));
+            if (lt >= disStart + 0.25) { w.moto.rArm.rotation.x = -2.25 + Math.sin(animT * 9.5) * 0.24; w.moto.rArm.rotation.z = 0.32; }
+            else { w.moto.rArm.rotation.x = -1.05; w.moto.rArm.rotation.z = 0.08; }
+          } else if (lt < depEnd) {
+            w.moto.g.visible = true;
+            var drU = THREE.MathUtils.clamp((lt - depStart) / w.depDur, 0, 1), deU = drU * drU;
+            w.depPath.getPointAt(deU, motoPt); w.depPath.getTangentAt(deU, motoTan);
+            mRotY = Math.atan2(motoTan.x, motoTan.z);
+            w.moto.g.position.set(motoPt.x, 0.02, motoPt.z); w.moto.g.rotation.y = mRotY;
+            w.spin += (w.depLen / w.depDur) * (drU * 2) * dt * mRate * 3.1;
+            w.moto.fw.rotation.x = w.spin; w.moto.rw.rotation.x = w.spin;
+            w.moto.torso.rotation.x = 0.22; w.moto.head.rotation.y = 0; w.moto.rArm.rotation.x = -1.05; w.moto.rArm.rotation.z = 0.08;
           } else {
-            kd.ang += (stepD / kd.rad) * kd.dir;
-            kpx = monX + Math.cos(kd.ang) * kd.rad; kpz = monZ + Math.sin(kd.ang) * kd.rad;
-            khd = Math.atan2(-Math.sin(kd.ang) * kd.dir, Math.cos(kd.ang) * kd.dir);
+            w.moto.g.visible = false;
           }
-          var strd = animT * 11.5 * rBoost + kd.off, ss = Math.sin(strd);
-          kd.g.position.set(kpx, plazaGroundY(kpx, kpz), kpz);
-          kd.g.rotation.y = khd;
-          kd.g.scale.setScalar(kd.sc);
-          kd.pelvis.position.y = 0.44 + Math.abs(ss) * 0.065; kd.pelvis.rotation.x = 0.2;
-          kd.headG.rotation.x = -0.14 + Math.sin(strd * 2) * 0.04;
-          kd.lArm.rotation.x = ss * 0.9; kd.rArm.rotation.x = -ss * 0.9;
-          kd.lLeg.hip.rotation.x = -ss * 0.92; kd.rLeg.hip.rotation.x = ss * 0.92;
-          kd.lLeg.knee.rotation.x = Math.max(0, ss) * 1.15; kd.rLeg.knee.rotation.x = Math.max(0, -ss) * 1.15;
+
+          seatPos.set(w.moto.g.position.x + Math.sin(mRotY) * -0.34, 0.35, w.moto.g.position.z + Math.cos(mRotY) * -0.34);
+          var kd = w.kid;
+          kd.g.visible = true; kd.g.scale.setScalar(kd.sc);
+          if (lt < disStart) {
+            kd.shw.visible = false;
+            kd.g.position.copy(seatPos); kd.g.rotation.y = mRotY;
+            kd.pelvis.position.y = 0.44 + Math.sin(animT * 16) * (lt < w.arrDur ? 0.008 : 0);
+            kd.pelvis.rotation.x = 0.14; kd.headG.rotation.x = -0.05;
+            kd.lArm.rotation.x = -0.78; kd.rArm.rotation.x = -0.78;
+            kd.lLeg.hip.rotation.x = -1.25; kd.rLeg.hip.rotation.x = -1.25;
+            kd.lLeg.hip.rotation.z = -0.26; kd.rLeg.hip.rotation.z = 0.26;
+            kd.lLeg.knee.rotation.x = 1.38; kd.rLeg.knee.rotation.x = 1.38;
+          } else if (lt < disEnd) {
+            var du = THREE.MathUtils.clamp((lt - disStart) / w.disDur, 0, 1), sdu = du * du * (3 - 2 * du);
+            kd.shw.visible = du > 0.35;
+            var ly = plazaGroundY(w.land.x, w.land.z);
+            kd.g.position.set(THREE.MathUtils.lerp(seatPos.x, w.land.x, sdu), THREE.MathUtils.lerp(seatPos.y, ly, sdu) + Math.sin(du * Math.PI) * 0.28, THREE.MathUtils.lerp(seatPos.z, w.land.z, sdu));
+            w.runPath.getTangentAt(0, runStartTan);
+            kd.g.rotation.y = mRotY + shortestAng(mRotY, Math.atan2(runStartTan.x, runStartTan.z)) * sdu;
+            var ub = 1 - sdu;
+            kd.pelvis.position.y = 0.44; kd.pelvis.rotation.x = 0.18; kd.headG.rotation.x = -0.1;
+            kd.lArm.rotation.x = THREE.MathUtils.lerp(-0.78, 0.45, sdu); kd.rArm.rotation.x = THREE.MathUtils.lerp(-0.78, -0.45, sdu);
+            kd.lLeg.hip.rotation.x = -1.25 * ub; kd.rLeg.hip.rotation.x = -1.25 * ub;
+            kd.lLeg.hip.rotation.z = -0.26 * ub; kd.rLeg.hip.rotation.z = 0.26 * ub;
+            kd.lLeg.knee.rotation.x = 1.38 * ub; kd.rLeg.knee.rotation.x = 1.38 * ub;
+          } else {
+            kd.shw.visible = true; kd.lLeg.hip.rotation.z = 0; kd.rLeg.hip.rotation.z = 0;
+            var rBoost = 1 + donateBoost * 0.45, stepD = w.spd * rBoost * dt * mRate;
+            var kpx = 0, kpz = 0, khd = 0;
+            if (w.dist < w.runLen) {
+              w.dist += stepD;
+              if (w.dist < w.runLen) {
+                w.runPath.getPointAt(THREE.MathUtils.clamp(w.dist / w.runLen, 0, 1), kidPt);
+                w.runPath.getTangentAt(THREE.MathUtils.clamp(w.dist / w.runLen, 0, 1), kidTan);
+                kpx = kidPt.x; kpz = kidPt.z; khd = Math.atan2(kidTan.x, kidTan.z);
+              } else {
+                w.ang += ((w.dist - w.runLen) / w.rad) * w.dir;
+                kpx = monX + Math.cos(w.ang) * w.rad; kpz = monZ + Math.sin(w.ang) * w.rad;
+                khd = Math.atan2(-Math.sin(w.ang) * w.dir, Math.cos(w.ang) * w.dir);
+              }
+            } else {
+              w.ang += (stepD / w.rad) * w.dir;
+              kpx = monX + Math.cos(w.ang) * w.rad; kpz = monZ + Math.sin(w.ang) * w.rad;
+              khd = Math.atan2(-Math.sin(w.ang) * w.dir, Math.cos(w.ang) * w.dir);
+            }
+            var strd = animT * 11.5 * rBoost + w.off, ss = Math.sin(strd);
+            kd.g.position.set(kpx, plazaGroundY(kpx, kpz), kpz);
+            kd.g.rotation.y = khd;
+            kd.pelvis.position.y = 0.44 + Math.abs(ss) * 0.065; kd.pelvis.rotation.x = 0.2;
+            kd.headG.rotation.x = -0.14 + Math.sin(strd * 2) * 0.04;
+            kd.lArm.rotation.x = ss * 0.9; kd.rArm.rotation.x = -ss * 0.9;
+            kd.lLeg.hip.rotation.x = -ss * 0.92; kd.rLeg.hip.rotation.x = ss * 0.92;
+            kd.lLeg.knee.rotation.x = Math.max(0, ss) * 1.15; kd.rLeg.knee.rotation.x = Math.max(0, -ss) * 1.15;
+          }
         }
 
         for (var cvi = 0; cvi < crossTraffic.length; cvi++) {
@@ -1180,6 +1321,12 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
   pasang();
 
   window.YASSA_REPLAY_INTRO = function () { startSplash(true); };
+
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); });
+    }
+  } catch (e) {}
 
   try {
     var tok = localStorage.getItem("yassa_token"), usr = localStorage.getItem("yassa_user");

@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v15.2"; // v15.2 (susun 6 program yayasan sejajar 1 baris horizontal agar tidak menutupi hati emas & gerbang 3D)
+const CACHE_NAME = "yassa-GOPAY-shell-v15.4"; // v15.4 (pengantaran berurutan driver ojol + anak turun dan berlari memutari logo YASSA)
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -98,13 +98,16 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
-  if (new URL(event.request.url).origin !== self.location.origin) return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
 
   const isHTMLRequest =
     event.request.mode === "navigate" ||
     (event.request.headers.get("accept") || "").includes("text/html");
+  const isScriptOrManifest =
+    reqUrl.pathname.endsWith(".js") || reqUrl.pathname.endsWith(".json");
 
-  if (isHTMLRequest) {
+  if (isHTMLRequest || isScriptOrManifest) {
     const bustedUrl = new URL(event.request.url);
     bustedUrl.searchParams.set("_swcb", Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
     const networkRequest = new Request(bustedUrl.toString(), {
@@ -117,7 +120,7 @@ self.addEventListener("fetch", function (event) {
     });
 
     event.respondWith(
-      caches.match(event.request).then(function (cached) {
+      caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
         const fetchPromise = fetch(networkRequest).then(function (response) {
           if (response && response.ok) {
             const clone = response.clone();
@@ -130,7 +133,7 @@ self.addEventListener("fetch", function (event) {
 
         if (!cached) {
           return fetchPromise.catch(function () {
-            return caches.match("./index.html");
+            return isHTMLRequest ? caches.match("./index.html") : undefined;
           });
         }
 
@@ -144,10 +147,10 @@ self.addEventListener("fetch", function (event) {
           setTimeout(function () {
             if (!resolved) {
               resolved = true;
-              console.log("[SW] Jaringan lambat, menyajikan index.html langsung dari cache lokal");
+              console.log("[SW] Jaringan lambat, menyajikan aset langsung dari cache lokal");
               resolve(cached);
             }
-          }, 2500);
+          }, 2200);
         });
       })
     );
