@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v15.0"; // v15.0 (bangku di samping kanan motor lebih terlihat dengan pasangan duduk menatap logo YASSA)
+const CACHE_NAME = "yassa-GOPAY-shell-v15.1"; // v15.1 (tampilkan 6 program yayasan GOPAY, SAPA, BASO, BADIK, BATAN, PEDAS di bawah Satu aspal, satu harapan)
 const SHELL_FILES = [
   "./",
   "./index.html",
