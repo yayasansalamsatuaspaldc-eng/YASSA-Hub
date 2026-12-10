@@ -153,8 +153,8 @@
 #ysOverlay.brand .ys-wordmark,#ysOverlay.brand .ys-headline,#ysOverlay.brand .ys-progs-wrap{opacity:1;transform:none}
 
 .ys-gateway{
-  width:100%;max-width:320px;align-self:center;
-  border-radius:24px;padding:12px;background:var(--ys-panel-bg);border:1px solid var(--ys-panel-bd);
+  width:100%;max-width:440px;align-self:center;box-sizing:border-box;
+  border-radius:18px;padding:8px;background:var(--ys-panel-bg);border:1px solid var(--ys-panel-bd);
   box-shadow:0 24px 60px -15px rgba(0,0,0,.65);
   opacity:0;transform:translateY(22px);
   transition:opacity .55s .2s cubic-bezier(.16,1,.3,1),transform .55s .2s cubic-bezier(.16,1,.3,1);
@@ -162,24 +162,35 @@
 #ysOverlay.light .ys-gateway{box-shadow:0 24px 60px -15px rgba(15,23,42,.22)}
 #ysOverlay.choose .ys-gateway{opacity:1;transform:none}
 
-.ys-actions{display:flex;flex-direction:column;gap:10px}
+.ys-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 
 .ys-act{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  width:100%;min-height:56px;padding:12px 16px;border-radius:16px;font:inherit;text-align:left;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;min-height:54px;padding:10px;border-radius:12px;font:inherit;text-align:left;cursor:pointer;
   transition:transform .18s ease,border-color .18s ease,background .18s ease;
 }
 .ys-act:active{transform:scale(.985)}
 .ys-act.donasi{background:linear-gradient(135deg,#FFC20E 0%,#F59E0B 100%);color:#111820;border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 28px -10px rgba(245,158,11,.55)}
 .ys-act.login{background:var(--ys-row-bg);color:var(--ys-ink);border:1px solid var(--ys-panel-bd)}
 .ys-act.login:hover{background:var(--ys-row-hover);border-color:rgba(52,211,153,.45)}
-.ys-act-left{display:flex;align-items:center;gap:12px;min-width:0}
-.ys-act-ico{flex-shrink:0;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ys-act-left{display:flex;align-items:center;gap:8px;min-width:0}
+.ys-act-ico{flex-shrink:0;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center}
 .ys-act.donasi .ys-act-ico{background:rgba(17,24,32,.1)}
 .ys-act.login .ys-act-ico{background:rgba(11,122,75,.16);color:var(--ys-accent)}
-.ys-act-ico svg{width:18px;height:18px;display:block}
-.ys-act-label{display:block;font-size:15px;font-weight:700;line-height:1.2}
-.ys-act-arrow{flex-shrink:0;width:18px;height:18px;opacity:.75}
+.ys-act-ico svg{width:16px;height:16px;display:block}
+.ys-act-label{display:block;font-size:12.5px;font-weight:800;line-height:1.18}
+.ys-act.login .ys-act-label{font-weight:700}
+.ys-act-arrow{display:none;flex-shrink:0;width:16px;height:16px;opacity:.75}
+@media (min-width:640px){
+  .ys-gateway{border-radius:24px;padding:10px;max-width:460px}
+  .ys-actions{gap:10px}
+  .ys-act{padding:10px 14px;border-radius:16px}
+  .ys-act-left{gap:10px}
+  .ys-act-ico{width:36px;height:36px;border-radius:12px}
+  .ys-act-ico svg{width:18px;height:18px}
+  .ys-act-label{font-size:13.5px}
+  .ys-act-arrow{display:block}
+}
 
 .ys-bloom{
   position:fixed;inset:0;pointer-events:none;opacity:0;z-index:4;

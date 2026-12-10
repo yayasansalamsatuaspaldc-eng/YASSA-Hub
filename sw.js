@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v15.4"; // v15.4 (pengantaran berurutan driver ojol + anak turun dan berlari memutari logo YASSA)
+const CACHE_NAME = "yassa-GOPAY-shell-v15.5"; // v15.5 (tombol Donasi Anak Yatim & Masuk Pengurus sejajar menyamping)
 const SHELL_FILES = [
   "./",
   "./index.html",
