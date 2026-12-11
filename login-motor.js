@@ -840,7 +840,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       waves.forEach(function (w) { w.arrLen = w.arrPath.getLength(); w.depLen = w.depPath.getLength(); w.runLen = w.runPath.getLength(); });
       var kidPt = new THREE.Vector3(), kidTan = new THREE.Vector3(), motoPt = new THREE.Vector3(), motoTan = new THREE.Vector3(), seatPos = new THREE.Vector3(), runStartTan = new THREE.Vector3();
 
-      var WCYC = 24, T_WALK = 6.0, T_FLY0 = 6.5, T_FLY1 = 7.4, T_GIVE = 7.9, T_SIT = 8.9, T_STAND = 18.0, T_UP = 18.8, T_OUT = 22.0;
+      var WCYC = 24, T_WALK = 6.0, T_FLY0 = 6.7, T_FLY1 = 7.6, T_GIVE = 7.9, T_SIT = 8.9, T_STAND = 18.0, T_UP = 18.8, T_OUT = 22.0;
       var RING_R = 2.3, SLOT_N = 9, tpA = new THREE.Vector3(), tpB = new THREE.Vector3();
       function sm01(u) { u = THREE.MathUtils.clamp(u, 0, 1); return u * u * (3 - 2 * u); }
       function slotAng(k) { return k * Math.PI * 2 / SLOT_N + 0.35; }
@@ -889,7 +889,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         w.sA = sa; w.rk = c[1];
         w.sx = monX + Math.cos(sa) * RING_R; w.sz = monZ + Math.sin(sa) * RING_R;
         var dx = w.sx - k.x, dz = w.sz - k.z, dl = Math.hypot(dx, dz) || 1;
-        w.gx = k.x + dx / dl * 0.95; w.gz = k.z + dz / dl * 0.95;
+        w.gx = k.x + dx / dl * 0.55; w.gz = k.z + dz / dl * 0.55;
         w.gA = Math.atan2(w.gz - monZ, w.gx - monX); w.gR = Math.hypot(w.gx - monX, w.gz - monZ);
         w.lA = Math.atan2(w.land.z - monZ, w.land.x - monX); w.lR = Math.hypot(w.land.x - monX, w.land.z - monZ);
         w.hKid = Math.atan2(k.x - w.gx, k.z - w.gz); w.hKidFace = Math.atan2(w.gx - k.x, w.gz - k.z);
@@ -919,11 +919,11 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           polarLerp(w.sA, RING_R, w.lA, w.lR, u, 0, 0.5, tpA); polarLerp(w.sA, RING_R, w.lA, w.lR, Math.min(1, u + 0.03), 0, 0.5, tpB);
           x = tpA.x; z = tpA.z; hd = Math.atan2(tpB.x - tpA.x, tpB.z - tpA.z); wlk = 1; arm = 3;
         }
-        var gyv = plazaGroundY(x, z), la, ra;
+        var gyv = plazaGroundY(x, z), la, ra, bow = 0;
         kd.g.position.set(x, gyv, z); kd.g.rotation.y = hd;
         poseKid(kd, sit, ss, wlk);
         if (arm === 0) { la = ra = -1.05; }
-        else if (arm === 1) { var gv = 1 - sm01((lt - T_FLY1) / 0.5); la = M.lerp(-0.3, -1.0, gv); ra = M.lerp(-0.3, -1.45, gv); }
+        else if (arm === 1) { var gv = 1 - sm01((lt - T_FLY1 - 0.3) / 0.5); la = ra = M.lerp(-0.2, -1.3, gv); bow = sm01((lt - T_WALK) / 0.6) * gv; kd.pelvis.rotation.x += 0.4 * bow; }
         else if (arm === 2) { la = ra = M.lerp(-0.1, -0.7, sit); kd.headG.rotation.y = Math.sin(t * 0.7 + w.off) * 0.35 * sit; }
         else { la = ss * 0.5; ra = -ss * 0.5; }
         kd.lArm.rotation.x = la; kd.rArm.rotation.x = ra;
@@ -932,11 +932,11 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         var gf = w.gift, kx = k.x + Math.sin(w.hKidFace) * 0.2, kz = k.z + Math.cos(w.hKidFace) * 0.2, ky = plazaGroundY(k.x, k.z) + 0.3;
         if (lt < T_UP) {
           gf.visible = true; gf.rotation.y = hd;
-          var hx = x + Math.sin(hd) * 0.3, hz = z + Math.cos(hd) * 0.3, hy = gyv + 0.85;
+          var hx = x + Math.sin(hd) * 0.32, hz = z + Math.cos(hd) * 0.32, hy = gyv + 0.85 - 0.25 * bow;
           if (lt < T_FLY0) { gf.position.set(hx, hy, hz); }
           else {
             var f = sm01((lt - T_FLY0) / (T_FLY1 - T_FLY0));
-            gf.position.set(M.lerp(w.gx + Math.sin(w.hKid) * 0.3, kx, f), M.lerp(plazaGroundY(w.gx, w.gz) + 0.85, ky, f) + Math.sin(f * Math.PI) * 0.12, M.lerp(w.gz + Math.cos(w.hKid) * 0.3, kz, f));
+            gf.position.set(M.lerp(hx, kx, f), M.lerp(hy, ky, f), M.lerp(hz, kz, f));
           }
         } else { gf.visible = false; }
       }
