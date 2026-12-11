@@ -40,7 +40,7 @@ _hubMessaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = "yassa-GOPAY-shell-v15.7"; // v15.7 (donasi: 2 pilihan Anak Yatim + Rumah Kebaikan) | sebelumnya v15.6 (kecepatan penuh di mode lite HP + kontrol orbit sentuh 3D 360 derajat kiri-kanan-atas-bawah)
+const CACHE_NAME = "yassa-GOPAY-shell-v15.8"; // v15.8 (scene: anak duduk melingkar + donatur ojol berulang) | sebelumnya v15.7 (donasi: 2 pilihan Anak Yatim + Rumah Kebaikan) | sebelumnya v15.6 (kecepatan penuh di mode lite HP + kontrol orbit sentuh 3D 360 derajat kiri-kanan-atas-bawah)
 const SHELL_FILES = [
   "./",
   "./index.html",

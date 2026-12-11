@@ -713,7 +713,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         })
       ];
 
-      /* Pengantaran Berurutan Driver Ojol & Anak Menuju Logo YASSA */
+      /* Donatur diantar ojol -> turun -> beri bingkisan ke anak-anak yang berkumpul -> duduk bersama -> berulang */
       function plazaGroundY(x, z) {
         var d = Math.hypot(x - monX, z - monZ);
         return 0.02 + (1 - THREE.MathUtils.smoothstep(d, 5.55, 6.05)) * 0.2 + (1 - THREE.MathUtils.smoothstep(d, 4.35, 4.85)) * 0.16;
@@ -809,7 +809,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
         {
           delay: 0.0, arrDur: 1.65, disDur: 0.65, waitDur: 2.15, depDur: 5.5,
           moto: buildOjolMoto(0x0b7a4b, 0x10b981),
-          kid: buildKid({ shirt: 0xf59e0b, pants: 0x1e293b, pack: 0x0b7a4b, skin: 0xd99b72, hair: 0x18181b, cap: true, scale: 1.06 }),
+          kid: buildKid({ shirt: 0x0ea5e9, pants: 0x334155, pack: 0x7c3aed, skin: 0xc98a63, hair: 0x18181b, cap: true, scale: 1.42 }),
           rad: 2.05, dir: -1, ang: 0, spd: 2.95, off: 0.2, dist: 0, spin: 0,
           arrPath: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(8.5) + 1.0, 0, 8.5), new THREE.Vector3(roadX(5.2) + 1.35, 0, 5.2), new THREE.Vector3(monX + 1.65, 0, 2.65)]),
           depPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX + 1.65, 0, 2.65), new THREE.Vector3(monX + 4.85, 0, 1.85), new THREE.Vector3(roadX(-2.5) + 7.4, 0, -2.5), new THREE.Vector3(roadX(-16) + 7.4, 0, -16), new THREE.Vector3(roadX(-52) + 7.4, 0, -52)]),
@@ -817,9 +817,9 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           runPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX + 1.05, 0, 2.0), new THREE.Vector3(monX + 1.85, 0, monZ + 2.0), new THREE.Vector3(monX + 2.05, 0, monZ)])
         },
         {
-          delay: 4.2, arrDur: 2.0, disDur: 0.65, waitDur: 2.15, depDur: 5.5,
+          delay: 8, arrDur: 2.0, disDur: 0.65, waitDur: 2.15, depDur: 5.5,
           moto: buildOjolMoto(0x14532d, 0x22c55e),
-          kid: buildKid({ shirt: 0x10b981, pants: 0x1e3a5f, pack: 0xffc20e, skin: 0xe2ad84, hair: 0x1f1916, cap: false, scale: 0.96 }),
+          kid: buildKid({ shirt: 0xe11d48, pants: 0x1f2937, pack: 0xffc20e, skin: 0xe2ad84, hair: 0x1f1916, cap: false, scale: 1.36 }),
           rad: 1.65, dir: 1, ang: Math.PI, spd: 2.75, off: 2.1, dist: 0, spin: 0,
           arrPath: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(12.2) - 0.35, 0, 12.2), new THREE.Vector3(roadX(7.0) - 0.3, 0, 7.0), new THREE.Vector3(monX - 0.15, 0, 2.85)]),
           depPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX - 0.15, 0, 2.85), new THREE.Vector3(monX + 4.6, 0, 1.95), new THREE.Vector3(roadX(-2.5) + 7.4, 0, -2.5), new THREE.Vector3(roadX(-18) + 7.4, 0, -18), new THREE.Vector3(roadX(-54) + 7.4, 0, -54)]),
@@ -827,9 +827,9 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           runPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX - 0.85, 0, 2.05), new THREE.Vector3(monX - 1.55, 0, monZ + 2.2), new THREE.Vector3(monX - 1.65, 0, monZ)])
         },
         {
-          delay: 8.4, arrDur: 2.0, disDur: 0.65, waitDur: 2.15, depDur: 5.5,
+          delay: 16, arrDur: 2.0, disDur: 0.65, waitDur: 2.15, depDur: 5.5,
           moto: buildOjolMoto(0x0f766e, 0x10b981),
-          kid: buildKid({ shirt: 0x38bdf8, pants: 0x1f2937, pack: 0xf97316, skin: 0xc98a63, hair: 0x171717, cap: false, scale: 0.9 }),
+          kid: buildKid({ shirt: 0xf1f5f9, pants: 0x0f172a, pack: 0xf97316, skin: 0xd99b72, hair: 0x171717, cap: true, scale: 1.46 }),
           rad: 2.48, dir: -1, ang: 0, spd: 3.1, off: 4.0, dist: 0, spin: 0,
           arrPath: new THREE.CatmullRomCurve3([new THREE.Vector3(roadX(12.5) + 1.3, 0, 12.5), new THREE.Vector3(roadX(7.4) + 1.6, 0, 7.4), new THREE.Vector3(monX + 2.75, 0, 2.25)]),
           depPath: new THREE.CatmullRomCurve3([new THREE.Vector3(monX + 2.75, 0, 2.25), new THREE.Vector3(monX + 5.6, 0, 1.6), new THREE.Vector3(roadX(-2.5) + 7.4, 0, -2.5), new THREE.Vector3(roadX(-20) + 7.4, 0, -20), new THREE.Vector3(roadX(-56) + 7.4, 0, -56)]),
@@ -839,6 +839,107 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       ];
       waves.forEach(function (w) { w.arrLen = w.arrPath.getLength(); w.depLen = w.depPath.getLength(); w.runLen = w.runPath.getLength(); });
       var kidPt = new THREE.Vector3(), kidTan = new THREE.Vector3(), motoPt = new THREE.Vector3(), motoTan = new THREE.Vector3(), seatPos = new THREE.Vector3(), runStartTan = new THREE.Vector3();
+
+      var WCYC = 24, T_WALK = 6.0, T_FLY0 = 6.5, T_FLY1 = 7.4, T_GIVE = 7.9, T_SIT = 8.9, T_STAND = 18.0, T_UP = 18.8, T_OUT = 22.0;
+      var RING_R = 2.3, SLOT_N = 9, tpA = new THREE.Vector3(), tpB = new THREE.Vector3();
+      function sm01(u) { u = THREE.MathUtils.clamp(u, 0, 1); return u * u * (3 - 2 * u); }
+      function slotAng(k) { return k * Math.PI * 2 / SLOT_N + 0.35; }
+      function polarLerp(aS, rS, aE, rE, u, e0, e1, o) {
+        var a = aS + shortestAng(aS, aE) * u, r = rS + (rE - rS) * THREE.MathUtils.smoothstep(u, e0, e1);
+        return o.set(monX + Math.cos(a) * r, 0, monZ + Math.sin(a) * r);
+      }
+      function poseKid(kd, sit, ss, wlk) {
+        var M = THREE.MathUtils, st = 1 - sit, sw = ss * wlk * st;
+        kd.pelvis.position.y = M.lerp(0.44 + Math.abs(ss) * 0.04 * wlk, 0.11, sit);
+        kd.pelvis.rotation.x = M.lerp(0.08 + 0.06 * wlk, 0.04, sit);
+        kd.headG.rotation.x = -0.08; kd.headG.rotation.y = 0;
+        kd.lLeg.hip.rotation.x = -sw * 0.8 - 1.35 * sit; kd.rLeg.hip.rotation.x = sw * 0.8 - 1.35 * sit;
+        kd.lLeg.hip.rotation.z = -0.55 * sit; kd.rLeg.hip.rotation.z = 0.55 * sit;
+        kd.lLeg.knee.rotation.x = Math.max(0, sw) * 0.9 + 2.45 * sit; kd.rLeg.knee.rotation.x = Math.max(0, -sw) * 0.9 + 2.45 * sit;
+      }
+      function buildGift(kind, col) {
+        var g = new THREE.Group(), gold = new THREE.MeshStandardMaterial({ color: 0xffc20e, roughness: 0.35, metalness: 0.4 });
+        if (kind === 1) {
+          var en = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.025, 0.15), new THREE.MeshStandardMaterial({ color: 0xfdfdfd, roughness: 0.6 }));
+          var sl = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 14), gold); sl.position.y = 0.02; g.add(en, sl);
+        } else {
+          var bx = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.13, 0.16), new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 }));
+          var r1 = new THREE.Mesh(new THREE.BoxGeometry(0.165, 0.135, 0.032), gold), r2 = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.135, 0.165), gold);
+          g.add(bx, r1, r2);
+        }
+        g.visible = false; scene.add(g); return g;
+      }
+      /* Anak-anak berkumpul duduk melingkar di plaza (tidak berlari) */
+      var kidSlots = [0, 2, 3, 5, 6, 8];
+      var kidCfgs = [
+        { shirt: 0xf59e0b, pants: 0x1e293b, pack: 0x0b7a4b, skin: 0xd99b72, hair: 0x18181b, cap: true, scale: 0.9 },
+        { shirt: 0x10b981, pants: 0x1e3a5f, pack: 0xffc20e, skin: 0xe2ad84, hair: 0x1f1916, cap: false, scale: 0.84 },
+        { shirt: 0x38bdf8, pants: 0x1f2937, pack: 0xf97316, skin: 0xc98a63, hair: 0x171717, cap: false, scale: 0.8 },
+        { shirt: 0xf472b6, pants: 0x312e81, pack: 0x22c55e, skin: 0xe2ad84, hair: 0x1f1916, cap: false, scale: 0.86 },
+        { shirt: 0xa78bfa, pants: 0x1e293b, pack: 0xffc20e, skin: 0xd99b72, hair: 0x18181b, cap: true, scale: 0.78 },
+        { shirt: 0xfb7185, pants: 0x1f2937, pack: 0x0ea5e9, skin: 0xc98a63, hair: 0x171717, cap: false, scale: 0.88 }
+      ];
+      var kids = kidSlots.map(function (sl, i) {
+        var a = slotAng(sl), x = monX + Math.cos(a) * RING_R, z = monZ + Math.sin(a) * RING_R;
+        return { kd: buildKid(kidCfgs[i]), x: x, z: z, rest: Math.atan2(monX - x, monZ - z), ph: i * 1.7, odd: i % 2, rcv: 0, face: 0 };
+      });
+      /* [slot donatur, indeks anak penerima, warna bingkisan] */
+      [[1, 1, 0xef4444], [4, 3, 0x0ea5e9], [7, 5, 0x10b981]].forEach(function (c, i) {
+        var w = waves[i], sa = slotAng(c[0]), k = kids[c[1]];
+        w.sA = sa; w.rk = c[1];
+        w.sx = monX + Math.cos(sa) * RING_R; w.sz = monZ + Math.sin(sa) * RING_R;
+        var dx = w.sx - k.x, dz = w.sz - k.z, dl = Math.hypot(dx, dz) || 1;
+        w.gx = k.x + dx / dl * 0.95; w.gz = k.z + dz / dl * 0.95;
+        w.gA = Math.atan2(w.gz - monZ, w.gx - monX); w.gR = Math.hypot(w.gx - monX, w.gz - monZ);
+        w.lA = Math.atan2(w.land.z - monZ, w.land.x - monX); w.lR = Math.hypot(w.land.x - monX, w.land.z - monZ);
+        w.hKid = Math.atan2(k.x - w.gx, k.z - w.gz); w.hKidFace = Math.atan2(w.gx - k.x, w.gz - k.z);
+        w.hCtr = Math.atan2(monX - w.sx, monZ - w.sz);
+        polarLerp(w.lA, w.lR, w.gA, w.gR, 0, 0.45, 1, tpA); polarLerp(w.lA, w.lR, w.gA, w.gR, 0.03, 0.45, 1, tpB);
+        w.h0 = w.hEnd = Math.atan2(tpB.x - tpA.x, tpB.z - tpA.z);
+        w.gift = buildGift(i === 1 ? 1 : 0, c[2]);
+      });
+      function donorAfter(w, kd, lt, disEnd, t) {
+        var M = THREE.MathUtils, x, z, hd, u, sit = 0, wlk = 0, arm = 0, ss = Math.sin(t * 8.2 + w.off);
+        if (lt >= T_OUT) { kd.g.visible = false; w.gift.visible = false; return; }
+        kd.g.visible = true; kd.shw.visible = true;
+        if (lt < T_WALK) {
+          u = M.clamp((lt - disEnd) / (T_WALK - disEnd), 0, 1);
+          polarLerp(w.lA, w.lR, w.gA, w.gR, u, 0.45, 1, tpA); polarLerp(w.lA, w.lR, w.gA, w.gR, Math.min(1, u + 0.03), 0.45, 1, tpB);
+          x = tpA.x; z = tpA.z; hd = Math.atan2(tpB.x - tpA.x, tpB.z - tpA.z); wlk = 1; w.hEnd = hd;
+        } else if (lt < T_GIVE) {
+          x = w.gx; z = w.gz; hd = w.hEnd + shortestAng(w.hEnd, w.hKid) * sm01((lt - T_WALK) / 0.5); arm = 1;
+        } else if (lt < T_SIT) {
+          var s1 = sm01((lt - T_GIVE) / (T_SIT - T_GIVE));
+          x = M.lerp(w.gx, w.sx, s1); z = M.lerp(w.gz, w.sz, s1); hd = w.hKid + shortestAng(w.hKid, w.hCtr) * s1; sit = s1; arm = 2;
+        } else if (lt < T_UP) {
+          x = w.sx; z = w.sz; hd = w.hCtr; arm = 2;
+          sit = lt < T_STAND ? 1 : 1 - sm01((lt - T_STAND) / (T_UP - T_STAND));
+        } else {
+          u = (lt - T_UP) / (T_OUT - T_UP);
+          polarLerp(w.sA, RING_R, w.lA, w.lR, u, 0, 0.5, tpA); polarLerp(w.sA, RING_R, w.lA, w.lR, Math.min(1, u + 0.03), 0, 0.5, tpB);
+          x = tpA.x; z = tpA.z; hd = Math.atan2(tpB.x - tpA.x, tpB.z - tpA.z); wlk = 1; arm = 3;
+        }
+        var gyv = plazaGroundY(x, z), la, ra;
+        kd.g.position.set(x, gyv, z); kd.g.rotation.y = hd;
+        poseKid(kd, sit, ss, wlk);
+        if (arm === 0) { la = ra = -1.05; }
+        else if (arm === 1) { var gv = 1 - sm01((lt - T_FLY1) / 0.5); la = M.lerp(-0.3, -1.0, gv); ra = M.lerp(-0.3, -1.45, gv); }
+        else if (arm === 2) { la = ra = M.lerp(-0.1, -0.7, sit); kd.headG.rotation.y = Math.sin(t * 0.7 + w.off) * 0.35 * sit; }
+        else { la = ss * 0.5; ra = -ss * 0.5; }
+        kd.lArm.rotation.x = la; kd.rArm.rotation.x = ra;
+        var k = kids[w.rk], rc = sm01((lt - 5.6) / 0.8) * (1 - sm01((lt - 17.8) / 1.0));
+        if (rc > 0) { k.rcv = Math.max(k.rcv, rc); k.face = w.hKidFace; }
+        var gf = w.gift, kx = k.x + Math.sin(w.hKidFace) * 0.2, kz = k.z + Math.cos(w.hKidFace) * 0.2, ky = plazaGroundY(k.x, k.z) + 0.3;
+        if (lt < T_UP) {
+          gf.visible = true; gf.rotation.y = hd;
+          var hx = x + Math.sin(hd) * 0.3, hz = z + Math.cos(hd) * 0.3, hy = gyv + 0.85;
+          if (lt < T_FLY0) { gf.position.set(hx, hy, hz); }
+          else {
+            var f = sm01((lt - T_FLY0) / (T_FLY1 - T_FLY0));
+            gf.position.set(M.lerp(w.gx + Math.sin(w.hKid) * 0.3, kx, f), M.lerp(plazaGroundY(w.gx, w.gz) + 0.85, ky, f) + Math.sin(f * Math.PI) * 0.12, M.lerp(w.gz + Math.cos(w.hKid) * 0.3, kz, f));
+          }
+        } else { gf.visible = false; }
+      }
 
       /* Gedung Pencakar Langit Ibu Kota + Lalu Lintas Kendaraan Ramai */
       var bldgCount = 52;
@@ -1052,9 +1153,11 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           }
         }
 
+        for (var kr = 0; kr < kids.length; kr++) kids[kr].rcv = 0;
         for (var wi = 0; wi < waves.length; wi++) {
           var w = waves[wi], lt = animT - w.delay;
-          if (lt < 0) { w.moto.g.visible = false; w.kid.g.visible = false; continue; }
+          if (lt < 0) { w.moto.g.visible = false; w.kid.g.visible = false; w.gift.visible = false; continue; }
+          lt %= WCYC;
           var disStart = w.arrDur + 0.15, disEnd = disStart + w.disDur, depStart = w.arrDur + w.waitDur, depEnd = depStart + w.depDur;
           var mRotY = 0;
           if (lt < w.arrDur) {
@@ -1088,9 +1191,9 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
             w.moto.g.visible = false;
           }
 
-          seatPos.set(w.moto.g.position.x + Math.sin(mRotY) * -0.34, 0.35, w.moto.g.position.z + Math.cos(mRotY) * -0.34);
+          seatPos.set(w.moto.g.position.x + Math.sin(mRotY) * -0.34, 0.79 - 0.44 * w.kid.sc, w.moto.g.position.z + Math.cos(mRotY) * -0.34);
           var kd = w.kid;
-          kd.g.visible = true; kd.g.scale.setScalar(kd.sc);
+          kd.g.visible = true; kd.g.scale.setScalar(kd.sc); if (lt < disEnd) w.gift.visible = false;
           if (lt < disStart) {
             kd.shw.visible = false;
             kd.g.position.copy(seatPos); kd.g.rotation.y = mRotY;
@@ -1105,8 +1208,7 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
             kd.shw.visible = du > 0.35;
             var ly = plazaGroundY(w.land.x, w.land.z);
             kd.g.position.set(THREE.MathUtils.lerp(seatPos.x, w.land.x, sdu), THREE.MathUtils.lerp(seatPos.y, ly, sdu) + Math.sin(du * Math.PI) * 0.28, THREE.MathUtils.lerp(seatPos.z, w.land.z, sdu));
-            w.runPath.getTangentAt(0, runStartTan);
-            kd.g.rotation.y = mRotY + shortestAng(mRotY, Math.atan2(runStartTan.x, runStartTan.z)) * sdu;
+            kd.g.rotation.y = mRotY + shortestAng(mRotY, w.h0) * sdu;
             var ub = 1 - sdu;
             kd.pelvis.position.y = 0.44; kd.pelvis.rotation.x = 0.18; kd.headG.rotation.x = -0.1;
             kd.lArm.rotation.x = THREE.MathUtils.lerp(-0.78, 0.45, sdu); kd.rArm.rotation.x = THREE.MathUtils.lerp(-0.78, -0.45, sdu);
@@ -1114,34 +1216,22 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
             kd.lLeg.hip.rotation.z = -0.26 * ub; kd.rLeg.hip.rotation.z = 0.26 * ub;
             kd.lLeg.knee.rotation.x = 1.38 * ub; kd.rLeg.knee.rotation.x = 1.38 * ub;
           } else {
-            kd.shw.visible = true; kd.lLeg.hip.rotation.z = 0; kd.rLeg.hip.rotation.z = 0;
-            var rBoost = 1 + donateBoost * 0.45, stepD = w.spd * rBoost * dt * mRate;
-            var kpx = 0, kpz = 0, khd = 0;
-            if (w.dist < w.runLen) {
-              w.dist += stepD;
-              if (w.dist < w.runLen) {
-                w.runPath.getPointAt(THREE.MathUtils.clamp(w.dist / w.runLen, 0, 1), kidPt);
-                w.runPath.getTangentAt(THREE.MathUtils.clamp(w.dist / w.runLen, 0, 1), kidTan);
-                kpx = kidPt.x; kpz = kidPt.z; khd = Math.atan2(kidTan.x, kidTan.z);
-              } else {
-                w.ang += ((w.dist - w.runLen) / w.rad) * w.dir;
-                kpx = monX + Math.cos(w.ang) * w.rad; kpz = monZ + Math.sin(w.ang) * w.rad;
-                khd = Math.atan2(-Math.sin(w.ang) * w.dir, Math.cos(w.ang) * w.dir);
-              }
-            } else {
-              w.ang += (stepD / w.rad) * w.dir;
-              kpx = monX + Math.cos(w.ang) * w.rad; kpz = monZ + Math.sin(w.ang) * w.rad;
-              khd = Math.atan2(-Math.sin(w.ang) * w.dir, Math.cos(w.ang) * w.dir);
-            }
-            var strd = animT * 11.5 * rBoost + w.off, ss = Math.sin(strd);
-            kd.g.position.set(kpx, plazaGroundY(kpx, kpz), kpz);
-            kd.g.rotation.y = khd;
-            kd.pelvis.position.y = 0.44 + Math.abs(ss) * 0.065; kd.pelvis.rotation.x = 0.2;
-            kd.headG.rotation.x = -0.14 + Math.sin(strd * 2) * 0.04;
-            kd.lArm.rotation.x = ss * 0.9; kd.rArm.rotation.x = -ss * 0.9;
-            kd.lLeg.hip.rotation.x = -ss * 0.92; kd.rLeg.hip.rotation.x = ss * 0.92;
-            kd.lLeg.knee.rotation.x = Math.max(0, ss) * 1.15; kd.rLeg.knee.rotation.x = Math.max(0, -ss) * 1.15;
+            donorAfter(w, kd, lt, disEnd, animT);
           }
+        }
+
+        for (var ki = 0; ki < kids.length; ki++) {
+          var k = kids[ki], kk = k.kd, rc = k.rcv, kph = animT * 0.9 + k.ph;
+          kk.g.visible = true; kk.shw.visible = true; kk.g.scale.setScalar(kk.sc);
+          kk.g.position.set(k.x, plazaGroundY(k.x, k.z), k.z);
+          kk.g.rotation.y = k.rest + shortestAng(k.rest, k.face) * rc;
+          poseKid(kk, 1, 0, 0);
+          kk.pelvis.rotation.x = 0.04 + Math.sin(kph * 1.4) * 0.02;
+          kk.headG.rotation.y = Math.sin(kph * 0.7) * 0.4 * (1 - rc);
+          kk.headG.rotation.x = -0.08 - rc * 0.2;
+          var gest = k.odd ? Math.max(0, Math.sin(animT * 1.9 + k.ph)) * 0.45 : 0;
+          kk.lArm.rotation.x = THREE.MathUtils.lerp(-0.7 + Math.sin(kph * 1.2) * 0.05, -1.25, rc);
+          kk.rArm.rotation.x = THREE.MathUtils.lerp(-0.7 - gest, -1.25, rc);
         }
 
         for (var cvi = 0; cvi < crossTraffic.length; cvi++) {
