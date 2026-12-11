@@ -2,7 +2,7 @@
    Menampilkan diorama 3D penuh di HP & laptop: gedung pencakar langit ibu kota bercahaya, lampu jalan PJU,
    jalan aspal bulevar + jalan silang dengan lalu lintas mobil/bus/motor yang ramai, gerbang lengkung kembar,
    logo YASSA 3D di bawah hati emas, motor kurir, dan anak-anak berlari memutari logo YASSA.
-   - Ketuk "Donasi Anak Yatim" -> kamera mendekat ke hati emas + sheet Kitabisa
+   - Ketuk "Donasi" -> kamera mendekat ke hati emas + sheet 2 pilihan Kitabisa (Anak Yatim / Rumah Kebaikan)
    - Klik "Masuk Pengurus" -> kamera meluncur menembus gerbang 3D ke form #loginScreen
    - Saat tombol Masuk ditekan -> layar fokus cincin orbit presisi ("Sedang masuk...")
    Matikan: tambahkan ?intro=0 di URL. Tidak mengubah isi atau cara kerja login.
@@ -13,6 +13,11 @@
   var KITABISA_URL = window.YASSA_KITABISA_URL || "https://kitabisa.com/campaign/gojekbantuyatim?utm_source=socialsharing_donor_web_undefined&utm_medium=share_campaign_whatsapp&utm_campaign=share_detail_campaign";
   if (!/^https?:\/\//i.test(KITABISA_URL)) KITABISA_URL = "https://kitabisa.com/";
   KITABISA_URL = KITABISA_URL.replace(/["'<>\s]/g, "");
+
+  /* Pilihan ke-2: Rumah Kebaikan (bisa diganti lewat window.YASSA_RUMAHKEBAIKAN_URL) */
+  var RUMAHKEBAIKAN_URL = window.YASSA_RUMAHKEBAIKAN_URL || "https://kitabisa.com/campaign/patunganrumahkebaikan?utm_source=socialsharing_campaigner_web_4432d30ff19c6330ba0e218241d16965&utm_medium=share_campaign_whatsapp&utm_campaign=share_detail_campaign";
+  if (!/^https?:\/\//i.test(RUMAHKEBAIKAN_URL)) RUMAHKEBAIKAN_URL = "https://kitabisa.com/";
+  RUMAHKEBAIKAN_URL = RUMAHKEBAIKAN_URL.replace(/["'<>\s]/g, "");
 
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
@@ -220,6 +225,13 @@
 .ys-link a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font-size:12.5px;font-weight:600;text-decoration:none}
 .ys-link button{flex-shrink:0;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.1);color:inherit;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 #ysOverlay.light .ys-link button{background:#fff}
+.ys-opt{padding:12px 12px 12px 14px;border-radius:16px;border:1px solid rgba(255,194,14,.38);background:rgba(255,194,14,.07);margin-bottom:12px}
+.ys-opt-title{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;margin-bottom:2px}
+.ys-opt-title svg{width:18px;height:18px;color:#FFC20E;flex-shrink:0}
+#ysOverlay.light .ys-opt-title svg{color:#B45309}
+.ys-opt-desc{margin:0 0 10px!important;font-size:12.5px!important;line-height:1.5!important}
+.ys-opt .ys-link{margin-bottom:0}
+.ys-opt .ys-btn{margin-top:10px}
 .ys-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:14px;border:none;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;margin-top:10px}
 .ys-btn.p{background:#FFC20E;color:#111820;font-weight:800}.ys-btn.g{background:#0B7A4B;color:#FFFFFF}.ys-btn.o{background:transparent;color:inherit;border:1px solid rgba(148,163,184,.36)}
 
@@ -1277,15 +1289,16 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
     if (overlay.__setSceneMode) overlay.__setSceneMode("choose");
   }
   function salin(btn) {
+    var url = btn.getAttribute("data-url") || KITABISA_URL;
     var done = function () { btn.textContent = "Tersalin"; setTimeout(function () { btn.textContent = "Salin"; }, 1800); };
     function fallbackCopy() {
       try {
-        var ta = document.createElement("textarea"); ta.value = KITABISA_URL; ta.setAttribute("readonly", "");
+        var ta = document.createElement("textarea"); ta.value = url; ta.setAttribute("readonly", "");
         ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta);
         ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
       } catch (e) {}
     }
-    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(KITABISA_URL).then(done, fallbackCopy); return; } } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, fallbackCopy); return; } } catch (e) {}
     fallbackCopy();
   }
 
@@ -1305,6 +1318,8 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
       }
       var teks = KITABISA_URL.replace(/^https?:\/\//i, "").replace(/\/$/, "");
       var HREF = KITABISA_URL.replace(/&/g, "&amp;");
+      var teksRK = RUMAHKEBAIKAN_URL.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+      var HREF_RK = RUMAHKEBAIKAN_URL.replace(/&/g, "&amp;");
       overlay.innerHTML =
         '<div id="ys3dHost" aria-hidden="true"></div>' +
         '<div class="ys-scrim" aria-hidden="true"></div>' +
@@ -1317,19 +1332,29 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           '</header>' +
           '<section class="ys-gateway" aria-label="Pilihan Masuk YASSA">' +
             '<div class="ys-actions">' +
-              '<button type="button" class="ys-act donasi" data-ys="donasi"><span class="ys-act-left"><span class="ys-act-ico">' + HEART_ICO + '</span><span class="ys-act-label">Donasi Anak Yatim</span></span>' + CHEVRON_ICO + '</button>' +
+              '<button type="button" class="ys-act donasi" data-ys="donasi"><span class="ys-act-left"><span class="ys-act-ico">' + HEART_ICO + '</span><span class="ys-act-label">Donasi</span></span>' + CHEVRON_ICO + '</button>' +
               '<button type="button" class="ys-act login" data-ys="login"><span class="ys-act-left"><span class="ys-act-ico">' + SHIELD_ICO + '</span><span class="ys-act-label">Masuk Pengurus</span></span>' + CHEVRON_ICO + '</button>' +
             '</div>' +
           '</section>' +
         '</div>' +
         '<div class="ys-bloom"></div>' +
         '<div class="ys-backdrop" data-ys="kembali" aria-hidden="true"></div>' +
-        '<div class="ys-sheet" role="dialog" aria-label="Donasi lewat Kitabisa">' +
+        '<div class="ys-sheet" role="dialog" aria-label="Pilihan donasi lewat Kitabisa">' +
           '<div class="ys-sheet-kicker">Yayasan Salam Satu Aspal · Kitabisa</div>' +
-          '<h2>Salurkan kebaikanmu</h2>' +
-          '<p>Donasimu untuk anak yatim, yatim piatu, dan saudara disabilitas disalurkan resmi lewat Kitabisa.</p>' +
-          '<div class="ys-link"><a href="' + HREF + '" target="_blank" rel="noopener noreferrer">' + teks + '</a><button type="button" data-ys="salin">Salin</button></div>' +
-          '<a class="ys-btn p" href="' + HREF + '" target="_blank" rel="noopener noreferrer">Buka Halaman Kitabisa</a>' +
+          '<h2>Pilih tujuan donasi</h2>' +
+          '<p>Donasimu disalurkan resmi lewat Kitabisa. Pilih salah satu program di bawah.</p>' +
+          '<div class="ys-opt">' +
+            '<div class="ys-opt-title">' + HEART_ICO + 'Anak Yatim</div>' +
+            '<p class="ys-opt-desc">Untuk anak yatim, yatim piatu, dan saudara disabilitas.</p>' +
+            '<div class="ys-link"><a href="' + HREF + '" target="_blank" rel="noopener noreferrer">' + teks + '</a><button type="button" data-ys="salin" data-url="' + HREF + '">Salin</button></div>' +
+            '<a class="ys-btn p" href="' + HREF + '" target="_blank" rel="noopener noreferrer">Donasi Anak Yatim</a>' +
+          '</div>' +
+          '<div class="ys-opt">' +
+            '<div class="ys-opt-title">' + HEART_ICO + 'Rumah Kebaikan</div>' +
+            '<p class="ys-opt-desc">Patungan untuk Rumah Kebaikan.</p>' +
+            '<div class="ys-link"><a href="' + HREF_RK + '" target="_blank" rel="noopener noreferrer">' + teksRK + '</a><button type="button" data-ys="salin" data-url="' + HREF_RK + '">Salin</button></div>' +
+            '<a class="ys-btn p" href="' + HREF_RK + '" target="_blank" rel="noopener noreferrer">Donasi Rumah Kebaikan</a>' +
+          '</div>' +
           '<button type="button" class="ys-btn g" data-ys="keLogin">Lanjut ke Login Portal</button>' +
           '<button type="button" class="ys-btn o" data-ys="kembali">Kembali</button>' +
         '</div>';
