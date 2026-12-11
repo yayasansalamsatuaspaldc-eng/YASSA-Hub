@@ -229,7 +229,7 @@
 .ys-opt-title{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;margin-bottom:2px}
 .ys-opt-title svg{width:18px;height:18px;color:#FFC20E;flex-shrink:0}
 #ysOverlay.light .ys-opt-title svg{color:#B45309}
-.ys-opt-desc{margin:0 0 10px!important;font-size:12.5px!important;line-height:1.5!important}
+.ys-opt-desc{margin:0 0 2px!important;font-size:12.5px!important;line-height:1.5!important}
 .ys-opt .ys-link{margin-bottom:0}
 .ys-opt .ys-btn{margin-top:10px}
 .ys-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:14px;border:none;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;margin-top:10px}
@@ -1346,13 +1346,11 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
           '<div class="ys-opt">' +
             '<div class="ys-opt-title">' + HEART_ICO + 'Anak Yatim</div>' +
             '<p class="ys-opt-desc">Untuk anak yatim, yatim piatu, dan saudara disabilitas.</p>' +
-            '<div class="ys-link"><a href="' + HREF + '" target="_blank" rel="noopener noreferrer">' + teks + '</a><button type="button" data-ys="salin" data-url="' + HREF + '">Salin</button></div>' +
             '<a class="ys-btn p" href="' + HREF + '" target="_blank" rel="noopener noreferrer">Donasi Anak Yatim</a>' +
           '</div>' +
           '<div class="ys-opt">' +
             '<div class="ys-opt-title">' + HEART_ICO + 'Rumah Kebaikan</div>' +
             '<p class="ys-opt-desc">Patungan untuk Rumah Kebaikan.</p>' +
-            '<div class="ys-link"><a href="' + HREF_RK + '" target="_blank" rel="noopener noreferrer">' + teksRK + '</a><button type="button" data-ys="salin" data-url="' + HREF_RK + '">Salin</button></div>' +
             '<a class="ys-btn p" href="' + HREF_RK + '" target="_blank" rel="noopener noreferrer">Donasi Rumah Kebaikan</a>' +
           '</div>' +
           '<button type="button" class="ys-btn g" data-ys="keLogin">Lanjut ke Login Portal</button>' +
