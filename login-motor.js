@@ -1353,7 +1353,6 @@ html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
             '<p class="ys-opt-desc">Patungan untuk Rumah Kebaikan.</p>' +
             '<a class="ys-btn p" href="' + HREF_RK + '" target="_blank" rel="noopener noreferrer">Donasi Rumah Kebaikan</a>' +
           '</div>' +
-          '<button type="button" class="ys-btn g" data-ys="keLogin">Lanjut ke Login Portal</button>' +
           '<button type="button" class="ys-btn o" data-ys="kembali">Kembali</button>' +
         '</div>';
       document.body.appendChild(overlay);
