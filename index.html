@@ -17764,6 +17764,7 @@ function openProgramPage_(key, switchDir) {
   if (area) area.scrollTop = 0;
   if (key === "gopay") loadProgramGopayPage_();
   else if (key === "sapa") loadProgramSapaPage_();
+  else if (key === "pedas") loadProgramPedasPage_();
   else renderProgramTersalurPage_(key, 0);
 }
 
@@ -18023,6 +18024,72 @@ const PROGRAM_TERSALUR_CFG_ = {
            ambil: function (w) { return { nama: String(w.wilayah || "-"), v: { penerima: Number(w.penerima || 0), nilai: Number(w.nilai || 0) }, ket: w.bulanLabel || "" }; } }
 };
 
+// ---------- PEDAS: data anak (KK, anak, yatim piatu, disabilitas ANAK) ----------
+// Sumber: action "getDataAnakPedas" (anak yang kolom PROGRAM-nya mengandung "pedas").
+// Disabilitas ORTU tidak masuk PEDAS. Data penyaluran (Rp) tetap dari berandaStatsCache.
+let dataAnakPedasCache = (function () {
+  try {
+    const cached = localStorage.getItem("yassa_hub_anak_pedas_cache");
+    if (cached) return JSON.parse(cached);
+  } catch (e) {}
+  return null;
+})();
+
+function saveDataAnakPedasCacheHub() {
+  try {
+    localStorage.setItem("yassa_hub_anak_pedas_cache", JSON.stringify(dataAnakPedasCache));
+  } catch (e) {}
+}
+
+function loadProgramPedasPage_() {
+  renderProgramTersalurPage_("pedas", 0);
+  callGASWithRetry_("getDataAnakPedas", [authToken])
+    .then(function (data) {
+      dataAnakPedasCache = data;
+      saveDataAnakPedasCacheHub();
+      if (programPageKey_ === "pedas") renderProgramTersalurPage_("pedas", 0);
+    })
+    .catch(function () {
+      // Gagal fetch -- biarkan tampilan/cache lama.
+    });
+}
+
+function htmlKpiAnakPedas_(a) {
+  const cell = function (accentHex, numClass, angka, label) {
+    const isi = a ? Number(angka || 0).toLocaleString("id-ID") : '<span class="kv-loading">...</span>';
+    return '<div class="pg-kpi-cell" style="--cell-accent:' + accentHex + ';">' +
+      '<div class="pg-kpi-val ' + numClass + '">' + isi + '</div>' +
+      '<div class="pg-kpi-lbl">' + label + '</div></div>';
+  };
+  return '<div style="font-size:10.5px; font-weight:700; color: var(--text-secondary); margin:12px 2px 6px;">Data Anak PEDAS</div>' +
+    '<div class="pg-kpi-strip">' +
+      cell("#3B82F6", "pg-num-blue", a && a.totalKK, "KK") +
+      cell("#22C55E", "pg-num-green", a && a.totalAnakPedas, "Anak PEDAS") +
+      cell("#C084FC", "pg-num-purple", a && a.totalYatimPiatu, "Yatim Piatu") +
+      cell("#F59E0B", "pg-num-amber", a && a.totalDisabilitas, "Disabilitas") +
+    '</div>';
+}
+
+// Gabungkan data penyaluran (Rp) + data anak per wilayah (dicocokkan lewat nama wilayah yang dinormalkan).
+function gabungRincianPedas_(penyaluran, anak) {
+  const peta = {};
+  const urut = [];
+  function ambil(nama) {
+    const k = normalNamaWilayah_(nama);
+    if (!peta[k]) { peta[k] = { nama: String(nama), kk: 0, anak: 0, piatu: 0, dsb: 0, nilai: 0 }; urut.push(k); }
+    return peta[k];
+  }
+  (penyaluran || []).forEach(function (w) { ambil(w.wilayah || "-").nilai += Number(w.nilai || 0); });
+  ((anak && anak.rincianWilayah) || []).forEach(function (r) {
+    const x = ambil(r.wilayah || "-");
+    x.kk += Number(r.jumlahKK || 0);
+    x.anak += Number(r.jumlahAnakPedas || 0);
+    x.piatu += Number(r.jumlahYatimPiatu || 0);
+    x.dsb += Number(r.jumlahDisabilitas || 0);
+  });
+  return urut.map(function (k) { return peta[k]; });
+}
+
 function renderProgramTersalurPage_(key, percobaan) {
   const el = document.getElementById("programGopayContent");
   const cfg = PROGRAM_TERSALUR_CFG_[key];
@@ -18052,8 +18119,23 @@ function renderProgramTersalurPage_(key, percobaan) {
   }
 
   const warnaKolom = [p.color, p.color];
-  const kolom = cfg.kolom.map(function (k, i) { return { key: k.key, label: k.label, rp: k.rp, warna: warnaKolom[i % 2] }; });
-  const kartu = kelompokkanWilayah_(data.rincianWilayah || [], cfg.ambil);
+  let kolom = cfg.kolom.map(function (k, i) { return { key: k.key, label: k.label, rp: k.rp, warna: warnaKolom[i % 2] }; });
+  let kartu = kelompokkanWilayah_(data.rincianWilayah || [], cfg.ambil);
+  const anakPedas = (key === "pedas") ? dataAnakPedasCache : null;
+  if (anakPedas) {
+    // PEDAS: tampilkan data anak per wilayah (+ total bantuan tersalur sebagai keterangan)
+    kolom = [
+      { key: "kk", label: "KK", warna: "#93C5FD" },
+      { key: "anak", label: "Anak PEDAS", warna: "#86EFAC" },
+      { key: "piatu", label: "Yatim Piatu", warna: "#D8B4FE" },
+      { key: "dsb", label: "Disabilitas", warna: "#FDE68A" }
+    ];
+    const ketBantuan = function (nilai) { return Number(nilai || 0) > 0 ? "Bantuan tersalur: " + formatRupiahHub(nilai) : ""; };
+    kartu = kelompokkanWilayah_(gabungRincianPedas_(data.rincianWilayah || [], anakPedas), function (r) {
+      return { nama: r.nama, v: { kk: r.kk, anak: r.anak, piatu: r.piatu, dsb: r.dsb, nilai: r.nilai }, ket: ketBantuan(r.nilai) };
+    });
+    kartu.forEach(function (k) { if (k.kelompok) k.ket = ketBantuan(k.v.nilai); });
+  }
   const tahun = data.tahun || new Date().getFullYear();
   const kpiCell = function (teks, label, isMoney) {
     return '<div class="pg-kpi-cell" style="--cell-accent:' + p.color + ';">' +
@@ -18077,7 +18159,9 @@ function renderProgramTersalurPage_(key, percobaan) {
           kpiCell(formatRupiahHub(data.totalDisalurkan || 0), key === "baso" ? "Total Dana Tersalur" : "Total Bantuan Tersalur", true) +
           kpiCell(Number(data.jumlahWilayah || 0).toLocaleString("id-ID"), "Wilayah Tersalur", false) +
         '</div>' +
-        '<div class="pg-summary-note">Rekapitulasi penyaluran tahun ' + escapeHtmlHub(String(tahun)) + ' seluruh wilayah YASSA.</div>' +
+        (key === "pedas" ? htmlKpiAnakPedas_(anakPedas) : '') +
+        '<div class="pg-summary-note">Rekapitulasi penyaluran tahun ' + escapeHtmlHub(String(tahun)) + ' seluruh wilayah YASSA.' +
+          (key === "pedas" ? ' Data anak PEDAS = anak yang ikut program PEDAS (termasuk yang juga SAPA); disabilitas = disabilitas anak, diambil dari YASSA Mobile.' : '') + '</div>' +
       '</div>' +
     '</div>' +
     htmlDaftarRincianWilayah_(kartu, kolom, p.color) +
