@@ -13155,6 +13155,7 @@ function renderContent() {
     loadBerandaStats();
     loadDataAnakYatimPreviewBeranda();
     loadDataAnakAsuhPreviewBeranda();
+    loadDataAnakPedasPreviewBeranda();
     loadAgendaMendatangBeranda();
     initProgramSelectorCoverflow();
     return;
@@ -17501,7 +17502,7 @@ function renderTotalAnakYassaCardHtml_() {
     '<div class="tay-icon" style="width:32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">' +
     '<span class="material-symbols-outlined" style="font-size:18px; font-variation-settings: \'FILL\' 1;">groups</span></div>' +
     '<div style="flex:1; min-width:0;"><h3 class="tay-title" style="font-size:13px; font-weight:700; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Total Anak YASSA</h3>' +
-    '<div class="tay-sub" style="font-size:10px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Gopay + SAPA &bull; Semua Wilayah</div></div>' +
+    '<div class="tay-sub" style="font-size:10px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Gopay + SAPA + PEDAS &bull; Semua Wilayah</div></div>' +
     '<span class="material-symbols-outlined tay-chevron" style="font-size:22px; flex-shrink:0;">chevron_right</span></div>' +
     '<div style="display:flex; align-items:stretch; gap:4px;">' +
     mini('tay-total', 'Total Anak', '#FFFFFF') + sep +
@@ -17520,20 +17521,25 @@ function updateTotalAnakYassaCard_() {
       else animateCountValue_(el, v);
     });
   }
+  const pd = (typeof dataAnakPedasCache !== "undefined") ? dataAnakPedasCache : null;
   const gAnak = g ? Number(g.totalYatim || 0) : null;
   const sAnak = s ? Number(s.totalAnakAsuh || 0) : null;
-  const siap = gAnak !== null && sAnak !== null;
+  // PEDAS: hanya anak yang HANYA ikut PEDAS (anak "SAPA, PEDAS" sudah terhitung di SAPA).
+  // Kalau data PEDAS gagal dimuat dan belum ada cache, dihitung 0 supaya kartu tidak "..." selamanya.
+  const pAnak = pd ? Number(pd.totalAnakPedasSaja || 0) : (dataAnakPedasGagal_ ? 0 : null);
+  const pPiatu = pd ? Number(pd.totalYatimPiatuSaja || 0) : 0;
+  const siap = gAnak !== null && sAnak !== null && pAnak !== null;
   setAll('tay-gopay', gAnak);
   setAll('tay-sapa', sAnak);
-  setAll('tay-total', siap ? gAnak + sAnak : null);
+  setAll('tay-total', siap ? gAnak + sAnak + pAnak : null);
   // Kartu "Ringkasan YASSA" > Anak (Gopay & Anak Asuh)
   if (siap) {
     const elStatAnak = document.getElementById('statTotalAnak');
-    if (elStatAnak) animateCountValue_(elStatAnak, gAnak + sAnak);
-    berandaStatsCache.totalAnak = gAnak + sAnak;
+    if (elStatAnak) animateCountValue_(elStatAnak, gAnak + sAnak + pAnak);
+    berandaStatsCache.totalAnak = gAnak + sAnak + pAnak;
     try { saveBerandaCacheHub(); } catch (e) {}
   }
-  setAll('tay-piatu', siap ? Number(g.totalYatimPiatu || 0) + Number(s.totalYatimPiatu || 0) : null);
+  setAll('tay-piatu', siap ? Number(g.totalYatimPiatu || 0) + Number(s.totalYatimPiatu || 0) + pPiatu : null);
   setAll('tay-dsb', siap ? Number(g.totalDisabilitas || 0) + Number(s.totalDisabilitas || 0) : null);
 }
 
@@ -17551,7 +17557,7 @@ function loadTotalAnakYassa() {
   const el = document.getElementById("totalAnakYassaContent");
   const adaCache = !!(dataAnakYatimCache && dataAnakAsuhCache);
   if (adaCache) {
-    renderTotalAnakYassa(dataAnakYatimCache, dataAnakAsuhCache, true);
+    renderTotalAnakYassa(dataAnakYatimCache, dataAnakAsuhCache, true, dataAnakPedasCache);
   } else {
     el.innerHTML = `
       <div style="display:flex; align-items:center; justify-content:center; padding: 60px 0; color: var(--text-secondary); font-size: 12.5px; gap: 8px;">
@@ -17561,10 +17567,12 @@ function loadTotalAnakYassa() {
   Promise.all([
     callGASWithRetry_("getDataAnakYatim", [authToken]),
     callGASWithRetry_("getDataAnakAsuh", [authToken]),
+    callGASWithRetry_("getDataAnakPedas", [authToken]).catch(function () { return dataAnakPedasCache; }),
   ]).then(function (hasil) {
     dataAnakYatimCache = hasil[0]; saveDataAnakYatimCacheHub();
     dataAnakAsuhCache = hasil[1]; saveDataAnakAsuhCacheHub();
-    renderTotalAnakYassa(hasil[0], hasil[1], false);
+    if (hasil[2]) { dataAnakPedasCache = hasil[2]; saveDataAnakPedasCacheHub(); }
+    renderTotalAnakYassa(hasil[0], hasil[1], false, hasil[2]);
     try { updateTotalAnakYassaCard_(); } catch (e) {}
   }).catch(function (err) {
     if (adaCache) return; // data lama sudah tampil, biarkan
@@ -17577,12 +17585,12 @@ function loadTotalAnakYassa() {
 }
 
 // Gabungkan rincian Gopay & SAPA per wilayah. Urutan: wilayah di Gopay dulu, lalu wilayah yang hanya ada di SAPA.
-function gabungRincianTotalAnak_(g, s) {
+function gabungRincianTotalAnak_(g, s, pd) {
   const n = function (v) { return Number(v || 0); };
   const peta = {}, urut = [];
   function ambil(nama) {
     const kunci = String(nama || "").trim().toUpperCase();
-    if (!peta[kunci]) { peta[kunci] = { wilayah: String(nama || "").trim(), kk: 0, gopay: 0, sapa: 0, piatu: 0, dsb: 0 }; urut.push(kunci); }
+    if (!peta[kunci]) { peta[kunci] = { wilayah: String(nama || "").trim(), kk: 0, gopay: 0, sapa: 0, pedas: 0, piatu: 0, dsb: 0 }; urut.push(kunci); }
     return peta[kunci];
   }
   (g.rincianWilayah || []).forEach(function (r) {
@@ -17593,16 +17601,22 @@ function gabungRincianTotalAnak_(g, s) {
     const x = ambil(r.wilayah);
     x.kk += n(r.jumlahKK); x.sapa += n(r.jumlahAnakAsuh); x.piatu += n(r.jumlahYatimPiatu); x.dsb += n(r.jumlahDisabilitas);
   });
-  return urut.map(function (k) { const x = peta[k]; x.anak = x.gopay + x.sapa; return x; });
+  // PEDAS: hanya anak yang HANYA ikut PEDAS (anak "SAPA, PEDAS" sudah terhitung di SAPA). KK & disabilitas PEDAS tidak ditambahkan.
+  ((pd && pd.rincianWilayah) || []).forEach(function (r) {
+    const x = ambil(r.wilayah);
+    x.pedas += n(r.jumlahAnakPedasSaja); x.piatu += n(r.jumlahYatimPiatuSaja);
+  });
+  return urut.map(function (k) { const x = peta[k]; x.anak = x.gopay + x.sapa + x.pedas; return x; });
 }
 
-function renderTotalAnakYassa(g, s, dariCache) {
+function renderTotalAnakYassa(g, s, dariCache, pd) {
   const el = document.getElementById("totalAnakYassaContent");
+  pd = pd || dataAnakPedasCache || null;
   const n = function (v) { return Number(v || 0); };
   // Jabodetabek & Surabaya Raya digabung jadi satu kartu (rincian tiap wilayah ada di dalamnya)
-  const ketGopaySapa = function (v) { return "Anak: Gopay " + Number(v.gopay || 0).toLocaleString("id-ID") + " \u2022 SAPA " + Number(v.sapa || 0).toLocaleString("id-ID"); };
-  const kartuWilayah = kelompokkanWilayah_(gabungRincianTotalAnak_(g, s), function (r) {
-    const v = { kk: r.kk, anak: r.anak, piatu: r.piatu, dsb: r.dsb, gopay: r.gopay, sapa: r.sapa };
+  const ketGopaySapa = function (v) { return "Anak: Gopay " + Number(v.gopay || 0).toLocaleString("id-ID") + " \u2022 SAPA " + Number(v.sapa || 0).toLocaleString("id-ID") + (Number(v.pedas || 0) > 0 ? " \u2022 PEDAS " + Number(v.pedas).toLocaleString("id-ID") : ""); };
+  const kartuWilayah = kelompokkanWilayah_(gabungRincianTotalAnak_(g, s, pd), function (r) {
+    const v = { kk: r.kk, anak: r.anak, piatu: r.piatu, dsb: r.dsb, gopay: r.gopay, sapa: r.sapa, pedas: r.pedas };
     return { nama: r.wilayah, v: v, ket: ketGopaySapa(v) };
   });
   kartuWilayah.forEach(function (k) { if (k.kelompok) k.ket = ketGopaySapa(k.v); });
@@ -17612,9 +17626,9 @@ function renderTotalAnakYassa(g, s, dariCache) {
     { key: "piatu", label: "Yatim Piatu", warna: "#D8B4FE" },
     { key: "dsb", label: "Disabilitas*", warna: "#FDE68A" }
   ];
-  const totalAnak = n(g.totalYatim) + n(s.totalAnakAsuh);
+  const totalAnak = n(g.totalYatim) + n(s.totalAnakAsuh) + n(pd && pd.totalAnakPedasSaja);
   const totalKK = n(g.totalKK) + n(s.totalKK);
-  const totalPiatu = n(g.totalYatimPiatu) + n(s.totalYatimPiatu);
+  const totalPiatu = n(g.totalYatimPiatu) + n(s.totalYatimPiatu) + n(pd && pd.totalYatimPiatuSaja);
   const totalDsb = n(g.totalDisabilitas) + n(s.totalDisabilitas);
   const fmt = function (v) { return Number(v).toLocaleString("id-ID"); };
 
@@ -17626,7 +17640,7 @@ function renderTotalAnakYassa(g, s, dariCache) {
 
   let html = `
     <div style="font-size: 10.5px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
-      Gabungan <b>Program Gopay</b> (anak yatim) + <b>Program SAPA</b> (anak asuh), semua wilayah, diambil langsung dari YASSA Mobile.
+      Gabungan <b>Program Gopay</b> (anak yatim) + <b>Program SAPA</b> (anak asuh) + anak <b>Program PEDAS</b> yang belum terhitung di dua program itu, semua wilayah, diambil langsung dari YASSA Mobile.
       ${dariCache ? '<span style="color: var(--bento-primary);">Sedang memperbarui...</span>' : ''}
     </div>
     <div style="display:flex; gap:8px; margin-bottom: 8px;">
@@ -18039,6 +18053,23 @@ function saveDataAnakPedasCacheHub() {
   try {
     localStorage.setItem("yassa_hub_anak_pedas_cache", JSON.stringify(dataAnakPedasCache));
   } catch (e) {}
+}
+
+let dataAnakPedasGagal_ = false;
+
+// Beranda: tarik data anak PEDAS supaya kartu "Total Anak YASSA" ikut menghitung PEDAS.
+function loadDataAnakPedasPreviewBeranda() {
+  if (dataAnakPedasCache) { try { updateTotalAnakYassaCard_(); } catch (e) {} }
+  callGASWithRetry_("getDataAnakPedas", [authToken])
+    .then(function (data) {
+      dataAnakPedasCache = data;
+      dataAnakPedasGagal_ = false;
+      saveDataAnakPedasCacheHub();
+      try { updateTotalAnakYassaCard_(); } catch (e) {}
+    })
+    .catch(function () {
+      if (!dataAnakPedasCache) { dataAnakPedasGagal_ = true; try { updateTotalAnakYassaCard_(); } catch (e) {} }
+    });
 }
 
 function loadProgramPedasPage_() {
