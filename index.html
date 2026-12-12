@@ -17540,7 +17540,7 @@ function updateTotalAnakYassaCard_() {
     try { saveBerandaCacheHub(); } catch (e) {}
   }
   setAll('tay-piatu', siap ? Number(g.totalYatimPiatu || 0) + Number(s.totalYatimPiatu || 0) + pPiatu : null);
-  setAll('tay-dsb', siap ? Number(g.totalDisabilitas || 0) + Number(s.totalDisabilitas || 0) : null);
+  setAll('tay-dsb', siap ? Number(g.totalDisabilitas || 0) + Number(s.totalDisabilitas || 0) + Number(pd ? pd.totalDisabilitasSaja || 0 : 0) : null);
 }
 
 // ============================================================
@@ -17601,10 +17601,10 @@ function gabungRincianTotalAnak_(g, s, pd) {
     const x = ambil(r.wilayah);
     x.kk += n(r.jumlahKK); x.sapa += n(r.jumlahAnakAsuh); x.piatu += n(r.jumlahYatimPiatu); x.dsb += n(r.jumlahDisabilitas);
   });
-  // PEDAS: hanya anak yang HANYA ikut PEDAS (anak "SAPA, PEDAS" sudah terhitung di SAPA). KK & disabilitas PEDAS tidak ditambahkan.
+  // PEDAS: hanya anak yang HANYA ikut PEDAS (anak "SAPA, PEDAS" sudah terhitung di SAPA). KK tidak ditambahkan; disabilitas anak PEDAS-saja ditambahkan.
   ((pd && pd.rincianWilayah) || []).forEach(function (r) {
     const x = ambil(r.wilayah);
-    x.pedas += n(r.jumlahAnakPedasSaja); x.piatu += n(r.jumlahYatimPiatuSaja);
+    x.pedas += n(r.jumlahAnakPedasSaja); x.piatu += n(r.jumlahYatimPiatuSaja); x.dsb += n(r.jumlahDisabilitasSaja);
   });
   return urut.map(function (k) { const x = peta[k]; x.anak = x.gopay + x.sapa + x.pedas; return x; });
 }
@@ -17629,7 +17629,7 @@ function renderTotalAnakYassa(g, s, dariCache, pd) {
   const totalAnak = n(g.totalYatim) + n(s.totalAnakAsuh) + n(pd && pd.totalAnakPedasSaja);
   const totalKK = n(g.totalKK) + n(s.totalKK);
   const totalPiatu = n(g.totalYatimPiatu) + n(s.totalYatimPiatu) + n(pd && pd.totalYatimPiatuSaja);
-  const totalDsb = n(g.totalDisabilitas) + n(s.totalDisabilitas);
+  const totalDsb = n(g.totalDisabilitas) + n(s.totalDisabilitas) + n(pd && pd.totalDisabilitasSaja);
   const fmt = function (v) { return Number(v).toLocaleString("id-ID"); };
 
   function kotak(warnaBg, warnaBorder, warnaAngka, angka, label) {
