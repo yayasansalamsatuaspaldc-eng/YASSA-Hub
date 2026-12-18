@@ -17779,7 +17779,7 @@ function openProgramPage_(key, switchDir) {
   if (key === "gopay") loadProgramGopayPage_();
   else if (key === "sapa") loadProgramSapaPage_();
   else if (key === "pedas") loadProgramPedasPage_();
-  else renderProgramTersalurPage_(key, 0);
+  else { programTahunPilih_[key] = null; renderProgramTersalurPage_(key, 0); }
 }
 
 // --- Gabungkan wilayah jadi kartu kelompok (generik) ---
@@ -18136,12 +18136,75 @@ function gabungRincianPedas_(penyaluran, anak) {
   return urut.map(function (k) { return peta[k]; });
 }
 
+// ---------- Pemilih tahun halaman program BASO / BADIK / BATAN ----------
+// Default = tahun berjalan (otomatis ganti tiap 1 Januari). Tahun lama bisa dibuka lewat dropdown.
+var TAHUN_MULAI_PROGRAM_ = 2026;
+var programTahunPilih_ = {};   // { baso: 2026 } -> tahun yang dipilih; null/kosong = tahun berjalan
+var programTahunData_ = {};    // cache { "baso_2026": {...} }
+var programTahunMuat_ = {};    // penanda sedang memuat
+var programTahunGalat_ = {};   // pesan gagal muat
+
+function tahunProgramTampil_(key) { return programTahunPilih_[key] || null; }
+
+function muatTahunProgram_(key, tahun) {
+  const fn = { baso: "getTotalSantunanBaso", badik: "getTotalSantunanBadik", batan: "getTotalSantunanBatan" }[key];
+  const k = key + "_" + tahun;
+  if (!fn || programTahunMuat_[k]) return;
+  programTahunMuat_[k] = true;
+  delete programTahunGalat_[key];
+  callGASWithRetry_(fn, [authToken, tahun])
+    .then(function (d) { programTahunData_[k] = d; })
+    .catch(function (err) {
+      programTahunPilih_[key] = null; // kembali ke tahun berjalan
+      programTahunGalat_[key] = "Gagal memuat tahun " + tahun + ": " + ((err && err.message) || err);
+    })
+    .then(function () {
+      delete programTahunMuat_[k];
+      const page = document.getElementById("programGopayPage");
+      if (programPageKey_ === key && page && page.classList.contains("open")) renderProgramTersalurPage_(key, 0);
+    });
+}
+
+function pilihTahunProgram_(key, nilai) {
+  const cfg = PROGRAM_TERSALUR_CFG_[key];
+  const dasar = (typeof berandaStatsCache !== "undefined" && cfg && berandaStatsCache[cfg.statsKey]) ? Number(berandaStatsCache[cfg.statsKey].tahun) : new Date().getFullYear();
+  const t = Number(nilai);
+  programTahunPilih_[key] = (!t || t === dasar) ? null : t;
+  delete programTahunGalat_[key];
+  renderProgramTersalurPage_(key, 0);
+}
+
+function htmlPilihTahunProgram_(key, tahun) {
+  const sekarang = new Date().getFullYear();
+  if (sekarang <= TAHUN_MULAI_PROGRAM_) return "Tahun " + escapeHtmlHub(String(tahun));
+  let opt = "";
+  for (let t = sekarang; t >= TAHUN_MULAI_PROGRAM_; t--) {
+    opt += '<option value="' + t + '"' + (t === Number(tahun) ? " selected" : "") + ">" + t + "</option>";
+  }
+  return 'Tahun <select aria-label="Pilih tahun" onchange="pilihTahunProgram_(\'' + key + '\', this.value)" ' +
+    'style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:1px 6px;cursor:pointer;">' + opt + "</select>";
+}
+
 function renderProgramTersalurPage_(key, percobaan) {
   const el = document.getElementById("programGopayContent");
   const cfg = PROGRAM_TERSALUR_CFG_[key];
   if (!el || !cfg) return;
   const p = programInfo_(key);
-  const data = (typeof berandaStatsCache !== "undefined") ? berandaStatsCache[cfg.statsKey] : null;
+  const dataBeranda = (typeof berandaStatsCache !== "undefined") ? berandaStatsCache[cfg.statsKey] : null;
+  let data = dataBeranda;
+  const tPilih = programTahunPilih_[key];
+  if (dataBeranda && tPilih && tPilih !== Number(dataBeranda.tahun)) {
+    data = programTahunData_[key + "_" + tPilih] || null;
+    if (!data) {
+      muatTahunProgram_(key, tPilih);
+      el.innerHTML = '<div class="pg-shell"><div class="pg-hero-grid">' +
+        renderProgramGopayBanner_(key) +
+        '<div class="pg-state-card"><span class="material-symbols-outlined spin" style="font-size:22px; color: var(--bento-primary);">progress_activity</span>' +
+        '<span>Mengambil data Program ' + escapeHtmlHub(p.label) + ' tahun ' + escapeHtmlHub(String(tPilih)) + '...</span></div></div></div>';
+      applyProgramPageTransition_(el);
+      return;
+    }
+  }
 
   if (!data) {
     // Data Beranda belum sampai -> tunggu sebentar (maks ~8 detik), lalu menyerah dengan pesan.
@@ -18197,7 +18260,7 @@ function renderProgramTersalurPage_(key, percobaan) {
             '<span class="material-symbols-outlined">' + p.icon + '</span></div>' +
           '<div style="flex:1; min-width:0;">' +
             '<h3 class="pg-summary-title">' + cfg.judul + '</h3>' +
-            '<div class="pg-summary-meta">' + cfg.teksSub + ' &middot; Tahun ' + escapeHtmlHub(String(tahun)) + ' &middot; Semua Wilayah</div>' +
+            '<div class="pg-summary-meta">' + cfg.teksSub + ' &middot; ' + (key === "pedas" ? "Tahun " + escapeHtmlHub(String(tahun)) : htmlPilihTahunProgram_(key, tahun)) + ' &middot; Semua Wilayah</div>' +
           '</div>' +
         '</div>' +
         '<div class="pg-kpi-strip pg-kpi-strip--3">' +
@@ -18207,6 +18270,7 @@ function renderProgramTersalurPage_(key, percobaan) {
         '</div>' +
         (key === "pedas" ? htmlKpiAnakPedas_(anakPedas) : '') +
         '<div class="pg-summary-note">Rekapitulasi penyaluran tahun ' + escapeHtmlHub(String(tahun)) + ' seluruh wilayah YASSA.' +
+          (programTahunGalat_[key] ? ' <span style="color:#F87171;">' + escapeHtmlHub(programTahunGalat_[key]) + '</span>' : '') +
           (key === "pedas" ? ' Data anak PEDAS = anak yang ikut program PEDAS (termasuk yang juga SAPA); disabilitas = disabilitas anak, diambil dari YASSA Mobile.' : '') + '</div>' +
       '</div>' +
     '</div>' +
