@@ -84,6 +84,7 @@
     return { bulan: out, tahun: th ? Number(th) : tahunDefault };
   }
   function tahunProgram(key) {
+    try { var tp = window.tahunProgramTampil_ && window.tahunProgramTampil_(key); if (tp) return Number(tp); } catch (e) {}
     try {
       var cfg = PROGRAM_TERSALUR_CFG_[key];
       var d = berandaStatsCache[cfg.statsKey];
