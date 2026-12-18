@@ -18176,9 +18176,8 @@ function pilihTahunProgram_(key, nilai) {
 
 function htmlPilihTahunProgram_(key, tahun) {
   const sekarang = new Date().getFullYear();
-  if (sekarang <= TAHUN_MULAI_PROGRAM_) return "Tahun " + escapeHtmlHub(String(tahun));
   let opt = "";
-  for (let t = sekarang; t >= TAHUN_MULAI_PROGRAM_; t--) {
+  for (let t = Math.max(sekarang, TAHUN_MULAI_PROGRAM_); t >= TAHUN_MULAI_PROGRAM_; t--) {
     opt += '<option value="' + t + '"' + (t === Number(tahun) ? " selected" : "") + ">" + t + "</option>";
   }
   return 'Tahun <select aria-label="Pilih tahun" onchange="pilihTahunProgram_(\'' + key + '\', this.value)" ' +
