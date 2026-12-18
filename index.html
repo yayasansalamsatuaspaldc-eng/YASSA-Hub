@@ -18285,6 +18285,14 @@ function renderProgramTersalurPage_(key, percobaan) {
     kartu.forEach(function (k) { if (k.kelompok) k.ket = ketBantuan(k.v.nilai); });
   }
   const tahun = data.tahun || new Date().getFullYear();
+  // BASO: Emergency Need dihitung per KK, donatur bisa per Anak -> label & angka mengikuti satuan program
+  let satuanKpi = { nilai: Number(data[cfg.fieldPenerima] || 0), label: cfg.labelPenerima, rincian: "" };
+  if (key === "baso" && (data.jumlahKK != null || data.jumlahPerAnak != null)) {
+    const kk = Number(data.jumlahKK || 0), an = Number(data.jumlahPerAnak || 0);
+    if (kk > 0 && an > 0) satuanKpi = { nilai: kk + an, label: "Penerima Tersalur", rincian: kk.toLocaleString("id-ID") + " KK \u00b7 " + an.toLocaleString("id-ID") + " anak" };
+    else if (an > 0) satuanKpi = { nilai: an, label: "Anak Tersalur", rincian: "" };
+    else satuanKpi = { nilai: kk, label: "KK Tersalur", rincian: "" };
+  }
   const kpiCell = function (teks, label, isMoney) {
     return '<div class="pg-kpi-cell" style="--cell-accent:' + p.color + ';">' +
       '<div class="pg-kpi-val' + (isMoney ? ' is-money' : '') + '" style="color:' + p.color + ';">' + teks + '</div>' +
@@ -18303,13 +18311,14 @@ function renderProgramTersalurPage_(key, percobaan) {
           '</div>' +
         '</div>' +
         '<div class="pg-kpi-strip pg-kpi-strip--3">' +
-          kpiCell(Number(data[cfg.fieldPenerima] || 0).toLocaleString("id-ID"), cfg.labelPenerima, false) +
+          kpiCell(Number(satuanKpi.nilai).toLocaleString("id-ID"), satuanKpi.label, false) +
           kpiCell(formatRupiahHub(data.totalDisalurkan || 0), key === "baso" ? "Total Dana Tersalur" : "Total Bantuan Tersalur", true) +
           kpiCell(Number(data.jumlahWilayah || 0).toLocaleString("id-ID"), "Wilayah Tersalur", false) +
         '</div>' +
         (key === "pedas" ? htmlKpiAnakPedas_(anakPedas) : '') +
         (key === "pedas" ? '' : htmlFilterSumberProgram_(key, data, p.color)) +
         '<div class="pg-summary-note">Rekapitulasi penyaluran tahun ' + escapeHtmlHub(String(tahun)) + ' seluruh wilayah YASSA.' +
+          (satuanKpi.rincian ? ' Rincian penerima: ' + escapeHtmlHub(satuanKpi.rincian) + '.' : '') +
           (programTahunGalat_[key] ? ' <span style="color:#F87171;">' + escapeHtmlHub(programTahunGalat_[key]) + '</span>' : '') +
           (key === "pedas" ? ' Data anak PEDAS = anak yang ikut program PEDAS (termasuk yang juga SAPA); disabilitas = disabilitas anak, diambil dari YASSA Mobile.' : '') + '</div>' +
       '</div>' +
