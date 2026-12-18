@@ -17883,8 +17883,23 @@ function clearFilterProgramWilayah_(btn) {
   input.focus();
 }
 
+// Urutan bulan dari teks keterangan (mis. "September" / "Agustus, September 2026"):
+// dipakai mengurutkan rincian wilayah anggota dari bulan paling awal ke paling akhir.
+function urutanBulanKet_(ket) {
+  const t = String(ket || "").toLowerCase();
+  const nama = ["januari","februari","maret","april","mei","juni","juli","agustus","september","oktober","november","desember"];
+  for (let i = 0; i < 12; i++) { if (t.indexOf(nama[i]) !== -1) return i + 1; }
+  return 99; // tanpa keterangan bulan -> paling bawah
+}
+
 function renderKartuWilayahGenerik_(r, kolom, warnaAksen) {
   const gab = r.kelompok;
+  if (gab && r.anggota && r.anggota.length > 1) {
+    r.anggota = r.anggota.slice().sort(function (a, b) {
+      const d = urutanBulanKet_(a.ket) - urutanBulanKet_(b.ket);
+      return d !== 0 ? d : String(a.nama).localeCompare(String(b.nama), "id", { sensitivity: "base" });
+    });
+  }
   const searchTerms = [r.nama].concat(gab ? r.anggota.map(function (a) { return a.nama; }) : []).join(" ");
   let h = '<div class="pg-region-card' + (gab ? ' is-cluster' : '') + '" data-wilayah-search="' + escapeHtmlHub(searchTerms) + '">';
   if (gab) {
