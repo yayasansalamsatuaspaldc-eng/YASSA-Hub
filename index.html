@@ -8058,6 +8058,18 @@ html[data-theme="light"] .pg-region-card:hover {
             </div>
             <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
           </button>
+
+          <!-- 🗓️ Tambah Kegiatan Absensi -- khusus SUPERADMIN/ADMIN, display diatur di toggleInputSheet(). -->
+          <button id="inputKegiatanAbsenBtn" class="input-action-card" style="display:none; --in-rgb: 34, 211, 238; --in-accent: #22D3EE; --in-accent-light: #0891B2;" onclick="closeAllInputSheets_(); bukaKegiatanAbsen();">
+            <div class="input-action-icon">
+              <span class="material-symbols-outlined">event_available</span>
+            </div>
+            <div class="input-action-body">
+              <div class="input-action-title">Tambah Kegiatan</div>
+              <div class="input-action-desc">Buat kegiatan baru untuk absensi, tanpa membuka app Absensi</div>
+            </div>
+            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
+          </button>
         </div>
       </div>
 
@@ -14540,7 +14552,7 @@ function toggleInputSheet() {
     // render awal halaman) biar selalu ikut role currentUser yang lagi
     // login.
     const bolehProgramLain = currentUser && ["SUPERADMIN", "ADMIN"].indexOf(currentUser.role) !== -1;
-    ["inputScanAbsenBtn", "inputBasoShortcutBtn", "inputBadikShortcutBtn", "inputBatanShortcutBtn", "inputGopayShortcutBtn"].forEach(function (id) {
+    ["inputScanAbsenBtn", "inputKegiatanAbsenBtn", "inputBasoShortcutBtn", "inputBadikShortcutBtn", "inputBatanShortcutBtn", "inputGopayShortcutBtn"].forEach(function (id) {
       const btn = document.getElementById(id);
       if (btn) btn.style.display = bolehProgramLain ? "flex" : "none";
     });
@@ -25031,7 +25043,7 @@ bootApp();
     callGAS("getKegiatanAktifUntukScan", [authToken]).then(function (list) {
       S.kegiatan = list || [];
       if (!S.kegiatan.length) {
-        slot.innerHTML = '<div style="background:#7F1D1D; color:#FECACA; border-radius:12px; padding:10px 12px; font-size:12.5px;">Belum ada kegiatan berstatus <b>Aktif</b>. Aktifkan dulu kegiatannya di halaman Kegiatan (Absensi). Aktifkan kegiatannya dulu, lalu <a href="#" onclick="muatKegiatanScan_(); return false;" style="color:#fff; font-weight:700;">muat ulang</a>.</div>';
+        slot.innerHTML = '<div style="background:#7F1D1D; color:#FECACA; border-radius:12px; padding:10px 12px; font-size:12.5px;">Belum ada kegiatan berstatus <b>Aktif</b>. <a href="#" onclick="bukaKegiatanAbsen(); return false;" style="color:#fff; font-weight:700;">Buat kegiatan baru</a> atau aktifkan yang sudah ada, lalu <a href="#" onclick="muatKegiatanScan_(); return false;" style="color:#fff; font-weight:700;">muat ulang</a>.</div>';
       } else if (S.kegiatan.length === 1) {
         slot.innerHTML = '<div style="font-size:11px; opacity:.7;">Kegiatan</div><div style="font-weight:800; font-size:14.5px;">' + esc_(S.kegiatan[0].nama) + '</div><div style="font-size:11.5px; opacity:.7;">' + esc_(S.kegiatan[0].tanggal || "") + '</div><input type="hidden" id="absenScanKegiatan" value="' + esc_(S.kegiatan[0].nama) + '">';
       } else {
@@ -25078,6 +25090,7 @@ bootApp();
         '<div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">' +
           '<button onclick="tutupScanAbsen()" aria-label="Tutup" style="background:rgba(255,255,255,.12); border:none; color:#fff; width:40px; height:40px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center;"><span class="material-symbols-outlined">close</span></button>' +
           '<div style="flex:1; font-weight:800; font-size:16px;">Scan Absen</div>' +
+          '<button onclick="bukaKegiatanAbsen()" style="background:#22D3EE; color:#04212B; border:none; border-radius:99px; padding:8px 12px; font-size:12px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:4px; white-space:nowrap;"><span class="material-symbols-outlined" style="font-size:16px;">add_circle</span>Kegiatan</button>' +
           '<div style="text-align:right; font-size:11px; opacity:.8;">Hadir sesi ini<div id="absenScanJumlah" style="font-size:18px; font-weight:800; opacity:1;">0</div></div>' +
         '</div>' +
         '<div id="absenScanKegiatanBox" style="background:rgba(255,255,255,.07); border-radius:14px; padding:10px 14px; margin-bottom:12px;"></div>' +
@@ -25104,6 +25117,116 @@ bootApp();
     setFrameState_("kamera");
     window.muatKegiatanScan_();
     mulaiKamera_();
+  };
+})();
+</script>
+
+<script>
+// ============================================================
+// 🗓️ KELOLA KEGIATAN ABSENSI (khusus SUPERADMIN/ADMIN)
+// Server: tambahKegiatanAbsensi, getDaftarKegiatanAbsensi, setStatusKegiatanAbsensi
+// Menulis ke sheet KEGIATAN yang sama dengan app Absensi.
+// ============================================================
+(function () {
+  function esc_(t) { return (typeof escapeHtmlHub === "function") ? escapeHtmlHub(t) : String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function laAdmin_() { const r = String((typeof currentUser !== "undefined" && currentUser && currentUser.role) || "").toUpperCase(); return r === "SUPERADMIN" || r === "ADMIN"; }
+  function pad_(n) { return (n < 10 ? "0" : "") + n; }
+  function sekarangLokal_() { const d = new Date(); return d.getFullYear() + "-" + pad_(d.getMonth() + 1) + "-" + pad_(d.getDate()) + "T" + pad_(d.getHours()) + ":" + pad_(d.getMinutes()); }
+  const IN = "width:100%; box-sizing:border-box; padding:11px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#fff; font-size:14px; font-family:inherit;";
+  const LB = "display:block; font-size:11.5px; opacity:.75; margin:12px 0 5px;";
+
+  window.tutupKegiatanAbsen = function () { const el = document.getElementById("kegiatanAbsenOverlay"); if (el) el.remove(); };
+
+  function pesan_(teks, galat) {
+    const p = document.getElementById("kgAbsenPesan"); if (!p) return;
+    p.style.cssText = "margin:12px 0 0; padding:10px 12px; border-radius:12px; font-size:12.5px; " + (galat ? "background:#7F1D1D; color:#FECACA;" : "background:#14532D; color:#BBF7D0;");
+    p.textContent = teks;
+  }
+
+  window.bukaKegiatanAbsen = function () {
+    if (!laAdmin_()) { showModal("Tidak diizinkan", "Menambah kegiatan absensi hanya untuk Admin."); return; }
+    window.tutupKegiatanAbsen();
+    const el = document.createElement("div");
+    el.id = "kegiatanAbsenOverlay";
+    el.style.cssText = "position:fixed; inset:0; z-index:5100; overflow-y:auto; -webkit-overflow-scrolling:touch; background:#0B101E; color:#fff; font-family:inherit;";
+    el.innerHTML =
+      '<div style="max-width:460px; margin:0 auto; padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 40px;">' +
+        '<div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">' +
+          '<button onclick="tutupKegiatanAbsen()" aria-label="Tutup" style="background:rgba(255,255,255,.12); border:none; color:#fff; width:40px; height:40px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center;"><span class="material-symbols-outlined">close</span></button>' +
+          '<div style="flex:1; font-weight:800; font-size:16px;">Tambah Kegiatan Absensi</div>' +
+        '</div>' +
+        '<div style="font-size:12px; opacity:.7; margin-bottom:4px;">Kegiatan langsung berstatus <b>Aktif</b> dan bisa dipakai untuk absen.</div>' +
+        '<label style="' + LB + '">Nama kegiatan *</label><input id="kgNama" type="text" maxlength="120" placeholder="Contoh: Rapat Pengurus Januari 2027" style="' + IN + '">' +
+        '<label style="' + LB + '">Tanggal &amp; jam *</label><input id="kgTanggal" type="datetime-local" style="' + IN + '">' +
+        '<label style="' + LB + '">Lokasi</label><input id="kgLokasi" type="text" maxlength="150" placeholder="Contoh: Kantor YASSA" style="' + IN + '">' +
+        '<label style="' + LB + '">Koordinat lokasi * (peserta hanya bisa absen dalam radius 300 m dari titik ini)</label>' +
+        '<div style="display:flex; gap:8px;"><input id="kgLat" type="text" inputmode="decimal" placeholder="Latitude" style="' + IN + '"><input id="kgLng" type="text" inputmode="decimal" placeholder="Longitude" style="' + IN + '"></div>' +
+        '<button onclick="kgPakaiLokasi_()" style="margin-top:8px; background:rgba(255,255,255,.12); color:#fff; border:none; border-radius:99px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;"><span class="material-symbols-outlined" style="font-size:16px;">my_location</span>Pakai lokasi saya sekarang</button>' +
+        '<div style="font-size:11px; opacity:.6; margin-top:6px;">Tombol di atas memakai posisi HP Anda saat ini, jadi pakai hanya bila Anda sedang berada di lokasi kegiatan. Atau salin koordinat dari Google Maps (tekan lama di titik lokasi).</div>' +
+        '<button id="kgSimpan" onclick="kgSimpan_()" style="display:block; width:100%; margin-top:18px; background:#22D3EE; color:#04212B; border:none; border-radius:14px; padding:14px; font-size:15px; font-weight:800; cursor:pointer;">Simpan Kegiatan</button>' +
+        '<div id="kgAbsenPesan"></div>' +
+        '<div style="font-size:12px; opacity:.65; margin:22px 0 8px;">Kegiatan terbaru</div>' +
+        '<div id="kgAbsenDaftar"><span style="font-size:12.5px; opacity:.7;">Memuat…</span></div>' +
+      '</div>';
+    document.body.appendChild(el);
+    document.getElementById("kgTanggal").value = sekarangLokal_();
+    window.muatDaftarKegiatanAbsen_();
+  };
+
+  window.kgPakaiLokasi_ = function () {
+    if (!navigator.geolocation) { pesan_("Browser ini tidak mendukung lokasi.", true); return; }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      document.getElementById("kgLat").value = pos.coords.latitude.toFixed(6);
+      document.getElementById("kgLng").value = pos.coords.longitude.toFixed(6);
+    }, function () { pesan_("Lokasi tidak bisa diambil. Izinkan akses lokasi atau isi manual.", true); }, { enableHighAccuracy: true, timeout: 10000 });
+  };
+
+  window.kgSimpan_ = function () {
+    const nama = document.getElementById("kgNama").value.trim();
+    const tanggal = document.getElementById("kgTanggal").value;
+    if (!nama) { pesan_("Nama kegiatan wajib diisi.", true); return; }
+    if (!tanggal) { pesan_("Tanggal & jam wajib diisi.", true); return; }
+    const latV = document.getElementById("kgLat").value.trim(), lngV = document.getElementById("kgLng").value.trim();
+    if (!latV || !lngV || isNaN(parseFloat(latV)) || isNaN(parseFloat(lngV))) { pesan_("Koordinat lokasi wajib diisi (latitude dan longitude).", true); return; }
+    const btn = document.getElementById("kgSimpan"); btn.disabled = true; btn.textContent = "Menyimpan…";
+    callGAS("tambahKegiatanAbsensi", [authToken, {
+      nama: nama, tanggal: tanggal,
+      lokasi: document.getElementById("kgLokasi").value.trim(),
+      latitude: document.getElementById("kgLat").value.trim(),
+      longitude: document.getElementById("kgLng").value.trim()
+    }]).then(function (r) {
+      pesan_('Kegiatan "' + r.nama + '" tersimpan dan langsung Aktif.', false);
+      document.getElementById("kgNama").value = ""; document.getElementById("kgLokasi").value = "";
+      document.getElementById("kgLat").value = ""; document.getElementById("kgLng").value = "";
+      window.muatDaftarKegiatanAbsen_();
+      if (typeof window.muatKegiatanScan_ === "function" && document.getElementById("absenScanKegiatanBox")) window.muatKegiatanScan_();
+    }).catch(function (err) {
+      pesan_((err && err.message) || "Gagal menyimpan kegiatan.", true);
+    }).then(function () { btn.disabled = false; btn.textContent = "Simpan Kegiatan"; });
+  };
+
+  window.muatDaftarKegiatanAbsen_ = function () {
+    const box = document.getElementById("kgAbsenDaftar"); if (!box) return;
+    callGAS("getDaftarKegiatanAbsensi", [authToken]).then(function (list) {
+      if (!list || !list.length) { box.innerHTML = '<span style="font-size:12.5px; opacity:.7;">Belum ada kegiatan.</span>'; return; }
+      box.innerHTML = list.map(function (k) {
+        const aktif = String(k.status).toUpperCase() === "AKTIF";
+        return '<div style="background:rgba(255,255,255,.07); border-radius:12px; padding:10px 12px; margin-bottom:8px; display:flex; align-items:center; gap:10px;">' +
+          '<div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:13.5px; overflow-wrap:anywhere;">' + esc_(k.nama) + '</div>' +
+          '<div style="font-size:11.5px; opacity:.7;">' + esc_(k.tanggal) + (k.lokasi ? ' · ' + esc_(k.lokasi) : '') + '</div></div>' +
+          '<button onclick="kgUbahStatus_(\'' + esc_(k.id) + '\', \'' + (aktif ? 'Selesai' : 'Aktif') + '\')" style="border:none; border-radius:99px; padding:6px 11px; font-size:11.5px; font-weight:800; cursor:pointer; ' +
+          (aktif ? 'background:#22C55E; color:#04210F;' : 'background:rgba(255,255,255,.14); color:#fff;') + '">' + (aktif ? 'Aktif · Selesaikan' : 'Selesai · Aktifkan') + '</button></div>';
+      }).join("");
+    }).catch(function (err) {
+      box.innerHTML = '<span style="color:#FCA5A5; font-size:12.5px;">' + esc_((err && err.message) || "Gagal memuat daftar") + '</span>';
+    });
+  };
+
+  window.kgUbahStatus_ = function (id, status) {
+    callGAS("setStatusKegiatanAbsensi", [authToken, id, status]).then(function () {
+      window.muatDaftarKegiatanAbsen_();
+      if (typeof window.muatKegiatanScan_ === "function" && document.getElementById("absenScanKegiatanBox")) window.muatKegiatanScan_();
+    }).catch(function (err) { pesan_((err && err.message) || "Gagal mengubah status.", true); });
   };
 })();
 </script>
