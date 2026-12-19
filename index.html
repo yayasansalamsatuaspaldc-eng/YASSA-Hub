@@ -25165,7 +25165,7 @@ bootApp();
         '<div style="font-size:11px; opacity:.6; margin-top:6px;">Tombol di atas memakai posisi HP Anda saat ini, jadi pakai hanya bila Anda sedang berada di lokasi kegiatan. Atau salin koordinat dari Google Maps (tekan lama di titik lokasi).</div>' +
         '<button id="kgSimpan" onclick="kgSimpan_()" style="display:block; width:100%; margin-top:18px; background:#22D3EE; color:#04212B; border:none; border-radius:14px; padding:14px; font-size:15px; font-weight:800; cursor:pointer;">Simpan Kegiatan</button>' +
         '<div id="kgAbsenPesan"></div>' +
-        '<div style="font-size:12px; opacity:.65; margin:22px 0 8px;">Kegiatan terbaru</div>' +
+        '<div style="font-size:12px; opacity:.65; margin:22px 0 8px;">Kegiatan aktif</div>' +
         '<div id="kgAbsenDaftar"><span style="font-size:12.5px; opacity:.7;">Memuat…</span></div>' +
       '</div>';
     document.body.appendChild(el);
@@ -25208,8 +25208,9 @@ bootApp();
 
   window.muatDaftarKegiatanAbsen_ = function () {
     const box = document.getElementById("kgAbsenDaftar"); if (!box) return;
-    callGAS("getDaftarKegiatanAbsensi", [authToken]).then(function (list) {
-      if (!list || !list.length) { box.innerHTML = '<span style="font-size:12.5px; opacity:.7;">Belum ada kegiatan.</span>'; return; }
+    callGAS("getDaftarKegiatanAbsensi", [authToken, true]).then(function (list) {
+      list = (list || []).filter(function (k) { return String(k.status).toUpperCase() === "AKTIF"; });
+      if (!list.length) { box.innerHTML = '<span style="font-size:12.5px; opacity:.7;">Tidak ada kegiatan yang sedang aktif.</span>'; return; }
       box.innerHTML = list.map(function (k) {
         const aktif = String(k.status).toUpperCase() === "AKTIF";
         return '<div style="background:rgba(255,255,255,.07); border-radius:12px; padding:10px 12px; margin-bottom:8px; display:flex; align-items:center; gap:10px;">' +
