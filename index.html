@@ -25159,7 +25159,7 @@ bootApp();
         '<label style="' + LB + '">Nama kegiatan *</label><input id="kgNama" type="text" maxlength="120" placeholder="Contoh: Rapat Pengurus Januari 2027" style="' + IN + '">' +
         '<label style="' + LB + '">Tanggal &amp; jam *</label><input id="kgTanggal" type="datetime-local" style="' + IN + '">' +
         '<label style="' + LB + '">Lokasi</label><input id="kgLokasi" type="text" maxlength="150" placeholder="Contoh: Kantor YASSA" style="' + IN + '">' +
-        '<label style="' + LB + '">Koordinat lokasi * (peserta hanya bisa absen dalam radius 300 m dari titik ini)</label>' +
+        '<label style="' + LB + '">Koordinat lokasi (opsional) - diisi: peserta hanya bisa absen dalam radius 300 m; dikosongkan: bisa absen dari mana saja</label>' +
         '<div style="display:flex; gap:8px;"><input id="kgLat" type="text" inputmode="decimal" placeholder="Latitude" style="' + IN + '"><input id="kgLng" type="text" inputmode="decimal" placeholder="Longitude" style="' + IN + '"></div>' +
         '<button onclick="kgPakaiLokasi_()" style="margin-top:8px; background:rgba(255,255,255,.12); color:#fff; border:none; border-radius:99px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;"><span class="material-symbols-outlined" style="font-size:16px;">my_location</span>Pakai lokasi saya sekarang</button>' +
         '<div style="font-size:11px; opacity:.6; margin-top:6px;">Tombol di atas memakai posisi HP Anda saat ini, jadi pakai hanya bila Anda sedang berada di lokasi kegiatan. Atau salin koordinat dari Google Maps (tekan lama di titik lokasi).</div>' +
@@ -25187,7 +25187,8 @@ bootApp();
     if (!nama) { pesan_("Nama kegiatan wajib diisi.", true); return; }
     if (!tanggal) { pesan_("Tanggal & jam wajib diisi.", true); return; }
     const latV = document.getElementById("kgLat").value.trim(), lngV = document.getElementById("kgLng").value.trim();
-    if (!latV || !lngV || isNaN(parseFloat(latV)) || isNaN(parseFloat(lngV))) { pesan_("Koordinat lokasi wajib diisi (latitude dan longitude).", true); return; }
+    if ((latV && !lngV) || (!latV && lngV)) { pesan_("Isi latitude dan longitude sekaligus, atau kosongkan keduanya.", true); return; }
+    if (latV && (isNaN(parseFloat(latV)) || isNaN(parseFloat(lngV)))) { pesan_("Koordinat harus berupa angka.", true); return; }
     const btn = document.getElementById("kgSimpan"); btn.disabled = true; btn.textContent = "Menyimpan…";
     callGAS("tambahKegiatanAbsensi", [authToken, {
       nama: nama, tanggal: tanggal,
