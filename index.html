@@ -6505,6 +6505,210 @@ html[data-theme="light"] .pg-region-card:hover {
     transition: none !important;
   }
 }
+
+/* ===== Tab Input — tampilan gaya "Transaksi" (grid ubin + tombol pil) ===== */
+#inputOverlay, #inputGopaySubOverlay {
+  --is-bg: #FAFAFA;
+  --is-card: #FFFFFF;
+  --is-text: #111111;
+  --is-sub: #6B6B6B;
+  --is-line: rgba(0, 0, 0, 0.06);
+  --is-shadow: 0 2px 12px rgba(17, 17, 17, 0.07);
+  --is-glow: linear-gradient(180deg, #FFD98A 0%, #FFEFC9 110px, #FAFAFA 260px);
+}
+html:not([data-theme="light"]) #inputOverlay,
+html:not([data-theme="light"]) #inputGopaySubOverlay {
+  --is-bg: #121826;
+  --is-card: #1B2335;
+  --is-text: #F8FAFC;
+  --is-sub: #94A3B8;
+  --is-line: rgba(148, 163, 184, 0.14);
+  --is-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --is-glow: linear-gradient(180deg, rgba(245, 158, 11, 0.30) 0%, rgba(245, 158, 11, 0.08) 120px, #121826 260px);
+}
+
+#inputOverlay .input-sheet,
+#inputGopaySubOverlay .input-sheet {
+  background: var(--is-glow), var(--is-bg);
+  border: 0 !important;
+  border-radius: 28px 28px 0 0 !important;
+  padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  max-height: 94vh;
+  max-width: 480px;
+  color: var(--is-text);
+}
+#inputOverlay .input-sheet-handle,
+#inputGopaySubOverlay .input-sheet-handle {
+  display: block;
+  background: rgba(0, 0, 0, 0.18);
+  margin-bottom: 18px;
+}
+html:not([data-theme="light"]) #inputOverlay .input-sheet-handle,
+html:not([data-theme="light"]) #inputGopaySubOverlay .input-sheet-handle { background: rgba(255, 255, 255, 0.25); }
+
+/* Judul besar + tombol tutup bulat */
+#inputOverlay .input-sheet-head,
+#inputGopaySubOverlay .input-sheet-head {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 24px;
+  align-items: center;
+}
+#inputOverlay .input-sheet-title,
+#inputGopaySubOverlay .input-sheet-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--is-text);
+}
+#inputOverlay .input-sheet-sub,
+#inputGopaySubOverlay .input-sheet-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--is-sub);
+}
+#inputOverlay .input-sheet-close,
+#inputGopaySubOverlay .input-sheet-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--is-card);
+  color: var(--is-text);
+  box-shadow: var(--is-shadow);
+}
+
+/* Judul bagian */
+#inputOverlay .input-group,
+#inputGopaySubOverlay .input-group { margin-bottom: 26px; }
+#inputOverlay .input-group-label {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--is-text);
+  margin: 0 0 14px 0;
+}
+
+/* Grid ubin: 4 kolom */
+#inputOverlay .input-action-grid-2col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#inputOverlay .input-action-grid-2col .input-action-card {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 108px;
+  padding: 14px 10px 12px 12px;
+  border-radius: 18px;
+  background: var(--is-card);
+  border: 0;
+  box-shadow: var(--is-shadow);
+}
+#inputOverlay .input-action-grid-2col .input-action-body { flex: 0 0 auto; width: 100%; }
+#inputOverlay .input-action-grid-2col .input-action-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--is-text);
+  overflow-wrap: anywhere;
+}
+#inputOverlay .input-action-grid-2col .input-action-desc,
+#inputOverlay .input-action-grid-2col .input-action-arrow { display: none; }
+#inputOverlay .input-action-grid-2col .input-action-lock {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 15px;
+}
+
+/* Ikon polos berwarna (tanpa kotak) */
+#inputOverlay .input-action-icon,
+#inputGopaySubOverlay .input-action-icon {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: rgba(var(--in-rgb, 148, 163, 184), 0.16);
+  border-radius: 14px;
+}
+#inputOverlay .input-action-icon .material-symbols-outlined { font-size: 24px; }
+
+/* Bagian Operasional: dua tombol pil lebar */
+#inputSectionOps .input-action-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#inputSectionOps .input-action-card {
+  min-height: 72px;
+  padding: 10px 12px 10px 10px;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--is-card);
+  border: 0;
+  box-shadow: var(--is-shadow);
+}
+#inputSectionOps .input-action-desc,
+#inputSectionOps .input-action-arrow { display: none; }
+#inputSectionOps .input-action-icon { width: 46px; height: 46px; border-radius: 50%; }
+#inputSectionOps .input-action-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--is-text);
+}
+
+/* Sub-sheet GOPAY: baris pil lebar */
+#inputGopaySubOverlay .input-action-card {
+  min-height: 76px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 24px;
+  background: var(--is-card);
+  border: 0;
+  box-shadow: var(--is-shadow);
+}
+#inputGopaySubOverlay .input-action-icon { width: 48px; height: 48px; border-radius: 50%; }
+#inputGopaySubOverlay .input-action-title { font-size: 14.5px; color: var(--is-text); }
+#inputGopaySubOverlay .input-action-desc { color: var(--is-sub); }
+
+/* Interaksi: sederhana, tanpa lompatan */
+#inputOverlay .input-action-card:not(:disabled):hover,
+#inputGopaySubOverlay .input-action-card:not(:disabled):hover {
+  transform: none;
+  background: var(--is-card);
+  box-shadow: 0 4px 18px rgba(17, 17, 17, 0.12);
+}
+#inputOverlay .input-action-card:not(:disabled):active,
+#inputGopaySubOverlay .input-action-card:not(:disabled):active { transform: scale(0.97); }
+#inputOverlay .input-action-card.is-locked { background: var(--is-card); opacity: 0.55; }
+
+/* Tombol tutup bawah: pil abu-abu */
+#inputOverlay .input-sheet-cancel,
+#inputGopaySubOverlay .input-sheet-cancel {
+  min-height: 52px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(120, 120, 120, 0.13);
+  color: var(--is-text);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+#inputOverlay .input-empty-state { background: var(--is-card); border: 0; box-shadow: var(--is-shadow); }
+#inputOverlay .input-empty-state p { color: var(--is-sub); }
+
+/* Layar lebar: dialog tengah, tetap pakai gaya yang sama */
+@media (min-width: 680px) {
+  #inputOverlay .input-sheet { max-width: 560px; border-radius: 28px !important; }
+  #inputGopaySubOverlay .input-sheet { max-width: 480px; border-radius: 28px !important; }
+}
+/* HP sangat sempit: 3 kolom agar label tidak terpotong */
+@media (max-width: 340px) {
+  #inputOverlay .input-action-grid-2col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
 
 <style id="login-ux-v3">
@@ -8082,7 +8286,7 @@ html[data-theme="light"] .pg-region-card:hover {
               <span class="material-symbols-outlined">account_balance</span>
             </div>
             <div class="input-action-body">
-              <div class="input-action-title">Input Program GOPAY</div>
+              <div class="input-action-title">Program GOPAY</div>
               <div class="input-action-desc">Realisasi Donasi Lapangan &amp; Realisasi Kitabisa</div>
             </div>
             <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
@@ -8094,7 +8298,7 @@ html[data-theme="light"] .pg-region-card:hover {
               <span class="material-symbols-outlined">shopping_bag</span>
             </div>
             <div class="input-action-body">
-              <div class="input-action-title">Input Program BASO</div>
+              <div class="input-action-title">Program BASO</div>
               <div class="input-action-desc">Catat bantuan sembako yang disalurkan</div>
             </div>
             <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
@@ -8105,7 +8309,7 @@ html[data-theme="light"] .pg-region-card:hover {
               <span class="material-symbols-outlined">school</span>
             </div>
             <div class="input-action-body">
-              <div class="input-action-title">Input Program BADIK</div>
+              <div class="input-action-title">Program BADIK</div>
               <div class="input-action-desc">Catat bantuan pendidikan yang disalurkan</div>
             </div>
             <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
@@ -8116,7 +8320,7 @@ html[data-theme="light"] .pg-region-card:hover {
               <span class="material-symbols-outlined">medical_services</span>
             </div>
             <div class="input-action-body">
-              <div class="input-action-title">Input Program BATAN</div>
+              <div class="input-action-title">Program BATAN</div>
               <div class="input-action-desc">Catat bantuan kesehatan yang disalurkan</div>
             </div>
             <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
@@ -8133,7 +8337,7 @@ html[data-theme="light"] .pg-region-card:hover {
               <span class="material-symbols-outlined">groups</span>
             </div>
             <div class="input-action-body">
-              <div class="input-action-title">Input Data Santunan GOPAY</div>
+              <div class="input-action-title">Santunan GOPAY</div>
               <div class="input-action-desc">Catat realisasi penyaluran santunan bulanan GOPAY</div>
             </div>
             <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
@@ -8144,7 +8348,7 @@ html[data-theme="light"] .pg-region-card:hover {
               <span class="material-symbols-outlined">groups</span>
             </div>
             <div class="input-action-body">
-              <div class="input-action-title">Input Data Santunan GOPAY</div>
+              <div class="input-action-title">Santunan GOPAY</div>
               <div class="input-action-desc">Khusus Super Admin</div>
             </div>
             <span class="material-symbols-outlined input-action-lock">lock</span>
@@ -8155,7 +8359,7 @@ html[data-theme="light"] .pg-region-card:hover {
               <span class="material-symbols-outlined">diversity_1</span>
             </div>
             <div class="input-action-body">
-              <div class="input-action-title">Input Data Santunan SAPA</div>
+              <div class="input-action-title">Santunan SAPA</div>
               <div class="input-action-desc">Catat realisasi penyaluran santunan bulanan SAPA</div>
             </div>
             <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
@@ -8166,7 +8370,7 @@ html[data-theme="light"] .pg-region-card:hover {
               <span class="material-symbols-outlined">diversity_1</span>
             </div>
             <div class="input-action-body">
-              <div class="input-action-title">Input Data Santunan SAPA</div>
+              <div class="input-action-title">Santunan SAPA</div>
               <div class="input-action-desc">Khusus Super Admin</div>
             </div>
             <span class="material-symbols-outlined input-action-lock">lock</span>
