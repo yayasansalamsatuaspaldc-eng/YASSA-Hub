@@ -6530,10 +6530,10 @@ html[data-theme="light"] .pg-region-card:hover {
 /* Ubin: ikon di atas, label di bawah */
 .input-page .input-action-grid-2col .input-action-card {
   position: relative; flex-direction: column; align-items: flex-start; justify-content: space-between;
-  gap: 14px; min-height: 108px; padding: 14px 10px 12px 12px; border-radius: 18px;
+  gap: 14px; min-height: 108px; padding: 14px 6px 12px 10px; border-radius: 18px;
 }
 .input-page .input-action-grid-2col .input-action-body { flex: 0 0 auto; width: 100%; }
-.input-page .input-action-grid-2col .input-action-title { font-size: 12.5px; font-weight: 600; line-height: 1.25; letter-spacing: 0; overflow-wrap: anywhere; }
+.input-page .input-action-grid-2col .input-action-title { font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: 0; overflow-wrap: break-word; word-break: normal; hyphens: none; }
 .input-page .input-action-grid-2col .input-action-desc,
 .input-page .input-action-grid-2col .input-action-arrow { display: none; }
 .input-page .input-action-grid-2col .input-action-lock { position: absolute; top: 8px; right: 8px; font-size: 15px; }
@@ -14448,7 +14448,8 @@ function inputTile_(o) {
 }
 
 function renderInputTabHtml_() {
-  const role = currentUser && currentUser.role;
+  const roleAsli = (currentUser && currentUser.role) || "";
+  const role = String(roleAsli).toUpperCase().replace(/[\s_-]+/g, "");
   const bolehProgramLain = ["SUPERADMIN", "ADMIN"].indexOf(role) !== -1;
   const isSuper = role === "SUPERADMIN";
   const isAdmin = role === "ADMIN";
@@ -14511,7 +14512,7 @@ function renderInputTabHtml_() {
   if (!bolehProgramLain && !isSuper && !isAdmin) {
     html += `<div class="input-empty-state">
       <span class="material-symbols-outlined">lock_person</span>
-      <p>Belum ada menu input cepat yang tersedia untuk peran akun Anda saat ini.</p>
+      <p>Belum ada menu input cepat yang tersedia untuk peran akun Anda saat ini.${roleAsli ? ' (peran: ' + String(roleAsli).replace(/[<>&]/g, '') + ')' : ''}</p>
     </div>`;
   }
 
