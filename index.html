@@ -6506,209 +6506,60 @@ html[data-theme="light"] .pg-region-card:hover {
   }
 }
 
-/* ===== Tab Input — tampilan gaya "Transaksi" (grid ubin + tombol pil) ===== */
-#inputOverlay, #inputGopaySubOverlay {
-  --is-bg: #FAFAFA;
-  --is-card: #FFFFFF;
-  --is-text: #111111;
-  --is-sub: #6B6B6B;
-  --is-line: rgba(0, 0, 0, 0.06);
-  --is-shadow: 0 2px 12px rgba(17, 17, 17, 0.07);
-  --is-glow: linear-gradient(180deg, #FFD98A 0%, #FFEFC9 110px, #FAFAFA 260px);
+/* ===== Tab Input — halaman biasa, ubin gaya "Transaksi" memakai warna tema aplikasi ===== */
+.input-page { padding: 4px 2px 12px; }
+.input-page-head { display: flex; align-items: center; gap: 12px; margin: 6px 0 22px; }
+.input-page-title { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--text-primary); }
+.input-page-sub { margin: 6px 0 0; font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+.input-page-back {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  background: var(--glass-strong); border: 1px solid var(--glass-border); color: var(--text-primary);
 }
-html:not([data-theme="light"]) #inputOverlay,
-html:not([data-theme="light"]) #inputGopaySubOverlay {
-  --is-bg: #121826;
-  --is-card: #1B2335;
-  --is-text: #F8FAFC;
-  --is-sub: #94A3B8;
-  --is-line: rgba(148, 163, 184, 0.14);
-  --is-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-  --is-glow: linear-gradient(180deg, rgba(245, 158, 11, 0.30) 0%, rgba(245, 158, 11, 0.08) 120px, #121826 260px);
+.input-page-back:active { transform: scale(0.94); }
+
+.input-page .input-group { margin-bottom: 26px; }
+.input-page .input-group-label {
+  margin: 0 0 14px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em;
+  text-transform: none; color: var(--text-primary);
 }
 
-#inputOverlay .input-sheet,
-#inputGopaySubOverlay .input-sheet {
-  background: var(--is-glow), var(--is-bg);
-  border: 0 !important;
-  border-radius: 28px 28px 0 0 !important;
-  padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
-  max-height: 94vh;
-  max-width: 480px;
-  color: var(--is-text);
-}
-#inputOverlay .input-sheet-handle,
-#inputGopaySubOverlay .input-sheet-handle {
-  display: block;
-  background: rgba(0, 0, 0, 0.18);
-  margin-bottom: 18px;
-}
-html:not([data-theme="light"]) #inputOverlay .input-sheet-handle,
-html:not([data-theme="light"]) #inputGopaySubOverlay .input-sheet-handle { background: rgba(255, 255, 255, 0.25); }
+.input-page .input-action-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.input-page .input-action-grid-2col { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-/* Judul besar + tombol tutup bulat */
-#inputOverlay .input-sheet-head,
-#inputGopaySubOverlay .input-sheet-head {
-  border-bottom: 0;
-  padding-bottom: 0;
-  margin-bottom: 24px;
-  align-items: center;
+/* Ubin: ikon di atas, label di bawah */
+.input-page .input-action-grid-2col .input-action-card {
+  position: relative; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  gap: 14px; min-height: 108px; padding: 14px 10px 12px 12px; border-radius: 18px;
 }
-#inputOverlay .input-sheet-title,
-#inputGopaySubOverlay .input-sheet-title {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: var(--is-text);
-}
-#inputOverlay .input-sheet-sub,
-#inputGopaySubOverlay .input-sheet-sub {
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--is-sub);
-}
-#inputOverlay .input-sheet-close,
-#inputGopaySubOverlay .input-sheet-close {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--is-card);
-  color: var(--is-text);
-  box-shadow: var(--is-shadow);
-}
+.input-page .input-action-grid-2col .input-action-body { flex: 0 0 auto; width: 100%; }
+.input-page .input-action-grid-2col .input-action-title { font-size: 12.5px; font-weight: 600; line-height: 1.25; letter-spacing: 0; overflow-wrap: anywhere; }
+.input-page .input-action-grid-2col .input-action-desc,
+.input-page .input-action-grid-2col .input-action-arrow { display: none; }
+.input-page .input-action-grid-2col .input-action-lock { position: absolute; top: 8px; right: 8px; font-size: 15px; }
 
-/* Judul bagian */
-#inputOverlay .input-group,
-#inputGopaySubOverlay .input-group { margin-bottom: 26px; }
-#inputOverlay .input-group-label {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  color: var(--is-text);
-  margin: 0 0 14px 0;
-}
+/* Operasional: dua tombol pil */
+.input-page .input-group-ops .input-action-grid { grid-template-columns: 1fr 1fr; }
+.input-page .input-group-ops .input-action-card { min-height: 72px; padding: 10px 12px 10px 10px; gap: 10px; border-radius: 999px; }
+.input-page .input-group-ops .input-action-icon { width: 46px; height: 46px; border-radius: 50%; }
+.input-page .input-group-ops .input-action-title { font-size: 13.5px; letter-spacing: 0; }
+.input-page .input-group-ops .input-action-desc,
+.input-page .input-group-ops .input-action-arrow { display: none; }
 
-/* Grid ubin: 4 kolom */
-#inputOverlay .input-action-grid-2col {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-#inputOverlay .input-action-grid-2col .input-action-card {
-  position: relative;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 108px;
-  padding: 14px 10px 12px 12px;
-  border-radius: 18px;
-  background: var(--is-card);
-  border: 0;
-  box-shadow: var(--is-shadow);
-}
-#inputOverlay .input-action-grid-2col .input-action-body { flex: 0 0 auto; width: 100%; }
-#inputOverlay .input-action-grid-2col .input-action-title {
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0;
-  color: var(--is-text);
-  overflow-wrap: anywhere;
-}
-#inputOverlay .input-action-grid-2col .input-action-desc,
-#inputOverlay .input-action-grid-2col .input-action-arrow { display: none; }
-#inputOverlay .input-action-grid-2col .input-action-lock {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  font-size: 15px;
-}
+.input-page .input-action-card { border-radius: 18px; transition: border-color .18s ease, box-shadow .2s ease, background .18s ease, transform .12s ease; }
+.input-page .input-action-card:not(:disabled):hover { transform: none; }
+.input-page .input-action-card:not(:disabled):active { transform: scale(0.97); }
+.input-page .input-action-icon { width: 40px; height: 40px; border: 0; border-radius: 14px; }
+.input-page .input-action-icon .material-symbols-outlined { font-size: 24px; }
 
-/* Ikon polos berwarna (tanpa kotak) */
-#inputOverlay .input-action-icon,
-#inputGopaySubOverlay .input-action-icon {
-  width: 40px;
-  height: 40px;
-  border: 0;
-  background: rgba(var(--in-rgb, 148, 163, 184), 0.16);
-  border-radius: 14px;
-}
-#inputOverlay .input-action-icon .material-symbols-outlined { font-size: 24px; }
-
-/* Bagian Operasional: dua tombol pil lebar */
-#inputSectionOps .input-action-grid {
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-#inputSectionOps .input-action-card {
-  min-height: 72px;
-  padding: 10px 12px 10px 10px;
-  gap: 10px;
-  border-radius: 999px;
-  background: var(--is-card);
-  border: 0;
-  box-shadow: var(--is-shadow);
-}
-#inputSectionOps .input-action-desc,
-#inputSectionOps .input-action-arrow { display: none; }
-#inputSectionOps .input-action-icon { width: 46px; height: 46px; border-radius: 50%; }
-#inputSectionOps .input-action-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--is-text);
-}
-
-/* Sub-sheet GOPAY: baris pil lebar */
-#inputGopaySubOverlay .input-action-card {
-  min-height: 76px;
-  padding: 12px 16px 12px 12px;
-  border-radius: 24px;
-  background: var(--is-card);
-  border: 0;
-  box-shadow: var(--is-shadow);
-}
-#inputGopaySubOverlay .input-action-icon { width: 48px; height: 48px; border-radius: 50%; }
-#inputGopaySubOverlay .input-action-title { font-size: 14.5px; color: var(--is-text); }
-#inputGopaySubOverlay .input-action-desc { color: var(--is-sub); }
-
-/* Interaksi: sederhana, tanpa lompatan */
-#inputOverlay .input-action-card:not(:disabled):hover,
-#inputGopaySubOverlay .input-action-card:not(:disabled):hover {
-  transform: none;
-  background: var(--is-card);
-  box-shadow: 0 4px 18px rgba(17, 17, 17, 0.12);
-}
-#inputOverlay .input-action-card:not(:disabled):active,
-#inputGopaySubOverlay .input-action-card:not(:disabled):active { transform: scale(0.97); }
-#inputOverlay .input-action-card.is-locked { background: var(--is-card); opacity: 0.55; }
-
-/* Tombol tutup bawah: pil abu-abu */
-#inputOverlay .input-sheet-cancel,
-#inputGopaySubOverlay .input-sheet-cancel {
-  min-height: 52px;
-  border-radius: 999px;
-  border: 0;
-  background: rgba(120, 120, 120, 0.13);
-  color: var(--is-text);
-  font-size: 14.5px;
-  font-weight: 700;
-}
-#inputOverlay .input-empty-state { background: var(--is-card); border: 0; box-shadow: var(--is-shadow); }
-#inputOverlay .input-empty-state p { color: var(--is-sub); }
-
-/* Layar lebar: dialog tengah, tetap pakai gaya yang sama */
-@media (min-width: 680px) {
-  #inputOverlay .input-sheet { max-width: 560px; border-radius: 28px !important; }
-  #inputGopaySubOverlay .input-sheet { max-width: 480px; border-radius: 28px !important; }
-}
-/* HP sangat sempit: 3 kolom agar label tidak terpotong */
 @media (max-width: 340px) {
-  #inputOverlay .input-action-grid-2col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .input-page .input-action-grid-2col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (min-width: 680px) {
+  .input-page .input-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .input-page .input-action-grid-2col { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 </style>
 
 <style id="login-ux-v3">
@@ -8234,195 +8085,6 @@ html:not([data-theme="light"]) #inputGopaySubOverlay .input-sheet-handle { backg
   </div>
 
 
-  <!-- Input Bottom Sheet (Menu Tengah) -->
-  <div class="user-form-overlay" id="inputOverlay" onclick="if(event.target===this) toggleInputSheet()" style="align-items: flex-end;">
-    <div class="user-form-sheet input-sheet">
-      <div class="input-sheet-handle"></div>
-      <div class="input-sheet-head">
-        <div>
-          <h3 class="input-sheet-title">Input Data</h3>
-          <p class="input-sheet-sub">Pilih jenis pencatatan cepat sesuai program</p>
-        </div>
-        <button type="button" class="input-sheet-close" aria-label="Tutup" onclick="toggleInputSheet()">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-
-      <div class="input-group" id="inputSectionOps" style="display:none;">
-        <div class="input-group-label">Operasional</div>
-        <div class="input-action-grid">
-          <!-- 📲 Scan Absen (QR/barcode pengurus) -- khusus SUPERADMIN/ADMIN, display diatur di toggleInputSheet(). -->
-          <button id="inputScanAbsenBtn" class="input-action-card" style="display:none; --in-rgb: 34, 211, 238; --in-accent: #22D3EE; --in-accent-light: #0891B2;" onclick="closeAllInputSheets_(); bukaScanAbsen();">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">qr_code_scanner</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Scan Absen</div>
-              <div class="input-action-desc">Scan QR / barcode pengurus untuk kehadiran kegiatan</div>
-            </div>
-            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
-          </button>
-
-          <!-- 🗓️ Tambah Kegiatan Absensi -- khusus SUPERADMIN/ADMIN, display diatur di toggleInputSheet(). -->
-          <button id="inputKegiatanAbsenBtn" class="input-action-card" style="display:none; --in-rgb: 34, 211, 238; --in-accent: #22D3EE; --in-accent-light: #0891B2;" onclick="closeAllInputSheets_(); bukaKegiatanAbsen();">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">event_available</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Tambah Kegiatan</div>
-              <div class="input-action-desc">Buat kegiatan baru untuk absensi, tanpa membuka app Absensi</div>
-            </div>
-            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="input-group" id="inputSectionProgram" style="display:none;">
-        <div class="input-group-label">Program Donasi &amp; Bantuan</div>
-        <div class="input-action-grid input-action-grid-2col">
-          <!-- 🩹 FIX: "Realisasi Donasi Lapangan" & "Realisasi Kitabisa" digabung jadi SATU tombol "Input Program GOPAY" -->
-          <button id="inputGopayShortcutBtn" class="input-action-card" style="display:none; --in-rgb: 16, 185, 129; --in-accent: #10B981; --in-accent-light: #059669;" onclick="toggleInputGopaySubSheet()">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">account_balance</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Program GOPAY</div>
-              <div class="input-action-desc">Realisasi Donasi Lapangan &amp; Realisasi Kitabisa</div>
-            </div>
-            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
-          </button>
-
-          <!-- 🩹 FIX: jalan pintas "Tambah Bantuan Program BASO" dari sheet Input Data -->
-          <button id="inputBasoShortcutBtn" class="input-action-card" style="display:none; --in-rgb: 245, 158, 11; --in-accent: #F59E0B; --in-accent-light: #D97706;" onclick="pintasTambahBantuanProgramLain('baso')">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">shopping_bag</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Program BASO</div>
-              <div class="input-action-desc">Catat bantuan sembako yang disalurkan</div>
-            </div>
-            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
-          </button>
-
-          <button id="inputBadikShortcutBtn" class="input-action-card" style="display:none; --in-rgb: 59, 130, 246; --in-accent: #60A5FA; --in-accent-light: #2563EB;" onclick="pintasTambahBantuanProgramLain('badik')">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">school</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Program BADIK</div>
-              <div class="input-action-desc">Catat bantuan pendidikan yang disalurkan</div>
-            </div>
-            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
-          </button>
-
-          <button id="inputBatanShortcutBtn" class="input-action-card" style="display:none; --in-rgb: 20, 184, 166; --in-accent: #2DD4BF; --in-accent-light: #0D9488;" onclick="pintasTambahBantuanProgramLain('batan')">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">medical_services</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Program BATAN</div>
-              <div class="input-action-desc">Catat bantuan kesehatan yang disalurkan</div>
-            </div>
-            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="input-group" id="inputSectionSantunan" style="display:none;">
-        <div class="input-group-label">Santunan Bulanan</div>
-        <div class="input-action-grid input-action-grid-2col">
-          <!-- 🔄 DIPINDAH dari tab Keuangan (kartu "Input Data Santunan") ke sheet Input -->
-          <button id="inputRateGopayBtn" class="input-action-card" style="display:none; --in-rgb: 16, 185, 129; --in-accent: #10B981; --in-accent-light: #059669;" onclick="closeAllInputSheets_(); bukaInputRateSantunan()">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">groups</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Santunan GOPAY</div>
-              <div class="input-action-desc">Catat realisasi penyaluran santunan bulanan GOPAY</div>
-            </div>
-            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
-          </button>
-
-          <button id="inputRateGopayLockedBtn" class="input-action-card is-locked" disabled title="Input Data Santunan GOPAY khusus Super Admin" style="display:none;">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">groups</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Santunan GOPAY</div>
-              <div class="input-action-desc">Khusus Super Admin</div>
-            </div>
-            <span class="material-symbols-outlined input-action-lock">lock</span>
-          </button>
-
-          <button id="inputSantunanSapaBtn" class="input-action-card" style="display:none; --in-rgb: 236, 72, 153; --in-accent: #F472B6; --in-accent-light: #DB2777;" onclick="closeAllInputSheets_(); bukaInputSantunanSapa()">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">diversity_1</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Santunan SAPA</div>
-              <div class="input-action-desc">Catat realisasi penyaluran santunan bulanan SAPA</div>
-            </div>
-            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
-          </button>
-
-          <button id="inputSantunanSapaLockedBtn" class="input-action-card is-locked" disabled title="Input Data Santunan SAPA khusus Super Admin" style="display:none;">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">diversity_1</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Santunan SAPA</div>
-              <div class="input-action-desc">Khusus Super Admin</div>
-            </div>
-            <span class="material-symbols-outlined input-action-lock">lock</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="inputEmptyState" class="input-empty-state" style="display:none;">
-        <span class="material-symbols-outlined">lock_person</span>
-        <p>Belum ada menu input cepat yang tersedia untuk peran akun Anda saat ini.</p>
-      </div>
-
-      <div class="input-sheet-footer">
-        <button type="button" class="input-sheet-cancel" onclick="toggleInputSheet()">Tutup</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 🩹 FIX: Sub-sheet "Input Program GOPAY" -->
-  <div class="user-form-overlay" id="inputGopaySubOverlay" onclick="if(event.target===this) toggleInputGopaySubSheet()" style="align-items: flex-end;">
-    <div class="user-form-sheet input-sheet">
-      <div class="input-sheet-handle"></div>
-      <div class="input-sheet-head">
-        <div>
-          <h3 class="input-sheet-title">Input Program GOPAY</h3>
-          <p class="input-sheet-sub">Pilih jenis pencatatan realisasi program GOPAY</p>
-        </div>
-        <button type="button" class="input-sheet-close" aria-label="Tutup" onclick="toggleInputGopaySubSheet()">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-
-      <div class="input-group">
-        <div class="input-action-grid">
-          <button class="input-action-card" style="--in-rgb: 16, 185, 129; --in-accent: #10B981; --in-accent-light: #059669;" onclick="bukaInputRealisasiLapangan()">
-            <div class="input-action-icon">
-              <span class="material-symbols-outlined">account_balance</span>
-            </div>
-            <div class="input-action-body">
-              <div class="input-action-title">Realisasi Donasi Lapangan</div>
-              <div class="input-action-desc">Catat atau perbarui realisasi donasi per wilayah</div>
-            </div>
-            <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="input-sheet-footer">
-        <button type="button" class="input-sheet-cancel" onclick="toggleInputGopaySubSheet()">Kembali</button>
-      </div>
-    </div>
-  </div>
 
 
 </div>
@@ -13377,6 +13039,11 @@ function renderContent() {
     return;
   }
 
+  if (active === "input") {
+    el.innerHTML = renderInputTabHtml_();
+    return;
+  }
+
   if (active === "app") {
     if (!isHubNotifResolved_()) {
       el.innerHTML = `
@@ -14603,7 +14270,7 @@ function renderBottomNav() {
     if (t.isFab) {
       html += `
         <div style="position: relative; width: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; top: -10px; gap: 3px;">
-          <button data-tab="${t.key}" onclick="setActive('${t.key}')" style="width: 46px; height: 46px; border-radius: 15px; background: var(--grad-primary); display: flex; align-items: center; justify-content: center; border: 3px solid var(--bg-navy); box-shadow: 0 6px 18px rgba(var(--bento-primary-rgb), 0.36); cursor: pointer; transition: transform 0.2s;">
+          <button data-tab="${t.key}" onclick="setActive('${t.key}')" style="${active === 'input' ? 'outline: 2px solid var(--bento-primary); outline-offset: 2px; ' : ''}width: 46px; height: 46px; border-radius: 15px; background: var(--grad-primary); display: flex; align-items: center; justify-content: center; border: 3px solid var(--bg-navy); box-shadow: 0 6px 18px rgba(var(--bento-primary-rgb), 0.36); cursor: pointer; transition: transform 0.2s;">
             ${materialIconSpan(t.icon, { size: 24, color: "white" })}
           </button>
           <span class="nav-label" style="color: var(--bento-primary); font-weight: 700; font-size: 10px;">${t.label}</span>
@@ -14630,7 +14297,10 @@ function renderBottomNav() {
 }
 function setActive(key) {
   if (key === 'input') {
-    toggleInputSheet();
+    inputSubView = null;
+    active = 'input';
+    closeUserMenu();
+    render();
     return;
   }
   if (!appBolehDibukaRole_(key)) {
@@ -14746,63 +14416,122 @@ function endTour() {
   if (active !== 'beranda') { active = 'beranda'; render(); }
 }
 
-function toggleInputSheet() {
-  const sheet = document.getElementById('inputOverlay');
-  if (sheet.classList.contains('open')) {
-    sheet.classList.remove('open');
-  } else {
-    // 🩹 FIX: tombol pintas "Input Program BASO/BADIK/BATAN" cuma buat
-    // SUPERADMIN/ADMIN -- dicek tiap kali sheet ini dibuka (bukan pas
-    // render awal halaman) biar selalu ikut role currentUser yang lagi
-    // login.
-    const bolehProgramLain = currentUser && ["SUPERADMIN", "ADMIN"].indexOf(currentUser.role) !== -1;
-    ["inputScanAbsenBtn", "inputKegiatanAbsenBtn", "inputBasoShortcutBtn", "inputBadikShortcutBtn", "inputBatanShortcutBtn", "inputGopayShortcutBtn"].forEach(function (id) {
-      const btn = document.getElementById(id);
-      if (btn) btn.style.display = bolehProgramLain ? "flex" : "none";
-    });
-    // 🔄 Input Data Santunan GOPAY & SAPA (dipindah dari tab Keuangan):
-    // SUPERADMIN -> tombol aktif, ADMIN -> versi terkunci, role lain -> hidden.
-    const isSuper = currentUser && currentUser.role === "SUPERADMIN";
-    const isAdmin = currentUser && currentUser.role === "ADMIN";
-    [["inputRateGopayBtn", isSuper], ["inputSantunanSapaBtn", isSuper],
-     ["inputRateGopayLockedBtn", isAdmin], ["inputSantunanSapaLockedBtn", isAdmin]].forEach(function (pair) {
-      const btn = document.getElementById(pair[0]);
-      if (btn) btn.style.display = pair[1] ? "flex" : "none";
-    });
-    const secOps = document.getElementById("inputSectionOps");
-    const secProg = document.getElementById("inputSectionProgram");
-    const secSantunan = document.getElementById("inputSectionSantunan");
-    const emptyState = document.getElementById("inputEmptyState");
-    if (secOps) secOps.style.display = bolehProgramLain ? "block" : "none";
-    if (secProg) secProg.style.display = bolehProgramLain ? "block" : "none";
-    if (secSantunan) secSantunan.style.display = (isSuper || isAdmin) ? "block" : "none";
-    if (emptyState) emptyState.style.display = (!bolehProgramLain && !isSuper && !isAdmin) ? "block" : "none";
-    sheet.classList.add('open');
-  }
+
+// ============================================================
+// TAB INPUT -- halaman biasa (sama seperti Beranda/Keuangan/Profil), bukan pop-up.
+// Isi & aturan peran sama persis dengan sheet lama:
+//   SUPERADMIN/ADMIN -> Operasional + Program; SUPERADMIN -> Santunan aktif, ADMIN -> terkunci.
+// ============================================================
+let inputSubView = null; // null = menu utama, "gopay" = sub-menu Program GOPAY
+
+function inputBukaSub_(key) {
+  inputSubView = key || null;
+  if (active === 'input') renderContent();
+  const c = document.getElementById('content');
+  if (c) c.scrollTop = 0;
 }
 
-// 🩹 FIX: sub-sheet "Input Program GOPAY" -- muncul di ATAS sheet "Input Data"
-// utama, isinya pilihan "Realisasi Donasi Lapangan" & "Realisasi Kitabisa"
-// (dulu 2 tombol terpisah, sekarang digabung di 1 tombol "Input Program GOPAY").
-function toggleInputGopaySubSheet() {
-  const main = document.getElementById('inputOverlay');
-  const sub = document.getElementById('inputGopaySubOverlay');
-  if (sub.classList.contains('open')) {
-    sub.classList.remove('open');
-  } else {
-    if (main) main.classList.remove('open');
-    sub.classList.add('open');
+function inputTile_(o) {
+  const warna = o.rgb ? `--in-rgb:${o.rgb};--in-accent:${o.accent};--in-accent-light:${o.accentLight};` : '';
+  if (o.locked) {
+    return `<button class="input-action-card is-locked" disabled title="${o.title} khusus Super Admin" style="${warna}">
+      <div class="input-action-icon"><span class="material-symbols-outlined">${o.icon}</span></div>
+      <div class="input-action-body"><div class="input-action-title">${o.title}</div><div class="input-action-desc">Khusus Super Admin</div></div>
+      <span class="material-symbols-outlined input-action-lock">lock</span>
+    </button>`;
   }
+  return `<button class="input-action-card" style="${warna}" onclick="${o.onclick}">
+    <div class="input-action-icon"><span class="material-symbols-outlined">${o.icon}</span></div>
+    <div class="input-action-body"><div class="input-action-title">${o.title}</div><div class="input-action-desc">${o.desc || ''}</div></div>
+    <span class="material-symbols-outlined input-action-arrow">chevron_right</span>
+  </button>`;
+}
+
+function renderInputTabHtml_() {
+  const role = currentUser && currentUser.role;
+  const bolehProgramLain = ["SUPERADMIN", "ADMIN"].indexOf(role) !== -1;
+  const isSuper = role === "SUPERADMIN";
+  const isAdmin = role === "ADMIN";
+
+  if (inputSubView === 'gopay' && bolehProgramLain) {
+    return `<div class="input-page" style="grid-column: 1 / -1;">
+      <div class="input-page-head">
+        <button type="button" class="input-page-back" aria-label="Kembali" onclick="inputBukaSub_(null)"><span class="material-symbols-outlined">arrow_back</span></button>
+        <div>
+          <h2 class="input-page-title">Program GOPAY</h2>
+          <p class="input-page-sub">Pilih jenis pencatatan realisasi program GOPAY</p>
+        </div>
+      </div>
+      <div class="input-action-grid">
+        ${inputTile_({ icon: 'account_balance', title: 'Realisasi Donasi Lapangan', desc: 'Catat atau perbarui realisasi donasi per wilayah', rgb: '16, 185, 129', accent: '#10B981', accentLight: '#059669', onclick: 'bukaInputRealisasiLapangan()' })}
+      </div>
+    </div>`;
+  }
+
+  let html = `<div class="input-page" style="grid-column: 1 / -1;">
+    <div class="input-page-head">
+      <div>
+        <h2 class="input-page-title">Input Data</h2>
+        <p class="input-page-sub">Pilih jenis pencatatan cepat sesuai program</p>
+      </div>
+    </div>`;
+
+  if (bolehProgramLain) {
+    html += `<section class="input-group input-group-ops">
+      <h3 class="input-group-label">Operasional</h3>
+      <div class="input-action-grid">
+        ${inputTile_({ icon: 'qr_code_scanner', title: 'Scan Absen', desc: 'Scan QR / barcode pengurus untuk kehadiran kegiatan', rgb: '34, 211, 238', accent: '#22D3EE', accentLight: '#0891B2', onclick: 'bukaScanAbsen()' })}
+        ${inputTile_({ icon: 'event_available', title: 'Tambah Kegiatan', desc: 'Buat kegiatan baru untuk absensi, tanpa membuka app Absensi', rgb: '34, 211, 238', accent: '#22D3EE', accentLight: '#0891B2', onclick: 'bukaKegiatanAbsen()' })}
+      </div>
+    </section>
+    <section class="input-group">
+      <h3 class="input-group-label">Program Donasi &amp; Bantuan</h3>
+      <div class="input-action-grid input-action-grid-2col">
+        ${inputTile_({ icon: 'account_balance', title: 'Program GOPAY', desc: 'Realisasi Donasi Lapangan &amp; Realisasi Kitabisa', rgb: '16, 185, 129', accent: '#10B981', accentLight: '#059669', onclick: "inputBukaSub_('gopay')" })}
+        ${inputTile_({ icon: 'shopping_bag', title: 'Program BASO', desc: 'Catat bantuan sembako yang disalurkan', rgb: '245, 158, 11', accent: '#F59E0B', accentLight: '#D97706', onclick: "pintasTambahBantuanProgramLain('baso')" })}
+        ${inputTile_({ icon: 'school', title: 'Program BADIK', desc: 'Catat bantuan pendidikan yang disalurkan', rgb: '59, 130, 246', accent: '#60A5FA', accentLight: '#2563EB', onclick: "pintasTambahBantuanProgramLain('badik')" })}
+        ${inputTile_({ icon: 'medical_services', title: 'Program BATAN', desc: 'Catat bantuan kesehatan yang disalurkan', rgb: '20, 184, 166', accent: '#2DD4BF', accentLight: '#0D9488', onclick: "pintasTambahBantuanProgramLain('batan')" })}
+      </div>
+    </section>`;
+  }
+
+  if (isSuper || isAdmin) {
+    const gopay = { icon: 'groups', title: 'Santunan GOPAY', desc: 'Catat realisasi penyaluran santunan bulanan GOPAY', rgb: '16, 185, 129', accent: '#10B981', accentLight: '#059669', onclick: 'bukaInputRateSantunan()' };
+    const sapa = { icon: 'diversity_1', title: 'Santunan SAPA', desc: 'Catat realisasi penyaluran santunan bulanan SAPA', rgb: '236, 72, 153', accent: '#F472B6', accentLight: '#DB2777', onclick: 'bukaInputSantunanSapa()' };
+    if (!isSuper) { gopay.locked = true; sapa.locked = true; }
+    html += `<section class="input-group">
+      <h3 class="input-group-label">Santunan Bulanan</h3>
+      <div class="input-action-grid input-action-grid-2col">
+        ${inputTile_(gopay)}
+        ${inputTile_(sapa)}
+      </div>
+    </section>`;
+  }
+
+  if (!bolehProgramLain && !isSuper && !isAdmin) {
+    html += `<div class="input-empty-state">
+      <span class="material-symbols-outlined">lock_person</span>
+      <p>Belum ada menu input cepat yang tersedia untuk peran akun Anda saat ini.</p>
+    </div>`;
+  }
+
+  return html + `</div>`;
+}
+
+// Tab Input sekarang halaman biasa (renderInputTabHtml_), bukan pop-up lagi.
+// Fungsi lama dipertahankan sebagai pembungkus supaya kode lain yang masih memanggilnya tidak error.
+function toggleInputSheet() {
+  if (active !== 'input') setActive('input');
+}
+function toggleInputGopaySubSheet() {
+  inputBukaSub_(inputSubView === 'gopay' ? null : 'gopay');
 }
 
 // Tutup SEMUA lapisan sheet Input (sheet utama + sub-sheet GOPAY) sekaligus --
 // dipakai sebelum membuka modal Realisasi Donasi Lapangan/Kitabisa supaya gak
 // ada sheet yang ketinggalan kebuka di belakang modal.
 function closeAllInputSheets_() {
-  const main = document.getElementById('inputOverlay');
-  if (main) main.classList.remove('open');
-  const sub = document.getElementById('inputGopaySubOverlay');
-  if (sub) sub.classList.remove('open');
+  // Tab Input bukan overlay lagi -- tidak ada yang perlu ditutup.
 }
 
 // 🩹 FIX: jalan pintas dari sheet "Input Data" (tombol tengah) langsung ke
@@ -14811,7 +14540,6 @@ function closeAllInputSheets_() {
 // program > baru ketemu tombolnya. Backend (simpanBantuanProgramLain dkk.)
 // tetap yang jadi penegak akses SEBENARNYA; ini cuma jalan pintas UI.
 function pintasTambahBantuanProgramLain(key) {
-  toggleInputSheet();
   programLainAktif = key;
   bukaTambahBantuanProgramLain();
 }
@@ -20383,7 +20111,7 @@ function openAppUrl(url) {
   // Beranda). Kalau pakai toggle, sheet yang tadinya tertutup malah kebuka
   // bareng overlay iframe di bawah ini -- itu bug yang bikin "Kotak Gopay"
   // kelihatan ngarah ke 2 pilihan sekaligus.
-  document.getElementById('inputOverlay').classList.remove('open');
+  var _io = document.getElementById('inputOverlay'); if (_io) _io.classList.remove('open');
   let resolvedUrl = url;
   if (authToken) {
     const sep = resolvedUrl.indexOf("?") === -1 ? "?" : "&";
