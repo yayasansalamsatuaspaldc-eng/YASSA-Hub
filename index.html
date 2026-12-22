@@ -17546,12 +17546,12 @@ function gabungRincianTotalAnak_(g, s, pd) {
     const x = ambil(r.wilayah);
     x.kk += n(r.jumlahKK); x.sapa += n(r.jumlahAnakAsuh); x.piatu += n(r.jumlahYatimPiatu); x.dsb += n(r.jumlahDisabilitas);
   });
-  // PEDAS: hanya anak yang HANYA ikut PEDAS (anak "SAPA, PEDAS" sudah terhitung di SAPA). KK tidak ditambahkan; disabilitas anak PEDAS-saja ditambahkan.
+  // PEDAS: hanya anak yang HANYA ikut PEDAS (anak "SAPA, PEDAS" sudah terhitung di SAPA). KK memakai hitungan unik dari Mobile (di bawah); disabilitas anak PEDAS-saja ditambahkan.
   ((pd && pd.rincianWilayah) || []).forEach(function (r) {
     const x = ambil(r.wilayah);
     x.pedas += n(r.jumlahAnakPedasSaja); x.piatu += n(r.jumlahYatimPiatuSaja); x.dsb += n(r.jumlahDisabilitasSaja);
   });
-  return urut.map(function (k) { const x = peta[k]; x.anak = x.gopay + x.sapa + x.pedas; return x; });
+  return urut.map(function (k) { const x = peta[k]; if (pd && pd.kkUnik && pd.kkUnik[k] !== undefined) x.kk = n(pd.kkUnik[k]); x.anak = x.gopay + x.sapa + x.pedas; return x; });
 }
 
 function renderTotalAnakYassa(g, s, dariCache, pd) {
@@ -17572,7 +17572,7 @@ function renderTotalAnakYassa(g, s, dariCache, pd) {
     { key: "dsb", label: "Disabilitas*", warna: "#FDE68A" }
   ];
   const totalAnak = n(g.totalYatim) + n(s.totalAnakAsuh) + n(pd && pd.totalAnakPedasSaja);
-  const totalKK = n(g.totalKK) + n(s.totalKK);
+  const totalKK = gabungRincianTotalAnak_(g, s, pd).reduce(function (a, r) { return a + r.kk; }, 0);
   const totalPiatu = n(g.totalYatimPiatu) + n(s.totalYatimPiatu) + n(pd && pd.totalYatimPiatuSaja);
   const totalDsb = n(g.totalDisabilitas) + n(s.totalDisabilitas) + n(pd && pd.totalDisabilitasSaja);
   const fmt = function (v) { return Number(v).toLocaleString("id-ID"); };
@@ -17595,7 +17595,7 @@ function renderTotalAnakYassa(g, s, dariCache, pd) {
       ${kotak("rgba(245,158,11,0.08)", "rgba(245,158,11,0.2)", "#FDE68A", totalDsb, "Disabilitas*")}
     </div>
     <div style="font-size: 9.5px; color: var(--text-muted); margin-bottom: 4px;">*Disabilitas = Anak + Ortu digabung (1 KK dgn anak &amp; ibu sama-sama disabilitas dihitung 2x, sesuai aturan santunan).</div>
-    <div style="font-size: 9.5px; color: var(--text-muted); margin-bottom: 18px;">KK dijumlahkan per program: KK yang punya anak di Gopay dan di SAPA sekaligus bisa terhitung dua kali.</div>`;
+    <div style="font-size: 9.5px; color: var(--text-muted); margin-bottom: 18px;">KK dihitung unik: 1 KK tetap 1 walau anaknya ikut lebih dari satu program.</div>`;
 
   html += htmlDaftarRincianWilayah_(kartuWilayah, kolomTotal, "#22C55E");
   el.innerHTML = html;
