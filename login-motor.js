@@ -1519,6 +1519,57 @@
     fallbackCopy();
   }
 
+  /* ---------- Tahun Baru: tampil 31 Des - 7 Jan. Pratinjau: tambahkan ?tahunbaru=1 ---------- */
+  function rayakan(root) {
+    var d = new Date(), m = d.getMonth(), t = d.getDate(), coba = /[?&]tahunbaru=1/.test(location.search);
+    if (!coba && !((m === 11 && t === 31) || (m === 0 && t <= 7))) return;
+    var tahun = d.getFullYear() + (m === 0 ? 0 : 1), hemat = isLite();
+    var h1 = root.querySelector(".ys-headline");
+    if (h1) h1.insertAdjacentHTML("afterend", '<div style="display:inline-block;margin:2px 0 10px;padding:6px 14px;border-radius:99px;background:linear-gradient(135deg,#FFD45C,#F59E0B);color:#2A1A00;font-weight:800;font-size:14px">Selamat Tahun Baru ' + tahun + '</div>');
+    if (reduce) return;
+    var c = document.createElement("canvas"), x = c.getContext("2d");
+    if (!x) return;
+    c.setAttribute("aria-hidden", "true");
+    c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
+    root.insertBefore(c, root.querySelector(".ys-skip"));
+    var W = 0, H = 0, api = [], lampion = [], warna = ["#4ADE80", "#FFD45C", "#FFF1B8", "#22C55E"], lalu = 0, jeda = 0;
+    function acak(a, b) { return a + Math.random() * (b - a); }
+    function ukur() { W = c.width = c.clientWidth; H = c.height = c.clientHeight; }
+    ukur();
+    for (var i = 0; i < (hemat ? 3 : 9); i++) lampion.push({ x: Math.random(), y: Math.random(), v: acak(.012, .028), s: acak(7, 12), f: acak(0, 6) });
+    function gambar(now) {
+      if (!c.isConnected) return;
+      requestAnimationFrame(gambar);
+      var dt = (now - lalu) / 1000;
+      if (hemat && dt < 1 / 30) return;
+      lalu = now; dt = Math.min(dt, .05);
+      if (W !== c.clientWidth || H !== c.clientHeight) ukur();
+      x.clearRect(0, 0, W, H);
+      jeda -= dt;
+      if (jeda <= 0) {
+        jeda = hemat ? 2.4 : acak(.6, 1.4);
+        var px = acak(.1, .9) * W, py = acak(.08, .4) * H, w = warna[Math.random() * 4 | 0], n = hemat ? 16 : 42;
+        for (var k = 0; k < n; k++) { var a = k / n * 6.283, r = acak(45, 110); api.push({ x: px, y: py, vx: Math.cos(a) * r, vy: Math.sin(a) * r, h: 1, w: w }); }
+      }
+      x.lineWidth = 2; x.lineCap = "round";
+      api = api.filter(function (p) {
+        p.h -= dt * .75; p.vy += 45 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.h <= 0) return false;
+        x.globalAlpha = p.h; x.strokeStyle = p.w; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * .07, p.y - p.vy * .07); x.stroke();
+        return true;
+      });
+      lampion.forEach(function (l) {
+        l.y -= l.v * dt * 2; if (l.y < -.05) { l.y = .85; l.x = Math.random(); }
+        var lx = l.x * W + Math.sin(now / 1400 + l.f) * 10, ly = l.y * H, s = l.s;
+        x.globalAlpha = .22; x.fillStyle = "#FFB53A"; x.beginPath(); x.arc(lx, ly, s * 2, 0, 6.283); x.fill();
+        x.globalAlpha = .95; x.beginPath(); x.moveTo(lx - s * .7, ly - s); x.lineTo(lx + s * .7, ly - s); x.lineTo(lx + s, ly + s * .6); x.lineTo(lx - s, ly + s * .6); x.closePath(); x.fill();
+        x.fillStyle = "#FFF1B8"; x.fillRect(lx - s * .4, ly + s * .6, s * .8, s * .3);
+      });
+      x.globalAlpha = 1;
+    }
+    requestAnimationFrame(gambar);
+  }
+
   function startSplash(force) {
     if (shown && !force) return;
     if (cleanupScene) { cleanupScene(); cleanupScene = null; }
@@ -1573,6 +1624,7 @@
           '<button type="button" class="ys-btn o" data-ys="kembali">Kembali</button>' +
         '</div>';
       document.body.appendChild(overlay);
+      try { rayakan(overlay); } catch (e) {}
       var hostEl = overlay.querySelector("#ys3dHost");
       if (hostEl) cleanupScene = init3DScene(hostEl);
 
