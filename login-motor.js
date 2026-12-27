@@ -1532,7 +1532,7 @@
     c.setAttribute("aria-hidden", "true");
     c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
     root.insertBefore(c, root.querySelector(".ys-skip"));
-    var W = 0, H = 0, api = [], lampion = [], warna = ["#4ADE80", "#FFD45C", "#FFF1B8", "#22C55E"], lalu = 0, jeda = 0;
+    var W = 0, H = 0, api = [], lampion = [], warna = ["#4ADE80", "#FFD45C", "#FF5FA2", "#4FC3FF", "#B388FF", "#FF8A3D"], roket = [], kilat = [], lalu = 0, jeda = 0;
     function acak(a, b) { return a + Math.random() * (b - a); }
     function ukur() { W = c.width = c.clientWidth; H = c.height = c.clientHeight; }
     ukur();
@@ -1544,20 +1544,39 @@
       if (hemat && dt < 1 / 30) return;
       lalu = now; dt = Math.min(dt, .05);
       if (W !== c.clientWidth || H !== c.clientHeight) ukur();
-      x.clearRect(0, 0, W, H);
+      /* jejak memudar tanpa menutupi adegan di belakang */
+      x.globalCompositeOperation = "destination-out"; x.globalAlpha = 1;
+      x.fillStyle = "rgba(0,0,0," + Math.min(1, dt * 9) + ")"; x.fillRect(0, 0, W, H);
+      x.globalCompositeOperation = "lighter"; x.lineCap = "round";
       jeda -= dt;
       if (jeda <= 0) {
-        jeda = hemat ? 2.4 : acak(.6, 1.4);
-        var px = acak(.1, .9) * W, py = acak(.08, .4) * H, w = warna[Math.random() * 4 | 0], n = hemat ? 16 : 42;
-        for (var k = 0; k < n; k++) { var a = k / n * 6.283, r = acak(45, 110); api.push({ x: px, y: py, vx: Math.cos(a) * r, vy: Math.sin(a) * r, h: 1, w: w }); }
+        jeda = hemat ? 1.6 : acak(.35, .75);
+        var tinggi = acak(.1, .42) * H, lama = acak(.6, .9);
+        roket.push({ x: acak(.12, .88) * W, y: H * .8, vy: (tinggi - H * .8) / lama, t: lama, w: warna[Math.random() * warna.length | 0] });
       }
-      x.lineWidth = 2; x.lineCap = "round";
-      api = api.filter(function (p) {
-        p.h -= dt * .75; p.vy += 45 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-        if (p.h <= 0) return false;
-        x.globalAlpha = p.h; x.strokeStyle = p.w; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * .07, p.y - p.vy * .07); x.stroke();
+      roket = roket.filter(function (q) {
+        q.t -= dt; q.y += q.vy * dt;
+        x.strokeStyle = "#FFF1B8"; x.lineWidth = 3; x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(q.x, q.y + 16); x.stroke();
+        if (q.t > 0) return true;
+        var n = hemat ? 28 : 90, besar = Math.min(230, Math.max(130, W * .2));
+        for (var k = 0; k < n; k++) { var a = Math.random() * 6.283, r = besar * (k % 3 ? acak(.85, 1) : acak(.3, .6)); api.push({ x: q.x, y: q.y, vx: Math.cos(a) * r, vy: Math.sin(a) * r, h: acak(.9, 1.25), w: k % 7 ? q.w : "#FFFFFF" }); }
+        kilat.push({ x: q.x, y: q.y, h: 1, w: q.w, r: besar * .6 });
+        return false;
+      });
+      kilat = kilat.filter(function (g) {
+        g.h -= dt * 3; if (g.h <= 0) return false;
+        x.globalAlpha = g.h * .25; x.fillStyle = g.w; x.beginPath(); x.arc(g.x, g.y, g.r, 0, 6.283); x.fill(); x.globalAlpha = 1;
         return true;
       });
+      api = api.filter(function (p) {
+        var lx = p.x, ly = p.y;
+        p.h -= dt * .8; p.vx *= 1 - dt * .9; p.vy = p.vy * (1 - dt * .9) + 70 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.h <= 0) return false;
+        x.globalAlpha = Math.min(1, p.h); x.strokeStyle = p.w; x.lineWidth = 3.5; x.beginPath(); x.moveTo(lx, ly); x.lineTo(p.x, p.y); x.stroke();
+        x.globalAlpha = 1;
+        return true;
+      });
+      x.globalCompositeOperation = "source-over";
       lampion.forEach(function (l) {
         l.y -= l.v * dt * 2; if (l.y < -.05) { l.y = .85; l.x = Math.random(); }
         var lx = l.x * W + Math.sin(now / 1400 + l.f) * 10, ly = l.y * H, s = l.s;
