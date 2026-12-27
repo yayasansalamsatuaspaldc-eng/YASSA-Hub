@@ -1550,7 +1550,7 @@
       x.globalCompositeOperation = "lighter"; x.lineCap = "round";
       jeda -= dt;
       if (jeda <= 0) {
-        jeda = hemat ? 1.6 : acak(.35, .75);
+        jeda = hemat ? 1.8 : acak(.55, 1);
         var tinggi = acak(.18, .42) * H, lama = acak(.6, .9);
         roket.push({ x: acak(.12, .88) * W, y: H * .8, vy: (tinggi - H * .8) / lama, t: lama, w: warna[Math.random() * warna.length | 0] });
       }
@@ -1558,7 +1558,7 @@
         q.t -= dt; q.y += q.vy * dt;
         x.strokeStyle = "#FFF1B8"; x.lineWidth = 3; x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(q.x, q.y + 16); x.stroke();
         if (q.t > 0) return true;
-        var n = hemat ? 40 : 140, besar = Math.min(520, Math.max(290, W * .34));
+        var n = hemat ? 50 : 180, besar = Math.max(W, H) * .6;
         for (var k = 0; k < n; k++) { var a = Math.random() * 6.283, r = besar * (k % 3 ? acak(.85, 1) : acak(.3, .6)); api.push({ x: q.x, y: q.y, vx: Math.cos(a) * r, vy: Math.sin(a) * r, h: acak(.9, 1.25), w: k % 7 ? q.w : "#FFFFFF" }); }
         kilat.push({ x: q.x, y: q.y, h: 1, w: q.w, r: besar * .7 });
         return false;
@@ -1572,7 +1572,7 @@
         var lx = p.x, ly = p.y;
         p.h -= dt * .65; p.vx *= 1 - dt * .9; p.vy = p.vy * (1 - dt * .9) + 70 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
         if (p.h <= 0) return false;
-        x.globalAlpha = Math.min(1, p.h); x.strokeStyle = p.w; x.lineWidth = W > 700 ? 6 : 4.5; x.beginPath(); x.moveTo(lx, ly); x.lineTo(p.x, p.y); x.stroke();
+        x.globalAlpha = Math.min(1, p.h); x.strokeStyle = p.w; x.lineWidth = W > 700 ? 9 : 6; x.beginPath(); x.moveTo(lx, ly); x.lineTo(p.x, p.y); x.stroke();
         x.globalAlpha = 1;
         return true;
       });
