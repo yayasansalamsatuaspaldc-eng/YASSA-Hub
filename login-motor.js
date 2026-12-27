@@ -27,7 +27,7 @@
 
   function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
   function clearTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
-  function isLight() { return document.documentElement.getAttribute("data-theme") === "light"; }
+  function isLight() { return false; } /* halaman depan selalu gelap */
   function isLite() { return document.documentElement.classList.contains("lite-mode"); }
 
   function syncThemeClass() {
@@ -237,7 +237,6 @@
 .ys-btn.p{background:#FFC20E;color:#111820;font-weight:800}.ys-btn.g{background:#0B7A4B;color:#FFFFFF}.ys-btn.o{background:transparent;color:inherit;border:1px solid rgba(148,163,184,.36)}
 
 #ysTruck{position:fixed;inset:0;z-index:9100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:rgba(6,11,20,.92);color:#F8FAFC;font-family:'Plus Jakarta Sans',system-ui,sans-serif;opacity:0;transition:opacity .28s ease}
-html[data-theme=light] #ysTruck{background:rgba(236,230,216,.92);color:#111922}
 #ysTruck.on{display:flex}#ysTruck.vis{opacity:1}
 .yt-orbit{position:relative;width:76px;height:76px}.yt-orbit svg{display:block;width:100%;height:100%}
 .yt-ring-a{transform-origin:center;animation:ytSpin 2.2s linear infinite}.yt-ring-b{transform-origin:center;animation:ytSpinRev 3.2s linear infinite}
