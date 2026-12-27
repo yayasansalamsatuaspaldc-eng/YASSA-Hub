@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<script>try{if(!localStorage.getItem("yassa_clay_v2")){localStorage.setItem("yassa_gopay_theme","light");localStorage.setItem("yassa_clay_v2","1")}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>YASSA GOPAY</title>
@@ -25188,6 +25189,10 @@ bootApp();
 <script src="lihat-bukti.js?v=3"></script>
 <script src="kelompok-user.js?v=2"></script>
 <script src="login-motor.js?v=9"></script>
+<style>
+/* v3: gaya referensi (permen pastel). Berlaku di mode terang. */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap");
+</style>
 <style id="yassa-clay">
 /* Claymorphism. Hapus blok ini untuk kembali ke tampilan lama. */
 :root{--bg-navy:#1C2341;--bg-navy-deep:#161C36;--glass:#283158;--glass-strong:#283158;--glass-inner:#1F2748;--glass-border:transparent;--glass-border-strong:rgba(255,255,255,.08);
@@ -25224,6 +25229,45 @@ button:focus-visible,[onclick]:focus-visible{outline:3px solid #34D399;outline-o
 input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.kfin-progress-track,.summary-tier-track,.kfin-seg{border-radius:16px!important;border-color:transparent!important;box-shadow:var(--clay-in)!important}
 
 html.lite-mode{--clay:0 4px 10px rgba(5,8,24,.28);--clay-sm:0 2px 5px rgba(5,8,24,.24)}
+
+/* v2: efek lebih tebal + pastel */
+:root{--clay:0 18px 28px -6px rgba(2,4,18,.7),inset 0 7px 10px -2px rgba(255,255,255,.22),inset 0 -10px 14px -2px rgba(2,4,20,.55);
+--clay-sm:0 9px 14px -4px rgba(2,4,18,.65),inset 0 5px 7px -1px rgba(255,255,255,.28),inset 0 -6px 9px -1px rgba(2,4,20,.45);--glass-strong:#35407A;--glass:#35407A}
+html[data-theme="light"]{--bg-navy:#DCD8FA;--bg-navy-deep:#D2CDF5;--glass:#FBFAFF;--glass-strong:#FBFAFF;--glass-inner:#EDEAFF;
+--text-primary:#25204A;--text-secondary:#4C4778;--text-muted:#6A6594;
+--clay:0 18px 28px -8px rgba(79,62,160,.5),inset 0 8px 10px -2px #fff,inset 0 -10px 14px -2px rgba(124,104,210,.38);
+--clay-sm:0 10px 15px -5px rgba(79,62,160,.5),inset 0 5px 7px -1px rgba(255,255,255,.85),inset 0 -6px 9px -1px rgba(92,70,180,.3)}
+.kfin-card,.app-module-card,.input-action-card,.profil-list-card,.ringkasan-yassa-card,.program-unified-card{border-radius:34px!important}
+.header{border-radius:0 0 40px 40px!important}.bottom-nav{border-radius:40px 40px 0 0!important}
+.app-module-icon,.input-action-icon,.kfin-icon-wrap,.header .bell,.menu-icon{border-radius:50%!important}
+html[data-theme="light"] :is(.app-module-card,.input-action-card,.profil-quick-card):nth-of-type(4n+1){background:#CFF3E2!important}
+html[data-theme="light"] :is(.app-module-card,.input-action-card,.profil-quick-card):nth-of-type(4n+2){background:#FFE3C7!important}
+html[data-theme="light"] :is(.app-module-card,.input-action-card,.profil-quick-card):nth-of-type(4n+3){background:#D5E6FF!important}
+html[data-theme="light"] :is(.app-module-card,.input-action-card,.profil-quick-card):nth-of-type(4n){background:#FFD9EA!important}
+html[data-theme="light"] :is(.header,.bottom-nav){background:#FBFAFF!important}
+.app-module-card,.input-action-card{margin-bottom:6px}
+html.lite-mode{--clay:0 8px 12px -5px rgba(50,40,120,.4),inset 0 5px 7px -2px rgba(255,255,255,.5),inset 0 -6px 8px -2px rgba(70,55,150,.3)}
+
+html[data-theme="light"] :is(body,button,input,select,textarea,h1,h2,h3,div,span):not(.material-symbols-outlined){font-family:Fredoka,"Plus Jakarta Sans",sans-serif!important}
+html[data-theme="light"] #app{background:linear-gradient(175deg,#EBDDFB 0%,#FBE3EF 45%,#FFEBDD 100%)!important}
+html[data-theme="light"] .header{background:transparent!important;box-shadow:none!important}
+/* kartu utama ungu + bar kuning */
+html[data-theme="light"] .summary-card{background:linear-gradient(160deg,#A77BFF,#6C5CE7)!important;box-shadow:0 20px 28px -8px rgba(108,92,231,.6),inset 0 9px 12px -2px rgba(255,255,255,.45),inset 0 -12px 16px -2px rgba(50,30,150,.45)!important}
+html[data-theme="light"] .summary-card :is(#summaryLabelSantunan,#summaryLabelCollapsed,.summary-value,.summary-sub-value){color:#fff!important}
+html[data-theme="light"] :is(.summary-tier-track>div,.kfin-progress-track>div,.profil-dedikasi-bar){background:linear-gradient(#FFE58A,#FFC83D)!important;border-radius:99px}
+html[data-theme="light"] .total-anak-yassa-card{background:linear-gradient(160deg,#FF9CC7,#F46AA6)!important;border-radius:32px!important;box-shadow:var(--clay)!important}
+/* kartu putih, ikon permen warna-warni */
+html[data-theme="light"] :is(.app-module-card,.input-action-card,.profil-quick-card):nth-of-type(n){background:#FDFBFF!important}
+html[data-theme="light"] :is(.app-module-icon,.input-action-icon,.kfin-icon-wrap,.aksi-cepat-icon,.aksi-kitabisa-icon,.aksi-qr-icon,.program-select-icon,.header-logo-btn){border-radius:20px!important;border:0!important;color:#fff!important;box-shadow:var(--clay-sm)!important;background:linear-gradient(#FF9FC6,#F674AA)!important}
+html[data-theme="light"] .header-logo-btn{border-radius:50%!important}
+html[data-theme="light"] :is(.app-module-card,.input-action-card,.profil-quick-card,.aksi-cepat-item):nth-of-type(4n+2) [class*="icon"]:not(.material-symbols-outlined){background:linear-gradient(#FFDD77,#F7BE35)!important}
+html[data-theme="light"] :is(.app-module-card,.input-action-card,.profil-quick-card,.aksi-cepat-item):nth-of-type(4n+3) [class*="icon"]:not(.material-symbols-outlined){background:linear-gradient(#7FE0B5,#3FC28E)!important}
+html[data-theme="light"] :is(.app-module-card,.input-action-card,.profil-quick-card,.aksi-cepat-item):nth-of-type(4n) [class*="icon"]:not(.material-symbols-outlined){background:linear-gradient(#94CBFF,#5AA6F5)!important}
+html[data-theme="light"] :is(.app-module-icon,.input-action-icon,.kfin-icon-wrap) .material-symbols-outlined{color:#fff!important}
+/* navigasi melayang */
+html[data-theme="light"] .bottom-nav{margin:0 12px calc(10px + env(safe-area-inset-bottom,0px))!important;border-radius:34px!important;box-shadow:var(--clay)!important}
+html[data-theme="light"] .nav-btn.active .nav-icon-wrap{background:#FFD3E6!important;border-radius:16px!important;box-shadow:var(--clay-sm)!important}
+html[data-theme="light"] .bottom-nav button[data-tab="input"]{width:62px!important;height:62px!important;border-radius:50%!important;border:5px solid #fff!important;outline:0!important;background:linear-gradient(#9B7BFF,#5F48D9)!important;box-shadow:var(--clay-sm)!important}
 </style>
 </body>
 </html>
