@@ -1519,13 +1519,13 @@
     fallbackCopy();
   }
 
-  /* ---------- Tahun Baru: tampil 31 Des - 7 Jan. Pratinjau: tambahkan ?tahunbaru=1 ---------- */
+  /* ---------- Tahun Baru: tampil 27 Des - 7 Jan. Pratinjau: tambahkan ?tahunbaru=1 ---------- */
   function rayakan(root) {
     var d = new Date(), m = d.getMonth(), t = d.getDate(), coba = /[?&]tahunbaru=1/.test(location.search);
-    if (!coba && !((m === 11 && t === 31) || (m === 0 && t <= 7))) return;
+    if (!coba && !((m === 11 && t >= 27) || (m === 0 && t <= 7))) return;
     var tahun = d.getFullYear() + (m === 0 ? 0 : 1), hemat = isLite();
     var h1 = root.querySelector(".ys-headline");
-    if (h1) h1.insertAdjacentHTML("afterend", '<div style="display:inline-block;margin:2px 0 10px;padding:6px 14px;border-radius:99px;background:linear-gradient(135deg,#FFD45C,#F59E0B);color:#2A1A00;font-weight:800;font-size:14px">Selamat Tahun Baru ' + tahun + '</div>');
+    if (h1) h1.insertAdjacentHTML("afterend", '<div style="display:inline-block;margin:2px 0 10px;padding:6px 14px;border-radius:99px;background:linear-gradient(135deg,#FFD45C,#F59E0B);color:#2A1A00;font-weight:800;font-size:14px">' + (m === 11 ? 'Selamat Menyambut' : 'Selamat') + ' Tahun Baru ' + tahun + '</div>');
     if (reduce) return;
     var c = document.createElement("canvas"), x = c.getContext("2d");
     if (!x) return;
