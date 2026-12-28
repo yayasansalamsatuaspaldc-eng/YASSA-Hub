@@ -74,6 +74,25 @@
     smartphone: sq(B, '<rect x="20" y="12" width="24" height="40" rx="4" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="45" r="2" fill="#fff"/>'),
     award: dia('<path d="M32 19l4 9 10 1-7.5 6.5 2.5 10L32 40l-9 5.5 2.5-10L18 29l10-1Z" fill="' + K + '"/>')
   };
+  /* ===== Ikon khusus kartu "Pilih Program YASSA" (per program) ===== */
+  var P = {
+    gopay: ['40 30 84 84', '<path d="M82 76L68 62C61 53 73 42 82 52C91 42 103 53 96 62Z" fill="#E53950"/><path d="M57 80q10-6 20 3h12q6 6-2 8H76l14 2 16-11q7 0 3 7L93 101H73L57 96Z" fill="#16A34A"/>'],
+    sapa: ['148 30 84 84', '<g fill="#DB2777"><circle cx="178" cy="55" r="10"/><path d="M164 100V84q0-16 14-16t14 16v16Z"/></g><g fill="#F59E0B"><circle cx="208" cy="68" r="8"/><path d="M197 100V90q0-12 11-12t11 12v10Z"/></g><path d="M189 84L201 90" stroke="#DB2777" stroke-width="5" stroke-linecap="round"/>'],
+    pedas: ['256 30 84 84', '<g fill="none" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M292 57V75H309L318 93"/><path d="M292 64H305"/><path d="M283 72A17 17 0 1 0 307 92"/></g><circle cx="292" cy="46" r="8" fill="#7C3AED"/>'],
+    baso: ['40 160 84 84', '<path d="M63 190H101L106 231H58Z" fill="#F59E0B"/><path d="M71 193v-8q11-14 22 0v8" fill="none" stroke="#92400E" stroke-width="4"/><rect x="68" y="201" width="17" height="20" rx="5" fill="#fff"/><path d="M91 199h5v5l3 4v15h-11v-15l3-4Z" fill="#DC2626"/>'],
+    badik: ['148 160 84 84', '<path d="M164 208q13-7 26 2q13-9 26-2v24q-13-6-26 2q-13-8-26-2Z" fill="#2563EB"/><path d="M190 210v24" stroke="#fff" stroke-width="2"/><path d="M190 174l28 12-28 12-28-12Z" fill="#1E3A8A"/><path d="M175 192v9q15 9 30 0v-9l-15 6Z" fill="#1E3A8A"/><path d="M214 188v14" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>'],
+    batan: ['256 160 84 84', '<path d="M286 191v-8h24v8" fill="none" stroke="#0F766E" stroke-width="5"/><rect x="270" y="190" width="56" height="39" rx="8" fill="#0D9488"/><path d="M294 197h8v9h9v8h-9v9h-8v-9h-9v-8h9Z" fill="#fff"/>']
+  };
+  /* ===== Ikon tab bawah (dipilih berdasarkan data-tab) ===== */
+  var T = {
+    home: '<path d="M10 30 32 11l22 19v23H39V39H25v14H10Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+    beranda: '<path d="M10 30 32 11l22 19v23H39V39H25v14H10Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+    app: '<path d="M10 10h18v18H10ZM36 10h18v18H36ZM10 36h18v18H10ZM36 36h18v18H36Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+    input: '<path d="M32 12v40M12 32h40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>',
+    keuangan: '<path d="M10 18h38v10M10 18v34h44V28H16a6 6 0 0 1-6-6" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="40" r="4" fill="currentColor"/>',
+    profil: '<circle cx="32" cy="21" r="11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 54c2-25 40-25 42 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+    profile: '<circle cx="32" cy="21" r="11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 54c2-25 40-25 42 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
   function wrapIconSvg() {
     var orig = window.iconSvg;
     if (typeof orig !== "function" || orig.__rambu) return;
@@ -121,15 +140,29 @@
     + ".menu-grid .menu-item .menu-label{font-size:15px!important;letter-spacing:.02em}"
     + ".app-sub-head{padding-bottom:12px;border-bottom:4px dashed #FFC20E;margin-bottom:14px}"
     + "@media (prefers-reduced-motion:reduce){.menu-grid .menu-item{animation:none!important}}";
+  css.textContent += ".program-select-card[data-program] .program-select-icon.program-select-icon{background:#fff!important}"
+    + ".program-select-card[data-program] .program-select-icon .material-symbols-outlined.rambu,.program-select-card[data-program] .program-select-icon .material-symbols-outlined.rambu svg{width:44px!important;height:44px!important}";
+  css.textContent += "#bottomNav .nav-btn .material-symbols-outlined.rambu{color:#8A87A3!important}"
+    + "#bottomNav .nav-btn.active .material-symbols-outlined.rambu,#bottomNav .nav-btn.active .nav-label{color:#7C3AED!important}"
+    + "html[data-theme=light] #bottomNav .nav-btn.active .nav-icon-wrap{background:#EDE4FF!important}";
+  /* Penanda tab aktif: pil ungu penuh, ikon putih, label tebal */
+  css.textContent += "#bottomNav .nav-btn .nav-icon-wrap{width:52px!important;height:34px!important;display:flex;align-items:center;justify-content:center;border-radius:99px!important}"
+    + "#bottomNav .nav-btn.active .nav-icon-wrap{background:#7C3AED!important;box-shadow:0 6px 14px rgba(124,58,237,.45)!important;transform:translateY(-3px)}"
+    + "#bottomNav .nav-btn.active .material-symbols-outlined.rambu{color:#fff!important}"
+    + "#bottomNav .nav-btn.active .nav-label{font-weight:800!important;font-size:11.5px!important}"
+    + "#bottomNav button[data-tab=input][style*=outline]{outline:4px solid #C4B5FD!important;transform:scale(1.1)}";
   document.head.appendChild(css);
   function fix(el) {
     var t = el.textContent;
     if (el.getAttribute("data-rambu") === t) return;
-    var g = M[t.trim()];
+    var card = el.closest(".program-select-card");
+    var prog = card && P[card.getAttribute("data-program")];
+    var tab = el.closest("#bottomNav [data-tab]");
+    var g = prog ? prog[1] : ((tab && T[tab.getAttribute("data-tab")]) || M[t.trim()]);
     if (!g) return;
     el.setAttribute("data-rambu", t);
     el.classList.add("rambu");
-    el.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><desc>' + t + '</desc>' + g + '</svg>';
+    el.innerHTML = '<svg viewBox="' + (prog ? prog[0] : "0 0 64 64") + '" aria-hidden="true"><desc>' + t + '</desc>' + g + '</svg>';
   }
   function scan(root) {
     wrapIconSvg(); if (root.nodeType === 1) fixLabels(root);
