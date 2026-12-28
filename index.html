@@ -25295,8 +25295,22 @@ html[data-theme="light"] .summary-card.summary-card .summary-kekurangan-badge{ba
 /* v8: warna pucat digelapkan supaya terbaca di latar terang */
 html[data-theme="light"] :is([style*="color:#FCA5A5" i],[style*="color: #FCA5A5" i],[style*="color: rgb(252, 165, 165)" i],[style*="color:#F87171" i],[style*="color: #F87171" i],[style*="color: rgb(248, 113, 113)" i],[style*="color:#FDA4AF" i],[style*="color: #FDA4AF" i],[style*="color: rgb(253, 164, 175)" i]):not(.summary-card *){color:#B42318!important;-webkit-text-fill-color:#B42318!important;opacity:1!important}
 html[data-theme="light"] :is([style*="color:#86EFAC" i],[style*="color: #86EFAC" i],[style*="color: rgb(134, 239, 172)" i],[style*="color:#6EE7B7" i],[style*="color: #6EE7B7" i],[style*="color: rgb(110, 231, 183)" i],[style*="color:#4ADE80" i],[style*="color: #4ADE80" i],[style*="color: rgb(74, 222, 128)" i],[style*="color:#34D399" i],[style*="color: #34D399" i],[style*="color: rgb(52, 211, 153)" i]):not(.summary-card *){color:#0B6B45!important;-webkit-text-fill-color:#0B6B45!important;opacity:1!important}
-html[data-theme="light"] :is([style*="color:#FCD34D" i],[style*="color: #FCD34D" i],[style*="color: rgb(252, 211, 77)" i],[style*="color:#FDE68A" i],[style*="color: #FDE68A" i],[style*="color: rgb(253, 230, 138)" i]):not(.summary-card *){color:#8A5300!important;-webkit-text-fill-color:#8A5300!important;opacity:1!important}
+html[data-theme="light"] :is([style*="color:#FCD34D" i],[style*="color: #FCD34D" i],[style*="color: rgb(252, 211, 77)" i],[style*="color:#FDE68A" i],[style*="color: #FDE68A" i],[style*="color: rgb(253, 230, 138)" i]):not(.summary-card *, .total-anak-yassa-card *){color:#8A5300!important;-webkit-text-fill-color:#8A5300!important;opacity:1!important}
 html[data-theme="light"] :is([style*="color:#93C5FD" i],[style*="color: #93C5FD" i],[style*="color: rgb(147, 197, 253)" i],[style*="color:#67E8F9" i],[style*="color: #67E8F9" i],[style*="color: rgb(103, 232, 249)" i]):not(.summary-card *){color:#1D4FA8!important;-webkit-text-fill-color:#1D4FA8!important;opacity:1!important}
+
+/* Menu foto profil: gaya clay */
+#userMenu.user-menu{border-radius:32px!important;border:0!important;box-shadow:var(--clay),0 20px 50px rgba(10,10,40,.35)!important}
+html[data-theme="light"] #userMenu.user-menu{background:linear-gradient(180deg,#F1E9FF 0%,#FFEFF6 100%)!important}
+#userMenu .um-profile-head{border-bottom-color:transparent!important}
+#userMenu .um-avatar-box{border-radius:50%!important;border:3px solid #fff!important;box-shadow:var(--clay-sm)!important;overflow:hidden}
+#userMenu .um-close-btn{border-radius:50%!important;border:0!important;box-shadow:var(--clay-sm)!important}
+#userMenu .um-akun-tile,#userMenu .um-list-card{border:0!important;border-radius:26px!important;box-shadow:var(--clay)!important}
+html[data-theme="light"] #userMenu :is(.um-akun-tile,.um-list-card,.um-close-btn){background:#FDFBFF!important}
+#userMenu .um-list-card{overflow:hidden}
+#userMenu :is(.um-akun-tile-icon,.um-row-icon){border:0!important;border-radius:18px!important;box-shadow:var(--clay-sm)!important;background:linear-gradient(160deg,rgba(var(--um-rgb),.18),rgba(var(--um-rgb),.38))!important}
+#userMenu .um-row-tag{padding:3px 9px;border-radius:99px;box-shadow:var(--clay-sm)}
+#userMenu .um-akun-tile:active{transform:scale(.96);box-shadow:var(--clay-in)!important}
+#userMenu .um-logout-btn{border:0!important;border-radius:99px!important;box-shadow:var(--clay-sm)!important}
 </style>
 </body>
 </html>
