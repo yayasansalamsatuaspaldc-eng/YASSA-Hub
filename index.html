@@ -25312,5 +25312,17 @@ html[data-theme="light"] #userMenu :is(.um-akun-tile,.um-list-card,.um-close-btn
 #userMenu .um-akun-tile:active{transform:scale(.96);box-shadow:var(--clay-in)!important}
 #userMenu .um-logout-btn{border:0!important;border-radius:99px!important;box-shadow:var(--clay-sm)!important}
 </style>
+  <!-- Tempel di index.html YASSA Hub, tepat sebelum </body> yang paling akhir -->
+<script>
+(function () {
+  var judulAsli = document.title, timer;
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://yassa-mobile.github.io' || !e.data || e.data.type !== 'yassa-judul-cetak') return;
+    clearTimeout(timer);
+    document.title = String(e.data.judul || judulAsli);
+    timer = setTimeout(function () { document.title = judulAsli; }, 60000);
+  });
+})();
+</script>
 </body>
 </html>
