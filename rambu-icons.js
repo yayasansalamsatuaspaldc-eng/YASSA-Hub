@@ -143,8 +143,7 @@
   css.textContent += ".program-select-card[data-program] .program-select-icon.program-select-icon{background:#fff!important}"
     + ".program-select-card[data-program] .program-select-icon .material-symbols-outlined.rambu,.program-select-card[data-program] .program-select-icon .material-symbols-outlined.rambu svg{width:44px!important;height:44px!important}";
   css.textContent += "#bottomNav .nav-btn .material-symbols-outlined.rambu{color:#8A87A3!important}"
-    + "#bottomNav .nav-btn.active .material-symbols-outlined.rambu,#bottomNav .nav-btn.active .nav-label{color:#7C3AED!important}"
-    + "html[data-theme=light] #bottomNav .nav-btn.active .nav-icon-wrap{background:#EDE4FF!important}";
+    + "#bottomNav .nav-btn.active .material-symbols-outlined.rambu,#bottomNav .nav-btn.active .nav-label{color:#7C3AED!important}";
   /* Penanda tab aktif: pil ungu penuh, ikon putih, label tebal */
   css.textContent += "#bottomNav .nav-btn .nav-icon-wrap{width:52px!important;height:34px!important;display:flex;align-items:center;justify-content:center;border-radius:99px!important}"
     + "#bottomNav .nav-btn.active .nav-icon-wrap{background:#7C3AED!important;box-shadow:0 6px 14px rgba(124,58,237,.45)!important;transform:translateY(-3px)}"
