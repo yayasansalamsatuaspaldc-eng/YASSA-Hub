@@ -127,6 +127,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
+<script>if(!document.documentElement.hasAttribute("data-theme"))document.documentElement.setAttribute("data-theme","dark");</script>
 <style>
   :root {
     --bg-navy: #0D1321;
@@ -9033,7 +9034,7 @@ function toggleTheme() {
   if (next === "light") {
     document.documentElement.setAttribute("data-theme", "light");
   } else {
-    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme", "dark");
   }
   try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
   applyThemeUI_(next);
@@ -25383,6 +25384,25 @@ html[data-theme] #app#app #bottomNav .nav-btn .nav-label{font-size:12px!importan
 html[data-theme] #app#app #bottomNav .nav-btn.active .nav-label{color:var(--oj-link)!important}
 html[data-theme] #app#app #bottomNav button[data-tab="input"]{background:linear-gradient(160deg,#10b981,#047857)!important;box-shadow:0 10px 20px rgba(4,120,87,.45),inset 0 3px 6px rgba(255,255,255,.35)!important}
 html[data-theme] #app#app #bottomNav button[data-tab="input"],html[data-theme] #app#app #bottomNav button[data-tab="input"] *{color:#fff!important}
+/* ---- font untuk semua tab & overlay ---- */
+html[data-theme] body *:not(.material-symbols-outlined):not(.material-icons):not([class*="arab"]):not(svg):not(svg *){font-family:'Plus Jakarta Sans',system-ui,sans-serif!important}
+/* ---- tahap 2: tab App ---- */
+html[data-theme] #app#app :is(.app-module-card,.app-module-card:nth-of-type(n)){background:var(--oj-face)!important;border:0!important;border-radius:36px!important;box-shadow:var(--oj-out)!important}
+html[data-theme] #app#app .app-module-card :is(div,span,p,h3,h4,b):not(.material-symbols-outlined):not([class*="icon"]){color:var(--oj-ink)!important;-webkit-text-fill-color:var(--oj-ink)!important;text-shadow:none!important}
+html[data-theme] #app#app .app-module-card [class*="title"],html[data-theme] #app#app .app-module-card [class*="name"]{font-size:16px!important;font-weight:800!important}
+html[data-theme] #app#app .app-module-card [class*="desc"],html[data-theme] #app#app .app-module-card [class*="sub"]{font-size:13px!important;font-weight:600!important;color:var(--oj-soft)!important;-webkit-text-fill-color:var(--oj-soft)!important}
+html[data-theme] #app#app .app-filter-btn{background:var(--oj-face)!important;color:var(--oj-ink)!important;border:0!important;font-size:13px!important;font-weight:800!important;box-shadow:var(--oj-out)!important}
+html[data-theme] #app#app .app-filter-btn[aria-pressed="true"]{background:var(--oj-bg)!important;color:var(--oj-link)!important;box-shadow:var(--oj-in)!important}
+html[data-theme] #app#app .app-notif-gate-card button:not([style*="underline"]){background:linear-gradient(160deg,#04875f,#04694b)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;min-height:52px;font-size:14px!important;font-weight:800!important}
+html[data-theme] #app#app .app-notif-gate-card button:not([style*="underline"]) *{color:#fff!important}
+html[data-theme] #app#app .app-module-card{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important}
+html[data-theme] #app#app :has(>.app-module-card){grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
+</style>
+<style id="yassa-ojol-3">
+/* Tahap 3: tab Keuangan, Input, Profil, Program. Hapus blok ini untuk kembali. */
+html[data-theme] #app#app :is(.kfin-card,.kfin-accordion-card,.kfin-cta,.input-action-card,.input-action-card:nth-of-type(n),.profil-list-card,.profil-quick-card,.profil-quick-card:nth-of-type(n),.akun-card,.menu-item,.orgchart-card,.user-row,.pg-summary-card,.pg-region-card,.pg-state-card){background:var(--oj-face)!important;border:0!important;border-radius:32px!important;box-shadow:var(--oj-out)!important;color:var(--oj-ink)!important}
+html[data-theme] #app#app :is(.kfin-title,.kfin-section-heading,.kfin-number,.kfin-cta div,.kfin-cta span:not(.material-symbols-outlined),.input-action-title,.input-page-title,.menu-label,.orgchart-nama,.profil-list-card div,.profil-list-card span:not(.material-symbols-outlined),.profil-quick-card div,.pg-region-name,.pg-summary-title,.pg-section-title){color:var(--oj-ink)!important;-webkit-text-fill-color:var(--oj-ink)!important;text-shadow:none!important;opacity:1!important;font-weight:800!important}
+html[data-theme] #app#app :is(.kfin-subtitle,.kfin-caption,.kfin-metric-label,.kfin-metric-sub,.kfin-stat-chip-label,.kfin-seg-hint,.input-action-desc,.input-page-sub,.menu-desc,.orgchart-jabatan,.pg-region-ket,.pg-summary-note,.pg-metric-lbl,.pg-kpi-lbl){color:var(--oj-soft)!important;-webkit-text-fill-color:var(--oj-soft)!important;opacity:1!important;font-weight:600!important;font-size:max(12px,.75rem)!important}
 </style>
 </body>
 </html>
