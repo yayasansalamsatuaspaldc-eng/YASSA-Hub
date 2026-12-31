@@ -3,7 +3,7 @@
 <head>
 <script>try{if(!localStorage.getItem("yassa_clay_v2")){localStorage.setItem("yassa_gopay_theme","light");localStorage.setItem("yassa_clay_v2","1")}}catch(e){}</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>YASSA GOPAY</title>
 <meta name="description" content="Aplikasi Operasional, Keuangan, dan Penyaluran Santunan Yayasan Salam Satu Aspal (YASSA).">
 <meta property="og:title" content="YASSA GOPAY">
@@ -6593,6 +6593,7 @@ html[data-theme="light"] .pg-region-card:hover {
     .login-tagline { display: none; }
   }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -25324,5 +25325,64 @@ html[data-theme="light"] #userMenu :is(.um-akun-tile,.um-list-card,.um-close-btn
   });
 })();
 </script>
+<style id="yassa-ojol">
+/* Gaya OjolTracker -- tahap 1: header, Beranda, menu bawah. Hapus blok ini untuk kembali. */
+:root{--oj-bg:#d9e2f3;--oj-card:#f6f8ff;--oj-ink:#111a33;--oj-soft:#3d4866;--oj-green:#10b981;--oj-link:#047857;
+--oj-out:0 14px 28px rgba(72,96,150,.28),inset 0 3px 6px #fff,inset 0 -6px 12px rgba(120,144,200,.22);
+--oj-in:inset 4px 4px 9px rgba(96,118,170,.3),inset -4px -4px 9px #fff}
+html[data-theme="dark"]{--oj-bg:#171c2d;--oj-card:#2b3452;--oj-ink:#f5f7ff;--oj-soft:#c3cbe4;--oj-link:#6ee7b7;
+--oj-out:0 14px 28px rgba(0,0,0,.45),inset 0 2px 4px rgba(255,255,255,.09),inset 0 -6px 12px rgba(0,0,0,.28);
+--oj-in:inset 4px 4px 9px rgba(0,0,0,.45),inset -3px -3px 7px rgba(255,255,255,.06)}
+html[data-theme] body,html[data-theme] #app#app{background:var(--oj-bg)!important}
+html[data-theme] body,html[data-theme] :is(button,input,select,textarea),
+html[data-theme] :is(.header,.beranda-top-section,#berandaAktivitasWrap,.bottom-nav) :not(.material-symbols-outlined){font-family:'Plus Jakarta Sans',system-ui,sans-serif!important}
+html[data-theme] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px!important;box-shadow:var(--oj-in)!important}
+html[data-theme] :is(.header,.summary-card,.ringkasan-yassa-card,.program-unified-card,.app-notif-gate-card,#berandaAktivitasWrap>div:not([class])){
+background:var(--oj-card)!important;border:0!important;border-radius:36px!important;box-shadow:var(--oj-out)!important;color:var(--oj-ink)!important}
+html[data-theme] #berandaAktivitasWrap>div:not([class]){padding:22px!important}
+html[data-theme] .header{border-radius:0 0 36px 36px!important}
+html[data-theme] :is(.summary-card,.ringkasan-yassa-card,.program-unified-card,#berandaAktivitasWrap,.header) :is(div,span,p,h1,h2,h3,b,strong):not(.material-symbols-outlined):not([class*="icon"]){color:var(--oj-ink)!important;text-shadow:none!important}
+html[data-theme] #berandaAktivitasWrap :is(h2,h3){font-size:16px!important;font-weight:800!important}
+html[data-theme] #berandaAktivitasWrap a{color:var(--oj-link)!important;font-size:13px!important;font-weight:800!important}
+html[data-theme] #berandaAktivitasWrap>div>div:last-child{font-size:14px!important;font-weight:600}
+html[data-theme] .ry-head{font-size:16px!important;font-weight:800!important}
+html[data-theme] .ry-num{font-size:24px!important;font-weight:800!important}
+html[data-theme] .ry-lbl{font-size:13px!important;font-weight:700!important}
+html[data-theme] .ry-sub{font-size:11px!important;color:var(--oj-soft)!important}
+html[data-theme] .aksi-cepat-item{font-size:13px!important;font-weight:700!important;color:var(--oj-ink)!important}
+html[data-theme] .bottom-nav{background:var(--oj-card)!important;border:0!important;border-radius:36px!important;box-shadow:var(--oj-out)!important}
+html[data-theme] .bottom-nav .nav-label{font-size:11px!important;font-weight:800!important;color:var(--oj-soft)!important}
+html[data-theme] .bottom-nav .nav-btn.active .nav-label{color:var(--oj-link)!important}
+html[data-theme] #bottomNav .nav-btn.active .nav-icon-wrap{background:var(--oj-green)!important;box-shadow:0 6px 14px rgba(16,185,129,.45)!important}
+html[data-theme] #bottomNav button[data-tab="input"]{width:64px!important;height:64px!important;border-radius:50%!important;border:5px solid var(--oj-card)!important;background:linear-gradient(#FFA63D,#E8710A)!important;box-shadow:0 10px 20px rgba(232,113,10,.45)!important}
+html[data-theme] #app#app .summary-card.summary-card{background:var(--oj-card)!important}
+html[data-theme] #app#app .summary-card.summary-card *:not(.material-symbols-outlined){color:var(--oj-ink)!important;text-shadow:none!important}
+html[data-theme] #app#app .summary-card.summary-card .material-symbols-outlined{color:var(--oj-link)!important}
+html[data-theme] #app#app .total-anak-yassa-card{background:linear-gradient(135deg,#047857,#065f46)!important;border-radius:36px!important}
+html[data-theme] #app#app #bottomNav .nav-btn.active .nav-label{color:var(--oj-link)!important}
+html[data-theme] #app#app :is(#summaryLabelSantunan#summaryLabelSantunan,#summaryLabelCollapsed,#berandaSyncText,#summaryTargetLabel,.summary-progress-meta,.summary-progress-meta *,#summaryProgressPct,#summaryTierChip,#summaryTierDot50,#summaryTierDot100,#summaryLabelKekurangan,#summaryLabelDonasi,.tay-sub,.tay-lbl,.program-select-sub,.anak-yatim-mini-stat,.anak-yatim-mini-stat *,.anak-asuh-mini-stat,.anak-asuh-mini-stat *,.anak-yatim-preview-card small,#berandaBasoSubjudul,#berandaPedasSubjudul,#berandaBadikSubjudul,#berandaBatanSubjudul,.ry-sub){font-size:11px!important}
+html[data-theme] #app#app .aksi-cepat-item,html[data-theme] #app#app .aksi-cepat-item *:not(.material-symbols-outlined){font-size:13px!important}
+html[data-theme] #app#app .summary-card.summary-card *:not(.material-symbols-outlined){-webkit-text-fill-color:var(--oj-ink)!important;opacity:1}
+html[data-theme] #app#app :is(.anak-yatim-preview-card,.anak-asuh-preview-card) *:not(.material-symbols-outlined):not(.kv-loading){font-size:max(11px,.6875rem)!important}
+/* ---- tahap 1b: persis gaya OjolTracker ---- */
+html[data-theme]{--oj-face:linear-gradient(160deg,#ffffff,#eef2fc);--oj-page:linear-gradient(180deg,#d9e2f3,#e3eaf7)}
+html[data-theme="dark"]{--oj-face:linear-gradient(160deg,#323c5e,#272f4b);--oj-page:linear-gradient(180deg,#171c2d,#1b2135)}
+html[data-theme] body,html[data-theme] #app#app{background:var(--oj-page) fixed!important}
+html[data-theme] #app#app :is(.content,#content),html[data-theme] #app#app .beranda-top-section,html[data-theme] #app#app #berandaAktivitasWrap{background:transparent!important}
+html[data-theme] #app#app :is(.header,.ringkasan-yassa-card,.program-unified-card,.total-anak-yassa-card,.app-notif-gate-card,#berandaAktivitasWrap>div:not([class])){background:var(--oj-face)!important}
+html[data-theme] #app#app .total-anak-yassa-card{border:0!important;box-shadow:var(--oj-out)!important}
+html[data-theme] #app#app .total-anak-yassa-card :is(div,span,p,b,strong):not(.material-symbols-outlined){color:var(--oj-ink)!important;-webkit-text-fill-color:var(--oj-ink)!important;text-shadow:none!important}
+html[data-theme] #app#app .summary-card.summary-card{background:linear-gradient(150deg,#04875f,#04694b)!important;border-radius:36px!important;box-shadow:0 16px 30px rgba(4,105,75,.35),inset 0 4px 8px rgba(255,255,255,.28),inset 0 -8px 14px rgba(0,0,0,.2)!important}
+html[data-theme] #app#app .summary-card.summary-card *:not(.x1):not(.x2){color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}
+html[data-theme] #app#app .program-unified-card :is([class*="program-select"]:not([class*="icon"]):not([class*="track"]):not([class*="row"]):not([class*="name"]):not([class*="sub"]):not([class*="scroll"]):not([class*="wrap"]):not([class*="list"]):not([class*="grid"]),button){background:var(--oj-face)!important;border:0!important;box-shadow:0 8px 16px rgba(72,96,150,.24),inset 0 2px 4px rgba(255,255,255,.5)!important}
+html[data-theme] #app#app .program-unified-card :is(span,div,p):not(.material-symbols-outlined){color:var(--oj-ink)!important}
+html[data-theme] #app#app #bottomNav .nav-btn.active{background:var(--oj-bg)!important;border-radius:24px!important;box-shadow:var(--oj-in)!important}
+html[data-theme] #app#app #bottomNav .nav-btn.active .nav-icon-wrap{background:transparent!important;box-shadow:none!important}
+html[data-theme] #app#app #bottomNav .nav-btn.active .nav-icon-wrap *{color:var(--oj-link)!important;fill:var(--oj-link)}
+html[data-theme] #app#app #bottomNav .nav-btn .nav-label{font-size:12px!important;color:var(--oj-ink)!important}
+html[data-theme] #app#app #bottomNav .nav-btn.active .nav-label{color:var(--oj-link)!important}
+html[data-theme] #app#app #bottomNav button[data-tab="input"]{background:linear-gradient(160deg,#10b981,#047857)!important;box-shadow:0 10px 20px rgba(4,120,87,.45),inset 0 3px 6px rgba(255,255,255,.35)!important}
+html[data-theme] #app#app #bottomNav button[data-tab="input"],html[data-theme] #app#app #bottomNav button[data-tab="input"] *{color:#fff!important}
+</style>
 </body>
 </html>
