@@ -17876,7 +17876,7 @@ function renderKartuWilayahGenerik_(r, kolom, warnaAksen) {
       '<div class="pg-member-head">Rincian Wilayah Anggota (' + r.anggota.length + ')</div>' +
       '<div class="pg-member-list">' +
       r.anggota.map(function (a) {
-        return '<div class="pg-member-row">' +
+        return '<div class="pg-member-row" role="button" tabindex="0" aria-expanded="false">' +
           '<div class="pg-member-name">' + escapeHtmlHub(a.nama) + '</div>' +
           barisMetrikWilayah_(a.v, kolom, 10.5) +
           (a.ket ? '<div class="pg-region-ket" style="width:100%; margin-top:2px;">' + escapeHtmlHub(a.ket) + '</div>' : '') +
@@ -18390,7 +18390,7 @@ function kelompokkanRincianGopay_(rincian) {
 // satu baris terstruktur per wilayah dengan KK, Yatim, Yatim Piatu, Disabilitas*.
 function renderRincianAnggotaGopay_(anggota) {
   const baris = anggota.map(function (a) {
-    return '<div class="pg-member-row">' +
+    return '<div class="pg-member-row" role="button" tabindex="0" aria-expanded="false">' +
       '<div class="pg-member-name">' + escapeHtmlHub(a.nama) + '</div>' +
       '<div class="pg-member-stats">' +
         '<span class="pg-member-stat">KK<b class="pg-num-blue">' + Number(a.kk || 0).toLocaleString("id-ID") + '</b></span>' +
@@ -25428,5 +25428,30 @@ html[data-theme] #app#app #content#content .program-unified-card .program-select
 html[data-theme] #app#app #content#content .program-unified-card .program-select-sub{font-size:12px!important;font-weight:600!important;color:var(--oj-soft)!important;-webkit-text-fill-color:var(--oj-soft)!important}
 html[data-theme] #app#app #content#content .program-unified-card .program-select-card::before,html[data-theme] #app#app #content#content .program-unified-card .program-select-icon::after{display:none!important}
 </style>
+<style id="yassa-ojol-6">
+/* Latar semua halaman program + kartu per wilayah. Hapus blok ini (dan skrip di bawahnya) untuk kembali. */
+html[data-theme]{--bg-navy:#d9e2f3;--bg-navy-deep:#d2dcee}
+html[data-theme="dark"]{--bg-navy:#171c2d;--bg-navy-deep:#131827}
+html[data-theme] #app#app .overlay{background:var(--oj-page)!important}
+html[data-theme] #app#app :is(.pg-region-card,.pg-summary-card){background:var(--oj-face)!important}
+html[data-theme] #app#app .pg-member-list{display:flex!important;flex-direction:column!important;gap:12px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0!important}
+html[data-theme] #app#app .pg-member-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding:16px 18px!important;margin:0!important;background:var(--oj-face)!important;border:0!important;border-radius:22px!important;box-shadow:var(--clay-sm)!important;cursor:pointer}
+html[data-theme] #app#app .pg-member-name{flex:1 1 100%!important;display:flex!important;justify-content:space-between;align-items:center;font-size:15px!important;font-weight:800!important;color:var(--oj-ink)!important}
+html[data-theme] #app#app .pg-member-name::after{content:"";width:8px;height:8px;margin-right:4px;border:solid var(--oj-link);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+html[data-theme] #app#app .pg-member-row[aria-expanded="true"] .pg-member-name::after{transform:rotate(225deg)}
+html[data-theme] #app#app .pg-member-row[aria-expanded="false"]>:not(.pg-member-name){display:none!important}
+</style>
+<script>
+(function () {
+  function buka(e) {
+    var row = e.target.closest && e.target.closest('.pg-member-row[aria-expanded]');
+    if (!row) return;
+    if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); }
+    row.setAttribute('aria-expanded', row.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+  }
+  document.addEventListener('click', buka);
+  document.addEventListener('keydown', buka);
+})();
+</script>
 </body>
 </html>
