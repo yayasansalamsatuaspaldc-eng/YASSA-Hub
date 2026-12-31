@@ -25404,5 +25404,19 @@ html[data-theme] #app#app :is(.kfin-card,.kfin-accordion-card,.kfin-cta,.input-a
 html[data-theme] #app#app :is(.kfin-title,.kfin-section-heading,.kfin-number,.kfin-cta div,.kfin-cta span:not(.material-symbols-outlined),.input-action-title,.input-page-title,.menu-label,.orgchart-nama,.profil-list-card div,.profil-list-card span:not(.material-symbols-outlined),.profil-quick-card div,.pg-region-name,.pg-summary-title,.pg-section-title){color:var(--oj-ink)!important;-webkit-text-fill-color:var(--oj-ink)!important;text-shadow:none!important;opacity:1!important;font-weight:800!important}
 html[data-theme] #app#app :is(.kfin-subtitle,.kfin-caption,.kfin-metric-label,.kfin-metric-sub,.kfin-stat-chip-label,.kfin-seg-hint,.input-action-desc,.input-page-sub,.menu-desc,.orgchart-jabatan,.pg-region-ket,.pg-summary-note,.pg-metric-lbl,.pg-kpi-lbl){color:var(--oj-soft)!important;-webkit-text-fill-color:var(--oj-soft)!important;opacity:1!important;font-weight:600!important;font-size:max(12px,.75rem)!important}
 </style>
+<style id="yassa-ojol-4">
+/* Tahap 4: samakan warna bayangan, ikon, kotak kecil, menu bawah. Hapus blok ini untuk kembali. */
+html[data-theme]{--oj-mint:linear-gradient(160deg,#f4fdf9,#dcf3ea);--oj-icon:#047857;
+--clay:var(--oj-out);--clay-sm:0 8px 14px rgba(72,96,150,.24),inset 0 2px 4px #fff,inset 0 -4px 8px rgba(120,144,200,.18);--glass-inner:#eef2fc;--text-primary:#1b2338;--text-secondary:#2f3954}
+html[data-theme="dark"]{--oj-mint:linear-gradient(160deg,#24493f,#1d3a36);--oj-icon:#6ee7b7;--clay-sm:0 8px 14px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.08);--glass-inner:#222a44;--text-primary:#f5f7ff;--text-secondary:#d3d9ee}
+html[data-theme] #app#app :is(.kfin-stat-chip,.anak-yatim-mini-stat,.anak-asuh-mini-stat,.pg-kpi-cell,.header .bell){background:var(--oj-face)!important;border:0!important;box-shadow:var(--clay-sm)!important}
+html[data-theme] #app#app :is(.kfin-icon-wrap,.app-module-icon,.input-action-icon,.aksi-cepat-icon,.aksi-kitabisa-icon,.aksi-qr-icon,.program-select-icon,.menu-icon){background:var(--oj-mint)!important;border:0!important;border-radius:22px!important;box-shadow:var(--clay-sm)!important;color:var(--oj-icon)!important}
+html[data-theme] #app#app :is(.kfin-icon-wrap,.app-module-icon,.input-action-icon,.aksi-cepat-icon,.aksi-kitabisa-icon,.aksi-qr-icon,.program-select-icon,.menu-icon) .material-symbols-outlined{color:var(--oj-icon)!important;-webkit-text-fill-color:var(--oj-icon)!important}
+/* garis/pita di atas menu bawah */
+html[data-theme] #app#app .bottom-nav::before{display:none!important}
+html[data-theme] #app#app #bottomNav .nav-btn .nav-icon-wrap{background:transparent!important;box-shadow:none!important}
+html[data-theme] #app#app #bottomNav .nav-btn:not([data-tab="input"]) .nav-icon-wrap *{color:var(--oj-ink)!important;opacity:1!important}
+html[data-theme] #app#app #bottomNav .nav-btn.active:not([data-tab="input"]) .nav-icon-wrap *{color:var(--oj-link)!important}
+</style>
 </body>
 </html>
