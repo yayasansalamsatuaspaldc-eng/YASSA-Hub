@@ -19159,7 +19159,8 @@ function openKegiatanDetail(id) {
       ${k.deskripsi ? `<div style="margin-top:6px;">${escapeHtmlHub(k.deskripsi)}</div>` : ""}
     </div>`;
 
-  if (bisaKelolaKegiatan_()) {
+  // Agenda "pm_"/"abs_" berasal dari aplikasi lain: diubah di sana, bukan di Hub.
+  if (bisaKelolaKegiatan_() && !/^(pm|abs)_/.test(String(k.id))) {
     html += `
       <div style="display:flex; gap:10px; margin-top:16px;">
         <button onclick="closeModal(); openKegiatanForm('${k.id}')" style="flex:1; padding:10px; border:none; border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer; background:rgba(59,130,246,0.15); color:#60A5FA;">Edit</button>
