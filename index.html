@@ -25473,5 +25473,71 @@ html[data-theme] #app#app .pg-member-row[aria-expanded="false"]>:not(.pg-member-
   document.addEventListener('keydown', buka);
 })();
 </script>
+<style id="yassa-ringkasan">
+/* Efek 3D "Ringkasan Program" di tab Keuangan. Hapus blok ini untuk kembali. */
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]{margin:28px 2px 18px!important}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"] span{padding:9px 18px!important;border-radius:99px;font-size:12px!important;letter-spacing:.04em;color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(160deg,#8b6cf0,#5b43c9);box-shadow:0 10px 18px -6px rgba(91,67,201,.65),inset 0 4px 6px rgba(255,255,255,.4),inset 0 -5px 8px rgba(35,20,110,.4)}
+
+/* kartu besar */
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card,html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~div[style*="glass-strong"]{--rp:124,92,230;position:relative;border:0!important;border-radius:32px!important;padding:18px!important;margin-bottom:20px!important;
+background:radial-gradient(120% 90px at 0 0,rgba(var(--rp),.24),transparent 70%),var(--oj-face)!important;
+box-shadow:0 20px 30px -10px rgba(var(--rp),.55),inset 0 7px 10px -2px rgba(255,255,255,var(--kilap)),inset 0 -10px 14px -2px rgba(var(--rp),.28)!important}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card+.kfin-accordion-card{--rp:236,72,153}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~div[style*="glass-strong"]{--rp:16,165,120}
+
+/* ikon judul akordeon: gelembung timbul */
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card>button>div:first-child,html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~div[style*="glass-strong"]>div:first-child>div:first-child{width:54px!important;height:54px!important;border-radius:50%!important;color:#fff!important;
+background:linear-gradient(160deg,rgba(var(--rp),.75),rgb(var(--rp)))!important;
+box-shadow:0 10px 16px -5px rgba(var(--rp),.7),inset 0 5px 7px -1px rgba(255,255,255,.55),inset 0 -6px 9px -1px rgba(0,0,0,.22)!important;animation:rpApung 3.6s ease-in-out infinite}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card>button>div:first-child .material-symbols-outlined{font-size:28px!important;color:#fff!important}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card>button:active{transform:scale(.98)}
+
+/* baris program */
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta{position:relative;overflow:hidden;border-radius:28px!important;margin-bottom:16px!important;padding:14px 16px!important;
+background:linear-gradient(105deg,rgba(var(--rp),.30),rgba(var(--rp),.07) 58%,transparent),var(--oj-face)!important;
+box-shadow:0 14px 20px -8px rgba(var(--rp),.6),inset 0 6px 8px -2px rgba(255,255,255,var(--kilap)),inset 0 -8px 11px -2px rgba(var(--rp),.30)!important;
+transition:transform .15s ease,box-shadow .15s ease!important}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta:last-child{margin-bottom:4px!important}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta:nth-of-type(1){--rp:16,185,129}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta:nth-of-type(2){--rp:236,72,153}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta:nth-of-type(3){--rp:168,85,247}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta:nth-of-type(4){--rp:245,158,11}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta:nth-of-type(5){--rp:59,130,246}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta:nth-of-type(6){--rp:20,184,166}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta:is(:active,.gtap-pressed){transform:scale(.96)!important;box-shadow:inset 4px 5px 11px rgba(var(--rp),.45),inset -3px -3px 8px rgba(255,255,255,var(--kilap))!important}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta>div:nth-child(2)>div:last-child{font-weight:600!important}
+
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta .kfin-icon-wrap{width:56px!important;height:56px!important;border-radius:50%!important;flex-shrink:0;
+background:linear-gradient(160deg,rgba(var(--rp),.16),rgba(var(--rp),.45))!important;
+box-shadow:0 9px 14px -5px rgba(var(--rp),.75),inset 0 5px 7px -1px rgba(255,255,255,var(--kilap)),inset 0 -6px 9px -1px rgba(var(--rp),.4)!important}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta .kfin-icon-wrap .material-symbols-outlined{font-size:32px!important;filter:drop-shadow(0 4px 4px rgba(0,0,0,.28))}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-cta>span:last-child{width:34px;height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff!important;-webkit-text-fill-color:#fff!important;
+background:rgb(var(--rp));box-shadow:0 6px 10px -3px rgba(var(--rp),.8),inset 0 3px 4px rgba(255,255,255,.45),inset 0 -4px 5px rgba(0,0,0,.2)}
+
+/* kartu mini rekap */
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-rekap-mini{--rp:16,185,129;border:0!important;border-radius:22px!important;
+background:linear-gradient(170deg,rgba(var(--rp),.24),transparent 65%),var(--oj-face)!important;
+box-shadow:0 12px 16px -8px rgba(var(--rp),.65),inset 0 5px 7px -2px rgba(255,255,255,var(--kilap)),inset 0 -6px 9px -2px rgba(var(--rp),.28)!important}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-rekap-mini:nth-child(2){--rp:236,72,153}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-rekap-mini:nth-child(3){--rp:168,85,247}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-rekap-mini:nth-child(4){--rp:245,158,11}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-rekap-mini:nth-child(5){--rp:59,130,246}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card .kfin-rekap-mini:nth-child(6){--rp:20,184,166}
+
+/* muncul berurutan saat dibuka */
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card :is(.kfin-cta,.kfin-rekap-mini){animation:rpMuncul .45s cubic-bezier(.34,1.56,.64,1) backwards}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card :is(.kfin-cta:nth-of-type(2),.kfin-rekap-mini:nth-child(2)){animation-delay:.06s}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card :is(.kfin-cta:nth-of-type(3),.kfin-rekap-mini:nth-child(3)){animation-delay:.12s}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card :is(.kfin-cta:nth-of-type(4),.kfin-rekap-mini:nth-child(4)){animation-delay:.18s}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card :is(.kfin-cta:nth-of-type(5),.kfin-rekap-mini:nth-child(5)){animation-delay:.24s}
+html[data-theme] #app#app .kfin-section-heading[aria-label="Ringkasan Program"]~.kfin-accordion-card :is(.kfin-cta:nth-of-type(6),.kfin-rekap-mini:nth-child(6)){animation-delay:.30s}
+
+html[data-theme]{--kilap:.95}
+html[data-theme="dark"]{--kilap:.12}
+@keyframes rpMuncul{from{opacity:0;transform:translateY(18px) scale(.9)}}
+@keyframes rpApung{50%{transform:translateY(-4px)}}
+html.lite-mode #app .kfin-section-heading~.kfin-accordion-card *{animation:none!important}
+@media (prefers-reduced-motion:reduce){#app .kfin-section-heading~.kfin-accordion-card *{animation:none!important}}
+</style>
 </body>
 </html>
