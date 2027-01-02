@@ -7056,7 +7056,7 @@ html[data-theme="light"] .pg-region-card:hover {
       </div>
 
       <div class="um-section-label is-spaced">Dokumen Yayasan</div>
-      <div class="um-list-card">
+      <div class="um-list-card um-doc-list">
         <button type="button" class="user-menu-item um-list-row" style="--um-rgb: 99, 102, 241; --um-accent: #818CF8; --um-accent-light: #4F46E5;" onclick="openDocViewer('1Okr37b06X3j42cvGaplbL5X2LgpChPXd', 'Pengesahan Yayasan')">
           <span class="um-row-icon"><span class="material-symbols-outlined">verified_user</span></span>
           <span class="um-row-body">
@@ -12951,7 +12951,6 @@ function renderContent() {
             <span class="material-symbols-outlined stat-mini-icon" style="color: var(--bento-primary);">admin_panel_settings</span>
             <div class="ry-num" id="statTotalPengurus">…</div>
             <div class="ry-lbl">Pengurus &amp; Tim Kerja</div>
-            <div class="ry-sub">(ketuk untuk rincian)</div>
           </div>
         </div>
       </div>
@@ -25198,6 +25197,16 @@ bootApp();
   </div>
 </div>
 
+<style>/* Aksi Cepat Donasi: ikon diperbesar */
+.aksi-cepat-row .aksi-cepat-item .material-symbols-outlined:not(#_a#_b#_c){font-size:38px!important}
+/* Menu akun: latar sama dengan halaman lain */
+html[data-theme] #userMenu.user-menu:not(#_a#_b){background:var(--oj-bg)!important}
+html[data-theme] #userMenu :is(.um-profile-head,.um-scroll-body,.um-footer):not(#_a#_b){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html[data-theme] #userMenu :is(.um-akun-tile,.um-list-card,.um-close-btn):not(#_a#_b){background:var(--oj-card)!important}
+/* Dokumen Yayasan: tiap dokumen jadi kartu sendiri */
+html[data-theme] #userMenu .um-list-card.um-doc-list:not(#_a#_b){display:flex;flex-direction:column;gap:12px;background:transparent!important;box-shadow:none!important;overflow:visible;border-radius:0!important}
+html[data-theme] #userMenu .um-doc-list .um-list-row:not(#_a#_b){flex-shrink:0;background:var(--oj-card)!important;border:0!important;border-radius:24px!important;box-shadow:var(--clay)!important}
+</style>
 <script src="rambu-icons.js?v=3"></script>
 <script src="lihat-bukti.js?v=3"></script>
 <script src="kelompok-user.js?v=2"></script>
