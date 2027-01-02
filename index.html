@@ -12966,7 +12966,7 @@ function renderContent() {
           <span class="aksi-kitabisa-label">Donasi<br>Kitabisa.com</span>
         </div>
         <div class="aksi-cepat-item" style="display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer;" onclick="window.open('https://kitabisa.com/campaign/patunganrumahkebaikan', '_blank')">
-          <div class="aksi-cepat-icon aksi-rumah-icon"><span class="material-symbols-outlined">home_health</span></div>
+          <div class="aksi-cepat-icon aksi-rumah-icon"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M24 4 44 21v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V21ZM24 38l-9-9c-3-3-2.5-8 1.5-9.5 2.8-1 5.8 0 7.5 2.5 1.7-2.5 4.7-3.5 7.5-2.5 4 1.500 4.500 6.500 1.500 9.500Z"/></svg></div>
           <span style="font-size: 10.5px; color: var(--text-secondary); text-align: center; line-height: 1.2;">Rumah<br>Kebaikan</span>
         </div>
         <div class="aksi-cepat-item" style="display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer;" onclick="showQrCodeDonasiCepat()">
@@ -25199,6 +25199,9 @@ bootApp();
 
 <style>/* Aksi Cepat Donasi: ikon diperbesar */
 .aksi-cepat-row .aksi-cepat-item .material-symbols-outlined:not(#_a#_b#_c){font-size:38px!important}
+/* Ikon Donasi, Rumah Kebaikan, QR Code: ukuran disamakan */
+html[data-theme] #app#app .aksi-cepat-row .aksi-cepat-item .material-symbols-outlined{font-size:46px!important;width:46px!important;height:46px!important;line-height:1}
+html[data-theme] #app#app .aksi-cepat-row .aksi-cepat-item svg{width:46px!important;height:46px!important}
 /* Menu akun: latar sama dengan halaman lain */
 html[data-theme] #userMenu.user-menu:not(#_a#_b){background:var(--oj-bg)!important}
 html[data-theme] #userMenu :is(.um-profile-head,.um-scroll-body,.um-footer):not(#_a#_b){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
